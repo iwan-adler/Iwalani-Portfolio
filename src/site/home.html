@@ -1,163 +1,441 @@
-<header class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker rise">Integrated M.Tech, CSE (AI &amp; ML) · SRM University-AP</p>
-      <h1 class="name rise d1"><span class="ln">Iwalani</span> <span class="ln">Rosita</span></h1>
-      <p class="intro rise d2">I'm a first-year student, and I learn by building things from the ground up: a Redis-compatible server, an HTTP server on raw sockets, a neural network in plain NumPy. At Google Solution Hunt 2026 I led the team that built SRM Orbit, a natural-language assistant for our campus.</p>
-      <p class="open rise d2"><span class="pulse" aria-hidden="true"></span>Open to internships, research projects and hackathon teams.</p>
-      <div class="ctas rise d3">
-        <a class="btn btn-primary" href="#work">Selected work</a>
-        <a class="btn btn-ghost" href="#contact">Email me</a>
+<header class="mast wrap" id="masthead">
+  <div class="mast-top">
+    <span class="label"><b>Iwalani Rosita</b> · CSE (AI &amp; ML) · SRM University-AP</span>
+    <span class="label">Engineering journal · Kept since 2026</span>
+  </div>
+  <div class="mast-grid">
+    <div>
+      <h1 class="headline">I like knowing how things work. <em>So I build them.</em></h1>
+      <p class="sub">Sometimes from scratch. Sometimes from a problem nobody bothered to solve.</p>
+      <p class="intro">I'm a first-year Integrated M.Tech student in Computer Science and Engineering, specialising in AI and Machine Learning. Most of what I know comes from building: an HTTP server on raw sockets, a Redis-compatible server, a neural network in plain NumPy, and apps for problems I ran into on campus and at hackathons.</p>
+      <ul class="interests" aria-label="Interests">
+        <li>Systems programming</li><li>AI and machine learning</li><li>Software engineering</li><li>Practical projects</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn" href="#experiments">Read the experiments</a>
+        <a class="btn ghost" href="#correspondence">Write to me</a>
       </div>
     </div>
-    <div class="stack rise d2" id="stack">
-      <a class="shot shot-a" href="/work/srm-orbit" data-depth="18">
-        <img src="/work/srm-orbit-answer.webp" alt="SRM Orbit answering 'Where is AL-204?'" width="1600" height="1125">
-        <span class="shot-cap"><b>SRM Orbit</b><span>Campus assistant</span></span>
+    <figure class="mast-fig diagram">
+      <a class="zoomable" href="/work/minihttp" aria-label="minihttp case study">
+      <svg class="bp" viewBox="0 0 520 430" role="img" aria-labelledby="fig0-t">
+        <title id="fig0-t">Diagram: how a request travels through minihttp, from the client socket to the parser, router, handler and back.</title>
+        <text x="20" y="30" class="t-h">Fig. 0 · Path of one request</text>
+        <text x="20" y="48" class="t-s">minihttp, an HTTP/1.1 server on raw sockets</text>
+        <rect class="n" x="20" y="78" width="120" height="44"/><text x="34" y="105">client</text>
+        <path class="w" d="M140 100H198" marker-end="url(#ah)"/><text x="146" y="92" class="t-s">TCP</text>
+        <rect class="n" x="200" y="78" width="130" height="44"/><text x="214" y="98">accept loop</text><text x="214" y="113" class="t-s">server.py</text>
+        <path class="w" d="M330 100H378" marker-end="url(#ah)"/>
+        <rect class="n" x="380" y="78" width="120" height="44"/><text x="394" y="98">worker pool</text><text x="394" y="113" class="t-s">N threads</text>
+        <path class="w" d="M440 122V160H275V178" marker-end="url(#ah)"/>
+        <rect class="n k" x="200" y="180" width="150" height="58"/><text x="214" y="202">read_request</text><text x="214" y="218" class="t-s">bytes in, Request out</text><text x="214" y="231" class="t-s">request.py</text>
+        <path class="d" d="M350 198H392"/><text x="398" y="194" class="t-s">line &gt; 8 KB → 414</text><text x="398" y="208" class="t-s">headers &gt; 100 → 431</text><text x="398" y="222" class="t-s">body &gt; 1 MB → 413</text>
+        <path class="w" d="M275 238V268" marker-end="url(#ah)"/>
+        <rect class="n" x="200" y="270" width="150" height="44"/><text x="214" y="290">router</text><text x="214" y="305" class="t-s">/api/hello/{name}</text>
+        <path class="w" d="M240 314V340H110V352" marker-end="url(#ah)"/><path class="w" d="M310 314V352" marker-end="url(#ah)"/>
+        <rect class="n" x="40" y="354" width="140" height="44"/><text x="54" y="374">route handler</text><text x="54" y="389" class="t-s">crash → clean 500</text>
+        <rect class="n" x="240" y="354" width="140" height="44"/><text x="254" y="374">static files</text><text x="254" y="389" class="t-s">traversal → 404</text>
+        <path class="d" d="M20 100V420H500V140"/><text x="408" y="414" class="t-s">response</text>
+      </svg>
       </a>
-      <a class="shot shot-b" href="/work/cardioai" data-depth="30">
-        <img src="/work/cardioai-dashboard.webp" alt="CardioAI dashboard with a 3D heart coloured by risk" width="1600" height="1000">
-        <span class="shot-cap"><b>CardioAI</b><span>Coronary risk on a 3D heart</span></span>
-      </a>
-      <a class="shot shot-c" href="/work/cardioai" data-depth="10" tabindex="-1" aria-hidden="true">
-        <img src="/work/cardioai-performance.webp" alt="" width="1600" height="1000">
-      </a>
-    </div>
+      <figcaption><b>Fig. 0</b> How a request moves through minihttp, the HTTP server I wrote with only Python's socket module. Drawn from its source.</figcaption>
+      <p class="note">The parser never trusts a single byte from the client.</p>
+    </figure>
   </div>
-  <div class="wrap hero-foot rise d3">
-    <span><i>Now</i>First year at SRM University-AP</span>
-    <span><i>Projects</i>12 on GitHub</span>
-    <span><i>Local time</i><b id="clock-top">IST</b></span>
-    <a href="#work" class="scroll-cue">Scroll<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+  <div class="mast-foot">
+    <div><span class="label">Studying</span><b>Integrated M.Tech, CSE (AI &amp; ML)</b></div>
+    <div><span class="label">Year</span><b>First year, graduating 2031</b></div>
+    <div><span class="label">Open to</span><b>Internships, research, hackathon teams</b></div>
+    <div><span class="label">Local time</span><b id="clock-top">IST</b></div>
   </div>
 </header>
-<main>
-  <section class="block" id="work">
+
+<main id="main">
+  <section class="sec" id="author" aria-labelledby="h-author">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-no">01</span><h2 class="h2">Selected work</h2><span class="sec-note">Two case studies</span></div>
-      <div class="cases">
-        <a class="case" href="/work/srm-orbit" data-img="/work/srm-orbit-home.webp">
-          <span class="c-no">01</span>
-          <span class="c-title">SRM Orbit</span>
-          <span class="c-what">A campus assistant you ask in plain language. Team lead, Google Solution Hunt.</span>
-          <span class="c-year">2026</span>
-          <img class="c-thumb" src="/work/srm-orbit-home.webp" alt="" loading="lazy" width="1600" height="1000">
-        </a>
-        <a class="case" href="/work/cardioai" data-img="/work/cardioai-dashboard.webp">
-          <span class="c-no">02</span>
-          <span class="c-title">CardioAI</span>
-          <span class="c-what">Coronary risk models for three arteries, shown on an interactive 3D heart.</span>
-          <span class="c-year">2026</span>
-          <img class="c-thumb" src="/work/cardioai-dashboard.webp" alt="" loading="lazy" width="1600" height="1000">
-        </a>
-      </div>
-      <div class="peek" id="peek" aria-hidden="true"><img alt="" id="peek-img"></div>
-    </div>
-  </section>
-  <section class="block" id="projects">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-no">02</span><h2 class="h2">Other projects</h2><span class="sec-note" id="proj-count">10 projects</span></div>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="filter on" data-f="all" aria-pressed="true">All</button>
-        <button type="button" class="filter" data-f="ai" aria-pressed="false">AI &amp; ML</button>
-        <button type="button" class="filter" data-f="sys" aria-pressed="false">Systems</button>
-        <button type="button" class="filter" data-f="app" aria-pressed="false">Web apps</button>
-        <button type="button" class="filter" data-f="auto" aria-pressed="false">Automation</button>
-      </div>
-      <div class="mini-list" id="mini-grid">
-        <a class="mini" data-cat="ai" href="https://github.com/iwan-adler/personal-ai-agent" target="_blank" rel="noopener">
-          <span class="m-name">Personal AI Agent<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">Koda, a command-line assistant where the LLM proposes and Python decides. Every tool call is checked against a schema, allowlist, permissions and risk level, then written to an audit log.</span>
-          <span class="m-stack">Python · FastAPI · Pydantic · SQLite · Ollama</span>
-          <span class="m-cat">AI &amp; ML</span>
-        </a>
-        <a class="mini" data-cat="ai" href="https://github.com/iwan-adler/neural-net-from-scratch" target="_blank" rel="noopener">
-          <span class="m-name">Neural Net from Scratch<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">A NumPy-only neural network library with dense layers, dropout, Adam and early stopping. Every backward pass is checked against numerical gradients.</span>
-          <span class="m-stack">NumPy · scikit-learn · Matplotlib</span>
-          <span class="m-cat">AI &amp; ML</span>
-        </a>
-        <a class="mini" data-cat="ai" href="https://github.com/iwan-adler/sms-spam-classifier" target="_blank" rel="noopener">
-          <span class="m-name">SMS Spam Classifier<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">Spam or ham, built around honest evaluation: leakage-free grouped splits, baselines, cross-validation and a precision-first threshold, served by an API that explains each decision.</span>
-          <span class="m-stack">scikit-learn · TF-IDF · Linear SVM · FastAPI</span>
-          <span class="m-cat">AI &amp; ML</span>
-        </a>
-        <a class="mini" data-cat="sys" href="https://github.com/iwan-adler/mini-redis" target="_blank" rel="noopener">
-          <span class="m-name">mini-redis<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">A Redis-compatible key-value server in pure Python asyncio. It speaks RESP2 and RESP3, so the official redis-py client and redis-cli work with it unchanged.</span>
-          <span class="m-stack">Python · asyncio · RESP · AOF persistence</span>
-          <span class="m-cat">Systems</span>
-        </a>
-        <a class="mini" data-cat="sys" href="https://github.com/iwan-adler/http-server-from-scratch" target="_blank" rel="noopener">
-          <span class="m-name">minihttp<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">An HTTP/1.1 server built from raw sockets, with WebSockets (RFC 6455) implemented from scratch and a multi-room real-time chat on top.</span>
-          <span class="m-stack">Python · sockets · HTTP/1.1 · WebSockets</span>
-          <span class="m-cat">Systems</span>
-        </a>
-        <a class="mini" data-cat="app" href="https://github.com/iwan-adler/ai-study-planner" target="_blank" rel="noopener">
-          <span class="m-name">AI Study Planner<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">Turns tasks, deadlines and weekly availability into a realistic schedule, and replans when sessions are missed. The scheduler is rule-based; AI explanations are optional.</span>
-          <span class="m-stack">FastAPI · SQLAlchemy · SQLite · JavaScript</span>
-          <span class="m-cat">Web app</span>
-        </a>
-        <a class="mini" data-cat="app" href="https://github.com/iwan-adler/campus-lost-and-found" target="_blank" rel="noopener">
-          <span class="m-name">Campus Lost &amp; Found<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">Students report and search lost or found items, and finders verify claims before handing anything over. Contact details are never shown publicly.</span>
-          <span class="m-stack">FastAPI · SQLite · HTML · CSS · JavaScript</span>
-          <span class="m-cat">Web app</span>
-        </a>
-        <a class="mini" data-cat="app" href="https://github.com/iwan-adler/api-health-monitor" target="_blank" rel="noopener">
-          <span class="m-name">API Health Monitor<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">A self-hosted uptime checker that marks endpoints healthy, unhealthy or unreachable and serves history, uptime and latency through a REST API.</span>
-          <span class="m-stack">FastAPI · HTTPX · SQLite</span>
-          <span class="m-cat">Web app</span>
-        </a>
-        <a class="mini" data-cat="auto" href="https://github.com/iwan-adler/career-inbox-automation" target="_blank" rel="noopener">
-          <span class="m-name">Career Inbox Automation<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">An n8n workflow that sorts career emails in Gmail into internships, events, university and deadlines, pulls out deadlines and drafts replies for review. It never sends anything itself.</span>
-          <span class="m-stack">n8n · Gmail · JavaScript</span>
-          <span class="m-cat">Automation</span>
-        </a>
-        <a class="mini" data-cat="app" href="https://github.com/iwan-adler/Student_management_system" target="_blank" rel="noopener">
-          <span class="m-name">Student Management System<svg class="m-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="m-desc">My first GitHub project, built as a practical exercise to understand project structure, programming concepts, and how to publish a project on GitHub.</span>
-          <span class="m-stack">Python · Tkinter · SQLite</span>
-          <span class="m-cat">Web app</span>
-        </a>
-      </div>
-    </div>
-  </section>
-  <section class="block" id="experience">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-no">03</span><h2 class="h2">Experience</h2></div>
-      <div class="exp">
-        <div class="exp-row">
-          <div class="exp-when">2026</div>
-          <div class="exp-role"><b>Team leader</b><span>Google Solution Hunt 2026</span></div>
-          <div class="exp-body"><p>Led a team of three that designed, built and deployed <a href="/work/srm-orbit">SRM Orbit</a> during the hackathon, with Aislinn Shaikh and Damini Roy. The work covered AI integration with the Gemini API, full-stack development in Next.js and deployment on Vercel.</p></div>
+      <div class="sec-head"><div><span class="label">00 · The Author</span><h2 id="h-author">The Author</h2></div><p class="lede">Who keeps this journal, what she studies and how she works.</p></div>
+      <div class="author">
+        <div class="author-body rv">
+          <p class="author-lead">I'm Iwalani. I'm studying Computer Science and Engineering with a specialisation in AI and Machine Learning at SRM University-AP.</p>
+          <p>I'm interested in understanding how systems work underneath, experimenting with technologies, and building projects that solve actual problems. A lot of my projects rebuild something familiar from scratch, because that's the fastest way I've found to understand it.</p>
+          <p>I'm still learning, and this journal is meant to show that honestly: what works, what's a prototype, what's only an idea so far, and what's unfinished.</p>
+          <p>Outside my own projects I take part in hackathons, I'm on the events and operations team at E-Cell, and I'm working towards AI application engineering.</p>
         </div>
-        <div class="exp-row">
-          <div class="exp-when">Now</div>
-          <div class="exp-role"><b>Events &amp; operations member</b><span>E-Cell, SRM University-AP</span></div>
-          <div class="exp-body"><p>Help plan and run the Entrepreneurship Cell's events: coordination, logistics and work on the day.</p></div>
+        <div class="author-side rv">
+          <dl class="facts card">
+            <div><dt>Degree</dt><dd>Integrated M.Tech, CSE (AI &amp; ML), SRM University-AP, 2026 to 2031</dd></div>
+            <div><dt>Works with</dt><dd>Python, TypeScript, JavaScript, C, HTML and CSS, React, Next.js, FastAPI, scikit-learn, NumPy, Git</dd></div>
+            <div><dt>Roles</dt><dd>Team leader at Google Solution Hunt 2026. Events and operations, E-Cell.</dd></div>
+            <div><dt>Certificates</dt><dd>NCC A Certificate, plus Spell Bee and sports certificates</dd></div>
+            <div><dt>Monogram</dt><dd>The IR mark beside my name is my own logo.</dd></div>
+            <div><dt>Questions</dt><dd>An AI guide answers from this journal. <button type="button" class="link-btn" data-twin>Ask it</button></dd></div>
+          </dl>
+          <p class="note">Still learning. This journal is where it shows.</p>
         </div>
       </div>
     </div>
   </section>
-  <section class="block" id="about">
-    <div class="wrap about">
-      <div class="sec-head"><span class="sec-no">04</span><h2 class="h2">About</h2></div>
-      <div class="about-body">
-        <p class="about-lead">I like understanding how things work underneath, so a lot of my projects rebuild something familiar from scratch.</p>
-        <p>I'm studying Computer Science with a specialization in AI &amp; Machine Learning at SRM University-AP, and I'll graduate in 2031. Outside coursework I split my time between machine learning projects and full-stack web apps, and I'm working towards AI application engineering.</p>
-        <p>Most of what I know comes from projects. I take part in hackathons, and I stay involved in university life through E-Cell.</p>
-        <dl class="facts">
-          <div><dt>Works with</dt><dd>Python, TypeScript, JavaScript, C, HTML and CSS, React, Next.js, Tailwind CSS, FastAPI, scikit-learn, Git, Vercel</dd></div>
-          <div><dt>Certificates</dt><dd>NCC A Certificate, plus Spell Bee and sports certificates</dd></div>
-          <div><dt>AI twin</dt><dd>I built a chat assistant that answers questions about my work, using Gemini with fallback answers when it is offline. <button type="button" class="link-btn" data-twin>Ask it something</button></dd></div>
-          <div><dt>Monogram</dt><dd>The IR mark in the corner is my own logo.</dd></div>
-        </dl>
+
+  <section class="sec" id="observations" aria-labelledby="h-obs">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">01 · Observations</span><h2 id="h-obs">Observations</h2></div><p class="lede">What I'm exploring right now, and the question behind each one.</p></div>
+      <div class="obs">
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 01</span><span class="st" data-s="learning">Learning</span></div><h3>Networking</h3><p><i>Trying to understand</i>What TCP actually guarantees, and why my servers had to handle partial reads, pipelined requests and slow clients themselves.</p><span class="rel">See: minihttp, mini-redis</span></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 02</span><span class="st" data-s="researching">Researching</span></div><h3>Linux internals</h3><p><i>Trying to understand</i>How a kernel schedules processes, manages memory and hands work to programs through system calls.</p><span class="rel">Reading and notes, no project yet</span></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 03</span><span class="st" data-s="learning">Learning</span></div><h3>C programming</h3><p><i>Trying to understand</i>Managing memory by hand, and what Python's runtime was quietly doing for me in the servers I wrote.</p><span class="rel">Coursework and practice</span></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 04</span><span class="st" data-s="researching">Researching</span></div><h3>IoT</h3><p><i>Trying to understand</i>How small devices sense and relay data on little power. It connects to my idea for an offline SOS mesh over Bluetooth Low Energy and LoRa.</p><span class="rel">See: Offline SOS mesh (proposed design)</span></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 05</span><span class="st" data-s="in-progress">Experimenting</span></div><h3>Machine learning</h3><p><i>Trying to understand</i>Why a model works, not only whether it scores well: gradients checked by hand, evaluation without leakage, honest baselines.</p><span class="rel">See: neural net, SMS spam classifier, CardioAI</span></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 06</span><span class="st" data-s="in-progress">Experimenting</span></div><h3>Personal AI agents</h3><p><i>Trying to understand</i>How to let a model use tools without trusting it: permissions, approvals, audit logs, and a human who decides.</p><span class="rel">See: Koda, Followthrough</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experiments" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">02 · Experiments</span><h2 id="h-exp">Experiments</h2></div><p class="lede">Selected projects, written up like lab entries: what it is, my part in it, where it stands. Each one opens a full case study.</p></div>
+
+      <div class="exps">
+        <article class="exp rv">
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 01</b><span class="st" data-s="prototype">Prototype</span></div>
+            <span class="label">Hackathon · AI assistant</span>
+            <h3 class="exp-title"><a href="/work/srm-orbit">SRM Orbit</a></h3>
+            <p class="exp-what">A campus assistant students ask in plain language. Gemini works out the intent, a service layer finds the answer, and every reply ends in an action.</p>
+            <dl class="exp-meta">
+              <div><dt>Role</dt><dd>Team leader, team of three</dd></div>
+              <div><dt>Where</dt><dd>Google Solution Hunt 2026, SRM University-AP</dd></div>
+              <div><dt>Stack</dt><dd>Next.js, TypeScript, Tailwind CSS, Gemini API, Vercel</dd></div>
+            </dl>
+            <a class="arrow-link" href="/work/srm-orbit">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <figure class="exp-fig">
+            <a class="frame" href="/work/srm-orbit" tabindex="-1" aria-hidden="true"><img src="/work/srm-orbit-answer.webp" alt="" width="1600" height="1125" loading="lazy"></a>
+          </figure>
+        </article>
+
+        <article class="exp rv">
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 02</b><span class="st" data-s="in-progress">In progress</span></div>
+            <span class="label">Web app · Collaboration</span>
+            <h3 class="exp-title"><a href="/work/luna-space">Luna Space</a></h3>
+            <p class="exp-what">A private, installable workspace for two people who enter hackathons and build projects together: opportunities pulled from a pasted link, project rooms, a shared calendar, chat and a searchable vault.</p>
+            <dl class="exp-meta">
+              <div><dt>Role</dt><dd>Planned, specified and built it; in use</dd></div>
+              <div><dt>Shipped</dt><dd>v1.0 in November 2026, still adding features</dd></div>
+              <div><dt>Stack</dt><dd>React, TypeScript, Vite, Supabase (Postgres, Auth, Realtime), Cloudflare</dd></div>
+            </dl>
+            <a class="arrow-link" href="/work/luna-space">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <figure class="exp-fig diagram">
+            <a class="frame" href="/work/luna-space" tabindex="-1" aria-hidden="true">
+            <svg class="bp" viewBox="0 0 640 380" role="img" aria-label="Diagram of Luna Space modules on top of Supabase">
+              <text x="20" y="30" class="t-h">Fig. 2 · Luna Space, module map</text>
+              <g><rect class="n" x="20" y="56" width="140" height="50"/><text x="32" y="78">Opportunities</text><text x="32" y="94" class="t-s">link extraction</text>
+              <rect class="n" x="175" y="56" width="140" height="50"/><text x="187" y="78">Project rooms</text><text x="187" y="94" class="t-s">tasks, guests</text>
+              <rect class="n" x="330" y="56" width="140" height="50"/><text x="342" y="78">Calendar</text><text x="342" y="94" class="t-s">reminders, push</text>
+              <rect class="n" x="485" y="56" width="135" height="50"/><text x="497" y="78">Chat</text><text x="497" y="94" class="t-s">DMs, polls</text>
+              <rect class="n" x="20" y="118" width="140" height="44"/><text x="32" y="145">Notepad</text>
+              <rect class="n" x="175" y="118" width="140" height="44"/><text x="187" y="145">Vault + search</text>
+              <rect class="n" x="330" y="118" width="290" height="44"/><text x="342" y="145">Ctrl K command palette</text></g>
+              <path class="w" d="M320 168V196" marker-end="url(#ah)"/>
+              <rect class="n k" x="20" y="198" width="600" height="46"/><text x="32" y="226">React + TypeScript app (Vite), installable on phones and laptops</text>
+              <path class="w" d="M200 244V272" marker-end="url(#ah)"/><path class="w" d="M500 244V272" marker-end="url(#ah)"/>
+              <rect class="n" x="20" y="274" width="360" height="58"/><text x="32" y="296">Supabase</text><text x="32" y="313" class="t-s">Postgres with row-level security, Auth,</text><text x="32" y="326" class="t-s">Realtime, Edge Functions</text>
+              <rect class="n" x="400" y="274" width="220" height="58"/><text x="412" y="296">Cloudflare</text><text x="412" y="313" class="t-s">static host, security headers</text>
+              <text x="20" y="362" class="t-s">CI: lint · types · unit · e2e · pgTAP database tests · bundle secret scan</text>
+            </svg>
+            </a>
+            <p class="note">24 design decisions, each one written down.</p>
+          </figure>
+        </article>
+
+        <article class="exp rv">
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 03</b><span class="st" data-s="prototype">Prototype</span></div>
+            <span class="label">Hackathon · Education</span>
+            <h3 class="exp-title"><a href="/work/lunar-echoes">Lunar Echoes</a></h3>
+            <p class="exp-what">An archive for school-age explorers of the equipment NASA left on the Moon and Mars. Every statement is labelled Verified, Interpretation, Unknown or Hypothetical, and every fact links to its NASA record.</p>
+            <dl class="exp-meta">
+              <div><dt>Role</dt><dd>Repository owner and main builder, with Yaswanth Botu on UI</dd></div>
+              <div><dt>Where</dt><dd>NASA Space Apps Challenge 2026, VIT University-AP</dd></div>
+              <div><dt>Stack</dt><dd>HTML, CSS, vanilla JavaScript, NASA NSSDCA data</dd></div>
+            </dl>
+            <a class="arrow-link" href="/work/lunar-echoes">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <figure class="exp-fig">
+            <a class="frame" href="/work/lunar-echoes" tabindex="-1" aria-hidden="true"><img src="/work/lunar-echoes-home.webp" alt="" width="1440" height="900" loading="lazy"></a>
+            <p class="note">Started as a three-hour prototype. It kept growing.</p>
+          </figure>
+        </article>
+      </div>
+
+      <div class="exp-grid">
+        <article class="exp rv">
+          <figure class="exp-fig"><a class="frame" href="/work/cardioai" tabindex="-1" aria-hidden="true"><img src="/work/cardioai-dashboard.webp" alt="" width="1600" height="1000" loading="lazy"></a></figure>
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 04</b><span class="st" data-s="prototype">Prototype</span></div>
+            <span class="label">Machine learning · Health · Team of two</span>
+            <h3 class="exp-title"><a href="/work/cardioai">CardioAI</a></h3>
+            <p class="exp-what">Coronary risk models for three arteries, explained with SHAP and painted onto a 3D heart. Built with a collaborator, for learning, not diagnosis.</p>
+            <a class="arrow-link" href="/work/cardioai">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="exp rv">
+          <figure class="exp-fig"><a class="frame" href="/work/koda" tabindex="-1" aria-hidden="true"><img src="/work/koda-chat.webp" alt="" width="1440" height="900" loading="lazy"></a></figure>
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 05</b><span class="st" data-s="in-progress">In progress</span></div>
+            <span class="label">AI agent · Local</span>
+            <h3 class="exp-title"><a href="/work/koda">Koda</a></h3>
+            <p class="exp-what">A study assistant that runs on my own computer. The model proposes a tool call as JSON; Python checks it against an allowlist, a schema, permissions and a risk level before anything runs.</p>
+            <a class="arrow-link" href="/work/koda">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="exp rv">
+          <figure class="exp-fig diagram"><a class="frame" href="/work/mini-redis" tabindex="-1" aria-hidden="true">
+            <svg class="bp" viewBox="0 0 640 360" role="img" aria-label="Diagram of mini-redis: clients, RESP parser, one event loop, store and append-only file">
+              <text x="20" y="30" class="t-h">Fig. 6 · mini-redis</text>
+              <rect class="n" x="20" y="60" width="130" height="78"/><text x="32" y="82">clients</text><text x="32" y="100" class="t-s">redis-py</text><text x="32" y="114" class="t-s">redis-cli</text><text x="32" y="128" class="t-s">nc (inline)</text>
+              <path class="w" d="M150 99H198" marker-end="url(#ah)"/><text x="156" y="91" class="t-s">bytes</text>
+              <rect class="n k" x="200" y="60" width="180" height="78"/><text x="212" y="82">RESP2 / RESP3 parser</text><text x="212" y="100" class="t-s">growing buffer</text><text x="212" y="114" class="t-s">partial → "need more data"</text><text x="212" y="128" class="t-s">bulk ≤ 1 MB, buffer ≤ 2 MB</text>
+              <path class="w" d="M380 99H428" marker-end="url(#ah)"/>
+              <rect class="n" x="430" y="60" width="190" height="78"/><text x="442" y="82">one event loop</text><text x="442" y="100" class="t-s">each command runs to the end</text><text x="442" y="114" class="t-s">atomic without locks</text>
+              <path class="w" d="M480 138V188" marker-end="url(#ah)"/><path class="w" d="M580 138V188" marker-end="url(#ah)"/>
+              <rect class="n" x="400" y="190" width="120" height="62"/><text x="412" y="212">store</text><text x="412" y="230" class="t-s">keys + expiry</text>
+              <rect class="n" x="530" y="190" width="90" height="62"/><text x="542" y="212">AOF</text><text x="542" y="230" class="t-s">append</text><text x="542" y="244" class="t-s">first</text>
+              <rect class="n" x="200" y="190" width="180" height="62"/><text x="212" y="212">active expiry</text><text x="212" y="230" class="t-s">sample, repeat while</text><text x="212" y="244" class="t-s">over 25% expired</text>
+              <path class="d" d="M380 221H398"/>
+              <path class="d" d="M430 130C330 300 120 300 85 140"/><text x="120" y="300" class="t-s">one reply write per pipelined batch</text>
+              <text x="20" y="340" class="t-s">CI runs the same conformance tests against mini-redis and a real Redis 7</text>
+            </svg></a>
+            <p class="note">Every connection took exactly 2 s. It was IPv6.</p>
+          </figure>
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 06</b><span class="st" data-s="completed">Completed</span></div>
+            <span class="label">Systems · From scratch</span>
+            <h3 class="exp-title"><a href="/work/mini-redis">mini-redis</a></h3>
+            <p class="exp-what">A Redis-compatible key-value server in Python asyncio. The official redis-py client and redis-cli talk to it unchanged.</p>
+            <a class="arrow-link" href="/work/mini-redis">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="exp rv">
+          <figure class="exp-fig"><a class="frame" href="/work/minihttp" tabindex="-1" aria-hidden="true"><img src="/work/minihttp-chat.webp" alt="" width="1000" height="640" loading="lazy"></a>
+            <p class="note">Without the check, a test really read C:\Windows\win.ini.</p></figure>
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 07</b><span class="st" data-s="completed">Completed</span></div>
+            <span class="label">Systems · From scratch</span>
+            <h3 class="exp-title"><a href="/work/minihttp">minihttp</a></h3>
+            <p class="exp-what">An HTTP/1.1 server on raw sockets, with WebSockets implemented from the RFC and a multi-room chat on top.</p>
+            <a class="arrow-link" href="/work/minihttp">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="exp rv">
+          <figure class="exp-fig"><a class="frame" href="/work/neural-net" tabindex="-1" aria-hidden="true"><img src="/work/nn-learning-curves.webp" alt="" width="1200" height="456" loading="lazy"></a>
+            <p class="note">Broke the bias gradient on purpose. Three tests caught it.</p></figure>
+          <div class="exp-text">
+            <div class="exp-no"><b>EXP. 08</b><span class="st" data-s="completed">Completed</span></div>
+            <span class="label">Machine learning · From scratch</span>
+            <h3 class="exp-title"><a href="/work/neural-net">Neural net in NumPy</a></h3>
+            <p class="exp-what">Dense layers, dropout, Adam and early stopping in NumPy only, with every backward pass checked against numerical gradients.</p>
+            <a class="arrow-link" href="/work/neural-net">Read the case study<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="under-the-hood" aria-labelledby="h-uth">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">03 · Under the Hood</span><h2 id="h-uth">Under the Hood</h2></div><p class="lede">The experiment log: single questions I tested while building, what I expected, and what happened. Everything here comes from the project repositories.</p></div>
+      <div class="toolbar">
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the experiment log</span><input type="search" id="log-q" placeholder="Search the log: sockets, gradients, Redis…" autocomplete="off"></label>
+        <span class="count" id="log-count" aria-live="polite">8 entries</span>
+      </div>
+      <div class="log" id="log">
+        <details class="entry" data-q="tcp stream parser buffer redis resp pipelining partial">
+          <summary><span class="e-no">EXPERIMENT 001</span><span class="e-title">TCP is a stream, not messages</span><span class="e-proj">mini-redis</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Parse Redis commands correctly however the bytes arrive.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If the parser works on a growing buffer and says "need more data" for a partial command, no split can break it.</dd></div>
+            <div><dt>Approach</dt><dd>A test cuts a command at every possible byte, and another sends a pipelined batch in one write.</dd></div>
+            <div><dt>Observations</dt><dd>Client-supplied lengths can't be trusted, so bulk strings are capped at 1 MB and the pending buffer at 2 MB.</dd></div>
+            <div><dt>Outcome</dt><dd>The parser returns each complete command from a batch, one at a time, and waits on partial ones.</dd></div>
+            <div><dt>Lesson</dt><dd>A read from a socket is not a message. Framing is the protocol's job, and mine.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="windows ipv6 localhost slow tests profiling bug 2 seconds">
+          <summary><span class="e-no">EXPERIMENT 002</span><span class="e-title">Why every connection took two seconds</span><span class="e-proj">mini-redis</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Find out why the test suite took 55 seconds.</dd></div>
+            <div><dt>Hypothesis</dt><dd>Something per connection was slow, not the commands themselves.</dd></div>
+            <div><dt>Approach</dt><dd>Profiling showed every connection took exactly 2 seconds.</dd></div>
+            <div><dt>Observations</dt><dd>On Windows, <code>localhost</code> resolves to IPv6 <code>::1</code> first, and the server only listened on IPv4, so each client waited for the IPv6 attempt to time out.</dd></div>
+            <div><dt>Outcome</dt><dd>The server now binds both addresses. The suite takes 1.6 s, and a first reply arrives in 37 ms.</dd></div>
+            <div><dt>Lesson</dt><dd>A suspiciously round number is a clue. Measure before guessing.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="redis conformance real redis ci tests incr ttl behaviour">
+          <summary><span class="e-no">EXPERIMENT 003</span><span class="e-title">Behaving exactly like Redis</span><span class="e-proj">mini-redis</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Make mini-redis indistinguishable from Redis for the commands it supports.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If my reading of Redis is right, the same tests pass against mini-redis and a real Redis server.</dd></div>
+            <div><dt>Approach</dt><dd>Conformance tests use the official client and run in CI against both, including SET options, TTL rounding, 64-bit overflow and INCR rejecting "+1", "01" and " 1".</dd></div>
+            <div><dt>Observations</dt><dd>Error messages had to match Redis's wording exactly for clients to behave the same.</dd></div>
+            <div><dt>Outcome</dt><dd>49 tests pass, and the real-Redis run keeps my assumptions honest.</dd></div>
+            <div><dt>Lesson</dt><dd>Testing against the real thing beats testing against my own idea of it.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="http server sockets path traversal security windows smuggling content-length">
+          <summary><span class="e-no">EXPERIMENT 004</span><span class="e-title">Treating every byte as untrusted</span><span class="e-proj">minihttp</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Reject malformed and malicious HTTP requests with the right status codes.</dd></div>
+            <div><dt>Hypothesis</dt><dd>Resolving a path and then requiring it to stay inside the static root stops traversal tricks.</dd></div>
+            <div><dt>Approach</dt><dd>Six traversal variants, request smuggling cases and size limits, each with a test. Then I removed the checks to see whether the tests noticed.</dd></div>
+            <div><dt>Observations</dt><dd>In Python on Windows, joining the root with <code>C:\…</code> discards the root. With the check removed, a test really read <code>C:\Windows\win.ini</code>.</dd></div>
+            <div><dt>Outcome</dt><dd>7 tests failed without the traversal check and 2 without the Content-Length check, so the tests do their job.</dd></div>
+            <div><dt>Lesson</dt><dd>A security test only counts if it fails when the defence is gone.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="websocket heartbeat shutdown select race close code rfc 6455">
+          <summary><span class="e-no">EXPERIMENT 005</span><span class="e-title">WebSockets that shut down cleanly</span><span class="e-proj">minihttp</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Implement RFC 6455 from scratch, including heartbeats and graceful shutdown.</dd></div>
+            <div><dt>Hypothesis</dt><dd>A raw client that misbehaves on purpose should always get the correct close code.</dd></div>
+            <div><dt>Approach</dt><dd>Tests send 11 kinds of protocol violation, interleave pings with fragments and shut the server down with sockets open.</dd></div>
+            <div><dt>Observations</dt><dd>Python's buffered socket file refuses every read after a timeout, so heartbeats broke connections. Shutdown hung while a WebSocket was open. A race let a connection close with 1000 instead of 1001.</dd></div>
+            <div><dt>Outcome</dt><dd>WebSockets read the raw socket with <code>select()</code>, shutdown sends 1001 Going Away, and the race test passed 10 of 10 runs after the fix.</dd></div>
+            <div><dt>Lesson</dt><dd>The bugs lived in the edges: timeouts, shutdown and timing between threads.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="backpropagation gradient check numpy neural network numerical bias">
+          <summary><span class="e-no">EXPERIMENT 006</span><span class="e-title">Checking backpropagation by hand</span><span class="e-proj">Neural net</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Be sure every hand-written backward pass is correct.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If backprop is right, it agrees with numerical gradients, (L(θ+ε) − L(θ−ε)) / 2ε, to a relative error below 10⁻⁷.</dd></div>
+            <div><dt>Approach</dt><dd>Gradient checks for every layer type, the loss and the input gradient. Then I changed the bias gradient from sum to mean, a common real bug.</dd></div>
+            <div><dt>Observations</dt><dd>In practice the error is about 10⁻¹⁰. With the planted bug, three tests failed and pointed at exactly that parameter.</dd></div>
+            <div><dt>Outcome</dt><dd>The library matches scikit-learn's MLP on the digits dataset over five seeds. The gap between them is smaller than the variation between seeds.</dd></div>
+            <div><dt>Lesson</dt><dd>"Matches" is the honest word. Five seeds can't show that one beats the other.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="agent llm safety tools permissions audit json koda prompt injection">
+          <summary><span class="e-no">EXPERIMENT 007</span><span class="e-title">Making a model ask before it acts</span><span class="e-proj">Koda</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Let an LLM use tools without letting its output trigger actions directly.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If the model can only propose a JSON decision, and Python decides, a wrong or injected instruction can't run on its own.</dd></div>
+            <div><dt>Approach</dt><dd>Every proposed call passes an allowlist, a Pydantic schema, named permissions and a risk level. Tool output goes back to the model as labelled, untrusted data.</dd></div>
+            <div><dt>Observations</dt><dd>The audit log has to be written before the tool runs. If that write fails, the tool doesn't run.</dd></div>
+            <div><dt>Outcome</dt><dd>No tool can delete anything, and anything that publishes or overwrites always asks first.</dd></div>
+            <div><dt>Lesson</dt><dd>Treat the model as untrusted input, like any other input.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" data-q="nasa evidence labels verified interpretation unknown hackathon data sources">
+          <summary><span class="e-no">EXPERIMENT 008</span><span class="e-title">Labelling what we don't know</span><span class="e-proj">Lunar Echoes</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Teach space history to children without stating anything we couldn't source.</dd></div>
+            <div><dt>Hypothesis</dt><dd>Labelling every statement as Verified, Interpretation, Unknown or Hypothetical makes the gaps part of the lesson.</dd></div>
+            <div><dt>Approach</dt><dd>Each of the 12 objects carries its NASA NSSDCA record ID. Where no source gave a value, the app shows "Not available" instead of guessing.</dd></div>
+            <div><dt>Observations</dt><dd>Only one before-and-after photo pair had NASA's own confirmation of matching geometry, so only that pair got a comparison slider.</dd></div>
+            <div><dt>Outcome</dt><dd>Games like "Evidence or Assumption?" and the rover lab always offer "Insufficient evidence" as a valid answer.</dd></div>
+            <div><dt>Lesson</dt><dd>"We don't know" is information too.</dd></div>
+          </dl></div>
+        </details>
+        <p class="empty" id="log-empty" hidden>No entries match that search.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="field-notes" aria-labelledby="h-field">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">04 · Field Notes</span><h2 id="h-field">Field Notes</h2></div><p class="lede">A timeline of what I've done since starting university, and a diary of screenshots from the builds.</p></div>
+      <div class="field">
+        <div>
+          <h3>Timeline</h3>
+          <div class="chips" role="group" aria-label="Filter the timeline" id="tl-filter">
+            <button type="button" class="chip" data-k="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-k="hackathon" aria-pressed="false">Hackathons</button>
+            <button type="button" class="chip" data-k="build" aria-pressed="false">Builds</button>
+            <button type="button" class="chip" data-k="learning" aria-pressed="false">Learning &amp; roles</button>
+          </div>
+          <ol class="tl" id="tl" reversed>
+            <li data-k="build"><time>Dec 2026</time><div><b>Ten new experiments on GitHub</b><span>Visual SLAM, a self-taught chess engine, a GPU in Verilog, an LLM inference engine and more. Listed in the archive.</span></div></li>
+            <li data-k="build"><time>Nov 2026</time><div><b>Luna Space v1.0</b><span>Specified in six documents, then built in phases with a decision record for each choice.</span></div></li>
+            <li data-k="hackathon"><time>Nov 2026</time><div><b>NASA Space Apps Challenge, VIT-AP<em>Hackathon</em></b><span>Lunar Echoes, with Yaswanth Botu.</span></div></li>
+            <li data-k="learning"><time>Nov 2026</time><div><b>Singularity Research Lab internship work</b><span>Environment setup, NumPy fundamentals and a data mini-project.</span></div></li>
+            <li data-k="hackathon"><time>Nov 2026</time><div><b>Agentic AI Hackathon '26<em>Hackathon</em></b><span>Followthrough: a meeting-to-execution agent that catches decisions contradicting earlier ones.</span></div></li>
+            <li data-k="hackathon"><time>Oct 2026</time><div><b>Four more hackathon builds<em>Hackathon</em></b><span>RepoPilot (solo), SafeClick AI, ResourceMind AI and CrisisSense AI.</span></div></li>
+            <li data-k="build"><time>Oct 2026</time><div><b>From-scratch month</b><span>minihttp, mini-redis and the NumPy neural network, then Koda v1.0 and CardioAI.</span></div></li>
+            <li data-k="hackathon"><time>Sep 2026</time><div><b>Google Solution Hunt 2026<em>Hackathon</em></b><span>Team leader. SRM Orbit, with Aislinn Shaikh and Damini Roy.</span></div></li>
+            <li data-k="build"><time>Sep 2026</time><div><b>First GitHub project</b><span>Student Management System, to learn project structure and publishing.</span></div></li>
+            <li data-k="learning"><time>2026</time><div><b>Started at SRM University-AP</b><span>Integrated M.Tech, CSE (AI &amp; ML). Joined E-Cell's events and operations team.</span></div></li>
+          </ol>
+        </div>
+        <div class="diary">
+          <h3>Behind the build</h3>
+          <p>Screenshots I took while running the projects, and figures the projects produced. Select one to see it larger.</p>
+          <div class="shots">
+            <figure class="shot"><button type="button" data-zoom><img src="/work/srm-orbit-home.webp" alt="SRM Orbit home screen with a search box and example questions" width="1600" height="1000" loading="lazy"></button><figcaption><b>SRM Orbit.</b> The home screen, running on sample campus data.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/lunar-echoes-rover.webp" alt="Lunar Echoes Rover Rescue mission picker for the Moon and Mars" width="1440" height="900" loading="lazy"></button><figcaption><b>Lunar Echoes.</b> Rover Rescue, where every reading is labelled simulated.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/koda-dashboard.webp" alt="Koda dashboard with tasks, today's classes, subject progress and the weekly planner" width="1440" height="900" loading="lazy"></button><figcaption><b>Koda.</b> The local dashboard on a fresh install.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/cardioai-performance.webp" alt="CardioAI model performance page with ROC curve and confusion matrix" width="1600" height="1000" loading="lazy"></button><figcaption><b>CardioAI.</b> Test metrics and model comparison inside the app.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/nn-confusion.webp" alt="Confusion matrix of the NumPy network on the digits test set" width="552" height="504" loading="lazy"></button><figcaption><b>Neural net.</b> Most mistakes: 3 as 8, 1 as 8, 4 as 9.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/repopilot-dashboard.webp" alt="RepoPilot dashboard with a health score and a fix-next plan" width="1280" height="800" loading="lazy"></button><figcaption><b>RepoPilot.</b> A repository health report.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/resourcemind-overview.webp" alt="ResourceMind AI overview of forecast demand, team capacity and the optimised plan" width="1440" height="900" loading="lazy"></button><figcaption><b>ResourceMind AI.</b> Synthetic data, real optimiser.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/safeclick-result.webp" alt="SafeClick AI explaining the warning signs in a suspicious message" width="1440" height="900" loading="lazy"></button><figcaption><b>SafeClick AI.</b> Warning signs explained in plain language.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="archive" aria-labelledby="h-arc">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">05 · The Archive</span><h2 id="h-arc">The Archive</h2></div><p class="lede">Everything, finished or not. Status labels say where each one really stands, from an idea I'm researching to a project I'd call done.</p></div>
+      <div class="arc-tools">
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the archive</span><input type="search" id="arc-q" placeholder="Search by name or technology" autocomplete="off"></label>
+        <div class="chips" role="group" aria-label="Filter by area" id="arc-filter">
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-f="ai" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="chip" data-f="sys" aria-pressed="false">Systems</button>
+          <button type="button" class="chip" data-f="app" aria-pressed="false">Apps</button>
+          <button type="button" class="chip" data-f="idea" aria-pressed="false">Ideas</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="arc-open"> Unfinished only</label>
+        <span class="count" id="arc-count" aria-live="polite"></span>
+      </div>
+      <div class="arc" id="arc">
+        <a class="row" data-c="app" data-s="prototype" href="/work/srm-orbit"><span class="r-no">01</span><span class="r-name">SRM Orbit<small>Case study</small></span><span class="r-desc">Campus assistant you ask in plain language. Team leader at Google Solution Hunt 2026.<span>Next.js · TypeScript · Gemini API</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="in-progress" href="/work/luna-space"><span class="r-no">02</span><span class="r-name">Luna Space<small>Case study</small></span><span class="r-desc">Private workspace for two collaborators: opportunities, project rooms, calendar, chat and vault.<span>React · TypeScript · Supabase · Cloudflare</span></span><span class="st" data-s="in-progress">In progress</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="prototype" href="/work/lunar-echoes"><span class="r-no">03</span><span class="r-name">Lunar Echoes<small>Case study</small></span><span class="r-desc">NASA Space Apps 2026 archive of equipment left on the Moon and Mars, with every fact sourced.<span>HTML · CSS · JavaScript · NASA NSSDCA</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="prototype" href="/work/cardioai"><span class="r-no">04</span><span class="r-name">CardioAI<small>Case study</small></span><span class="r-desc">Coronary risk for three arteries on a 3D heart, explained with SHAP. Built with a collaborator; educational only.<span>scikit-learn · XGBoost · SHAP · FastAPI · React Three Fiber</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="in-progress" href="/work/koda"><span class="r-no">05</span><span class="r-name">Koda<small>Case study</small></span><span class="r-desc">Local study assistant where the LLM proposes and Python decides. Gmail, Classroom and Chrome links are proposals.<span>Python · FastAPI · Pydantic · SQLite · Ollama</span></span><span class="st" data-s="in-progress">In progress</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="completed" href="/work/mini-redis"><span class="r-no">06</span><span class="r-name">mini-redis<small>Case study</small></span><span class="r-desc">Redis-compatible server: RESP2 and RESP3, expiry, pipelining, append-only persistence.<span>Python · asyncio</span></span><span class="st" data-s="completed">Completed</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="completed" href="/work/minihttp"><span class="r-no">07</span><span class="r-name">minihttp<small>Case study</small></span><span class="r-desc">HTTP/1.1 server from raw sockets, WebSockets from the RFC, and a chat demo.<span>Python · sockets</span></span><span class="st" data-s="completed">Completed</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="completed" href="/work/neural-net"><span class="r-no">08</span><span class="r-name">Neural net in NumPy<small>Case study</small></span><span class="r-desc">Hand-written backprop verified by numerical gradient checks; matches scikit-learn's MLP on digits.<span>NumPy · scikit-learn</span></span><span class="st" data-s="completed">Completed</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="prototype" href="https://github.com/iwan-adler/followthrough" target="_blank" rel="noopener"><span class="r-no">09</span><span class="r-name">Followthrough<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Turns meetings into tracked work and flags decisions that contradict earlier ones. Agentic AI Hackathon '26.<span>Python · LLM extraction · SQLite</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="prototype" href="https://github.com/iwan-adler/safeclick-ai" target="_blank" rel="noopener"><span class="r-no">10</span><span class="r-name">SafeClick AI<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Scam-awareness companion that explains warning signs in messages and screenshots, on the device.<span>Next.js · TypeScript · tesseract.js</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="prototype" href="https://github.com/iwan-adler/repopilot" target="_blank" rel="noopener"><span class="r-no">11</span><span class="r-name">RepoPilot<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Rule-based health score for any public GitHub repository, with evidence and a fix-next plan. Solo, Galuxium Nexus V2.<span>TypeScript · Next.js</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="prototype" href="https://github.com/iwan-adler/resourcemind-ai" target="_blank" rel="noopener"><span class="r-no">12</span><span class="r-name">ResourceMind AI<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Forecasts emergency demand by zone and recommends where to move teams. Synthetic data only.<span>Python · OR-Tools CP-SAT · Streamlit</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="prototype" href="https://github.com/iwan-adler/crisissense-ai" target="_blank" rel="noopener"><span class="r-no">13</span><span class="r-name">CrisisSense AI<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Block-by-block heat risk for a city from satellite, map and weather data. Team project.<span>JavaScript · Landsat · OpenStreetMap</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="completed" href="https://github.com/iwan-adler/sms-spam-classifier" target="_blank" rel="noopener"><span class="r-no">14</span><span class="r-name">SMS Spam Classifier<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Spam or ham, built around leakage-free evaluation and a precision-first threshold.<span>scikit-learn · FastAPI</span></span><span class="st" data-s="completed">Completed</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="prototype" href="https://github.com/iwan-adler/ai-study-planner" target="_blank" rel="noopener"><span class="r-no">15</span><span class="r-name">AI Study Planner<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Schedules tasks around deadlines and availability, and replans after missed sessions.<span>FastAPI · SQLAlchemy · SQLite</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="prototype" href="https://github.com/iwan-adler/campus-lost-and-found" target="_blank" rel="noopener"><span class="r-no">16</span><span class="r-name">Campus Lost &amp; Found<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Report, search and claim items, with finders verifying claims first.<span>FastAPI · SQLite · JavaScript</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="prototype" href="https://github.com/iwan-adler/api-health-monitor" target="_blank" rel="noopener"><span class="r-no">17</span><span class="r-name">API Health Monitor<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Self-hosted uptime checker with history, uptime and latency over a REST API.<span>FastAPI · HTTPX · SQLite</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="prototype" href="https://github.com/iwan-adler/career-inbox-automation" target="_blank" rel="noopener"><span class="r-no">18</span><span class="r-name">Career Inbox Automation<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">n8n workflow that sorts career emails and drafts replies for review. It never sends on its own.<span>n8n · Gmail · JavaScript</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="app" data-s="completed" href="https://github.com/iwan-adler/Student_management_system" target="_blank" rel="noopener"><span class="r-no">19</span><span class="r-name">Student Management System<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">My first GitHub project, to learn project structure and how to publish.<span>Python · Tkinter · SQLite</span></span><span class="st" data-s="completed">Completed</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="learning" href="https://github.com/iwan-adler/singularity-lab-internship" target="_blank" rel="noopener"><span class="r-no">20</span><span class="r-name">SRL internship work<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Singularity Research Lab, Fall 2026: setup, NumPy practice and a data mini-project.<span>Python · Jupyter · NumPy</span></span><span class="st" data-s="learning">Learning</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="experimenting" href="https://github.com/iwan-adler/kiln" target="_blank" rel="noopener"><span class="r-no">21</span><span class="r-name">kiln<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">LLM inference engine in Rust with no dependencies, loading Hugging Face checkpoints on a CPU.<span>Rust · SIMD · quantisation</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="experimenting" href="https://github.com/iwan-adler/riscbox" target="_blank" rel="noopener"><span class="r-no">22</span><span class="r-name">riscbox<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">64-bit RISC-V emulator that boots Linux in a terminal or a browser tab.<span>Rust · WebAssembly</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="experimenting" href="https://github.com/iwan-adler/ferrite" target="_blank" rel="noopener"><span class="r-no">23</span><span class="r-name">ferrite<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">A GPU designed in Verilog: SIMT cores, warp scheduling, an assembler and test kernels.<span>Verilog · Python</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="experimenting" href="https://github.com/iwan-adler/waypoint" target="_blank" rel="noopener"><span class="r-no">24</span><span class="r-name">waypoint<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Visual SLAM from phone video in NumPy: camera tracking, a 3D map and loop closure.<span>Python · NumPy</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="experimenting" href="https://github.com/iwan-adler/autodidact" target="_blank" rel="noopener"><span class="r-no">25</span><span class="r-name">autodidact<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Chess engine that learns only from self-play, in the style of AlphaZero.<span>Rust · PyTorch</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="experimenting" href="https://github.com/iwan-adler/blindfold" target="_blank" rel="noopener"><span class="r-no">26</span><span class="r-name">blindfold<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Classifies images it can't see, using CKKS homomorphic encryption.<span>Rust · WebAssembly</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="experimenting" href="https://github.com/iwan-adler/flock" target="_blank" rel="noopener"><span class="r-no">27</span><span class="r-name">flock<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Phones training one neural network together over WebRTC with a ring all-reduce.<span>JavaScript · WebRTC</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="experimenting" href="https://github.com/iwan-adler/hush" target="_blank" rel="noopener"><span class="r-no">28</span><span class="r-name">hush<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">zk-SNARK system that proves you're over 18 without revealing your birthday.<span>Rust · Groth16</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="sys" data-s="experimenting" href="https://github.com/iwan-adler/backstep" target="_blank" rel="noopener"><span class="r-no">29</span><span class="r-name">backstep<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Time-travel debugger for Python: record once, step backwards, ask where a value came from.<span>Python · sys.monitoring</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <a class="row" data-c="ai" data-s="experimenting" href="https://github.com/iwan-adler/earmark" target="_blank" rel="noopener"><span class="r-no">30</span><span class="r-name">earmark<svg aria-hidden="true"><use href="#i-ext"/></svg></span><span class="r-desc">Song recognition from noisy phone audio, using constellation hashes.<span>Python · NumPy</span></span><span class="st" data-s="experimenting">Experimenting</span><span class="r-year">2026</span></a>
+        <div class="row" data-c="idea" data-s="researching"><span class="r-no">31</span><span class="r-name">Offline SOS mesh</span><span class="r-desc">Emergency messages phone to phone over Bluetooth Low Energy, possibly LoRa relays, when networks are down.<span>Proposed design</span></span><span class="st" data-s="researching">Researching</span><span class="r-year">2026</span></div>
+        <div class="row" data-c="idea" data-s="researching"><span class="r-no">32</span><span class="r-name">Disaster and geospatial AI</span><span class="r-desc">Combining weather feeds, satellite imagery, sensors and reports to see where floods or storms may worsen.<span>Concept</span></span><span class="st" data-s="researching">Researching</span><span class="r-year">2026</span></div>
+        <p class="empty" id="arc-empty" hidden>Nothing in the archive matches that.</p>
       </div>
     </div>
   </section>

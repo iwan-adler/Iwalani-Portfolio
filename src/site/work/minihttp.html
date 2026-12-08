@@ -1,0 +1,43 @@
+<main class="cs" id="main">
+  <header class="cs-head wrap">
+    <a class="back" href="/#experiments"><svg aria-hidden="true"><use href="#i-left"/></svg>All experiments</a>
+    <div class="cs-top"><span class="label">Experiment 07 · Systems · From scratch</span><span class="label">October 2026</span></div>
+    <h1 class="cs-title">minihttp</h1>
+    <p class="cs-lede">An HTTP/1.1 server written with only Python's socket module, with WebSockets implemented from RFC 6455 and a multi-room chat on top.</p>
+    <dl class="cs-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Built with</dt><dd>Python, sockets, no frameworks</dd></div><div><dt>Tests</dt><dd>102, many over real sockets</dd></div><div><dt>Status</dt><dd><span class="st" data-s="completed">Completed</span> with documented limits</dd></div><div><dt>Links</dt><dd><a href="https://github.com/iwan-adler/http-server-from-scratch" target="_blank" rel="noopener">Code</a></dd></div></dl>
+  </header>
+  <figure class="cs-fig wrap fig"><button type="button" class="frame zoomable" data-zoom style="width:100%"><img src="/work/minihttp-chat.webp" alt="minihttp chat page with two users exchanging messages" width="1000" height="640"></button><figcaption><b>Fig. 1</b> The chat demo running on minihttp, with a demo conversation between two browser tabs.</figcaption></figure>
+  <div class="cs-body wrap">
+    <section class="cs-sec" aria-labelledby="s01"><span class="label">Section 01</span><div class="txt"><h2 id="s01">The Problem</h2><p>Frameworks like FastAPI and servers like Uvicorn or nginx hide what happens between a socket and a handler. I wanted to see it and show I understood it in code and tests.</p></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s02"><span class="label">Section 02</span><div class="txt"><h2 id="s02">The Initial Idea</h2><p>Parse requests byte by byte, route them, serve files, keep connections alive, and reject malformed or malicious input with the correct status code.</p></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s03"><span class="label">Section 03</span><div class="txt"><h2 id="s03">The Approach</h2><p>Build the parser defensively first, then the router and static files, then the server loop, and only then WebSockets. Every defence gets a test, and then I removed defences to see whether the tests noticed.</p></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s04"><span class="label">Section 04</span><div class="txt"><h2 id="s04">Under the Hood</h2><p>Requests follow RFC 9112: case-insensitive repeated headers, <code>Content-Length</code> bodies, percent-decoded paths, keep-alive for HTTP/1.1, close-by-default for 1.0, and pipelining. After any malformed request the connection is closed, because once the parser has lost its place in the stream, carrying on would be unsafe.</p><div class="table-wrap"><table class="tbl"><thead><tr><th>Attack or mistake</th><th>Defence</th><th>Status</th></tr></thead><tbody><tr><td>Path traversal</td><td>Resolve, then require the path stays inside the root</td><td>404</td></tr><tr><td>Conflicting Content-Length</td><td>Reject</td><td>400</td></tr><tr><td>Transfer-Encoding with Content-Length</td><td>Refuse rather than misread</td><td>501</td></tr><tr><td>Request line over 8 KB</td><td>Reject</td><td>414</td></tr><tr><td>Body over 1 MB</td><td>Reject</td><td>413</td></tr></tbody></table></div></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s05"><span class="label">Section 05</span><div class="txt"><h2 id="s05">Architecture and Technical Decisions</h2><figure class="diagram"><button type="button" class="zoomable" data-zoom style="display:block;width:100%;padding:0;border:0;background:none"><svg class="bp" viewBox="0 0 520 430" role="img" aria-labelledby="fig0-t">
+        <title id="fig0-t">Diagram: how a request travels through minihttp, from the client socket to the parser, router, handler and back.</title>
+        <text x="20" y="30" class="t-h">Fig. 2 · Path of one request</text>
+        <text x="20" y="48" class="t-s">minihttp, an HTTP/1.1 server on raw sockets</text>
+        <rect class="n" x="20" y="78" width="120" height="44"/><text x="34" y="105">client</text>
+        <path class="w" d="M140 100H198" marker-end="url(#ah)"/><text x="146" y="92" class="t-s">TCP</text>
+        <rect class="n" x="200" y="78" width="130" height="44"/><text x="214" y="98">accept loop</text><text x="214" y="113" class="t-s">server.py</text>
+        <path class="w" d="M330 100H378" marker-end="url(#ah)"/>
+        <rect class="n" x="380" y="78" width="120" height="44"/><text x="394" y="98">worker pool</text><text x="394" y="113" class="t-s">N threads</text>
+        <path class="w" d="M440 122V160H275V178" marker-end="url(#ah)"/>
+        <rect class="n k" x="200" y="180" width="150" height="58"/><text x="214" y="202">read_request</text><text x="214" y="218" class="t-s">bytes in, Request out</text><text x="214" y="231" class="t-s">request.py</text>
+        <path class="d" d="M350 198H392"/><text x="398" y="194" class="t-s">line &gt; 8 KB → 414</text><text x="398" y="208" class="t-s">headers &gt; 100 → 431</text><text x="398" y="222" class="t-s">body &gt; 1 MB → 413</text>
+        <path class="w" d="M275 238V268" marker-end="url(#ah)"/>
+        <rect class="n" x="200" y="270" width="150" height="44"/><text x="214" y="290">router</text><text x="214" y="305" class="t-s">/api/hello/{name}</text>
+        <path class="w" d="M240 314V340H110V352" marker-end="url(#ah)"/><path class="w" d="M310 314V352" marker-end="url(#ah)"/>
+        <rect class="n" x="40" y="354" width="140" height="44"/><text x="54" y="374">route handler</text><text x="54" y="389" class="t-s">crash → clean 500</text>
+        <rect class="n" x="240" y="354" width="140" height="44"/><text x="254" y="374">static files</text><text x="254" y="389" class="t-s">traversal → 404</text>
+        <path class="d" d="M20 100V420H500V140"/><text x="408" y="414" class="t-s">response</text>
+      </svg></button><figcaption><b>Fig. 2</b> The request path, drawn from the source.</figcaption></figure><h3>Threads, and their cost</h3><p>One thread accepts connections and hands each to a bounded worker pool. That's simple and correct for blocking handlers, but an idle keep-alive connection holds a worker until its timeout, and each open WebSocket holds one for its whole life. With thousands of idle connections, an event loop would scale better, which is exactly the choice behind Uvicorn and nginx.</p></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s06"><span class="label">Section 06</span><div class="txt"><h2 id="s06">Challenges and Debugging</h2><p>With the traversal check removed, a test really read <code>C:\Windows\win.ini</code>: on Windows, joining a root with an absolute path discards the root. The WebSocket tests found three bugs: heartbeats broke connections because Python's buffered socket file refuses reads after a timeout; shutdown hung with a WebSocket open; and a race closed connections with 1000 instead of 1001.</p></div><aside><p class="note">Without the check, a test really read win.ini.</p></aside></section>
+    <section class="cs-sec" aria-labelledby="s07"><span class="label">Section 07</span><div class="txt"><h2 id="s07">My Contribution</h2><p>A solo project. I built it with an AI coding assistant, and the commit history shows that. I set the goals and scope, ran it, read the tests and checked the results.</p></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s08"><span class="label">Section 08</span><div class="txt"><h2 id="s08">What I Learned</h2><p>A security test only counts if it fails when the defence is gone. And most of the hard bugs were at the edges: timeouts, shutdown and threads.</p></div><aside></aside></section>
+    <section class="cs-sec" aria-labelledby="s09"><span class="label">Section 09</span><div class="txt"><h2 id="s09">Current Status and Future Improvements</h2><p>Complete for its scope. No TLS, no chunked encoding, no HTTP/2 or compression, IPv4 only, and static files are read fully into memory. Each of those could be the next step.</p></div><aside></aside></section>
+  </div>
+  <nav class="cs-next wrap" aria-label="Next case study">
+    <span class="label">Next experiment</span>
+    <a href="/work/neural-net">Neural net in NumPy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+</main>
