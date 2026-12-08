@@ -25,6 +25,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <div className="page-sub" style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: markup }} />
       <Script src="/page.js" strategy="afterInteractive" />
       <Script src="/guide.js" strategy="afterInteractive" />
+      <Script src="/arch.js" strategy="afterInteractive" />
     </>
   );
 }

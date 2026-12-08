@@ -28,6 +28,13 @@
     tlItems.forEach(li => { li.hidden = !(b.dataset.k === 'all' || li.dataset.k === b.dataset.k); });
   }));
 
+  /* ---------- 04 timeline: each entry opens to its story and a related link ---------- */
+  $$('#tl .tl-btn').forEach(b => {
+    const more = document.getElementById(b.getAttribute('aria-controls'));
+    more.hidden = true;
+    b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); more.hidden = !o; });
+  });
+
   /* ---------- 05 archive: search, area filter, unfinished toggle ---------- */
   const rows = $$('#arc .row'), arcQ = $('#arc-q'), arcOpen = $('#arc-open'), arcCount = $('#arc-count'), arcEmpty = $('#arc-empty');
   const arcBtns = $$('#arc-filter .chip');
@@ -41,13 +48,23 @@
       const show = (area === 'all' || r.dataset.c === area) && (!arcOpen.checked || unfinished(r.dataset.s)) && words.every(w => hay.includes(w));
       r.hidden = !show; if (show) n++;
     });
-    arcCount.textContent = plural(n, 'record');
+    arcCount.textContent = plural(n, 'record') + (n < rows.length ? ' of ' + rows.length : '');
+    const rb = $('#arc-reset'); if (rb) rb.disabled = !(words.length || area !== 'all' || arcOpen.checked);
     arcEmpty.hidden = n > 0;
   };
   if (arcQ) {
     arcQ.addEventListener('input', filterArc);
     arcOpen.addEventListener('change', filterArc);
     arcBtns.forEach(b => b.addEventListener('click', () => { area = b.dataset.f; arcBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); filterArc(); }));
+    const reset = () => {
+      arcQ.value = ''; arcOpen.checked = false; area = 'all';
+      arcBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all'));
+      rows.forEach(r => { r.open = false; });
+      filterArc();
+    };
+    $$('#arc-reset, [data-reset]').forEach(b => b.addEventListener('click', () => { reset(); arcQ.focus(); }));
+    // links elsewhere on the page that open the archive with a search already typed
+    $$('[data-arc]').forEach(a => a.addEventListener('click', () => { reset(); arcQ.value = a.dataset.arc; filterArc(); }));
     filterArc();
   }
 
@@ -68,10 +85,34 @@
   const sections = { author: '00', observations: '01', experiments: '02', 'under-the-hood': '03', 'field-notes': '04', archive: '05', correspondence: '06' };
   const cases = ['srm-orbit', 'luna-space', 'lunar-echoes', 'cardioai', 'koda', 'mini-redis', 'minihttp', 'neural-net'];
   const scrollTo = id => { closeTerm(); setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 100); };
+  const titleOf = slug => { const a = document.querySelector('.card-link[href="/work/' + slug + '"]'); return a ? a.textContent.trim() : slug; };
+  const statusOf = slug => { const c = document.querySelector('.card-link[href="/work/' + slug + '"]'); const st = c && c.closest('.exp').querySelector('.st'); return st ? st.textContent.trim() : ''; };
   const cmds = {
+    about: () => {
+      line('Iwalani Rosita', 'g');
+      line('First-year Integrated M.Tech, CSE (AI & ML), SRM University-AP. Graduating 2031.');
+      line('Learns by building: an HTTP server on raw sockets, a Redis-compatible server, a neural network in plain NumPy, and apps for campus and hackathon problems.');
+      line('Open to internships, research projects and hackathon teams.');
+      line([{ cls: 'm', text: 'more: ' }, { href: '#author', text: '00 The Author' }]);
+    },
+    projects: () => {
+      line('Case studies (type open <name> to read one):', 'm');
+      cases.forEach(c => line([{ cls: 'c', text: c.padEnd(14) }, { href: '/work/' + c, text: titleOf(c) }, { cls: 'm', text: '  ' + statusOf(c) }]));
+      line([{ cls: 'm', text: 'everything else: ' }, { href: '#archive', text: '05 The Archive' }, { cls: 'm', text: ' (' + rows.length + ' records)' }]);
+    },
+    skills: () => {
+      [['languages ', 'Python, TypeScript, JavaScript, C, HTML and CSS'], ['frameworks', 'React, Next.js, FastAPI'], ['ml        ', 'scikit-learn, NumPy'], ['tools     ', 'Git, GitHub, Vercel']]
+        .forEach(([k, v]) => line([{ cls: 'c', text: k + '  ' }, v]));
+      line('Taken from the projects on this site. No ratings.', 'm');
+    },
+    experiments: () => {
+      line('Experiment log (single questions tested while building):', 'm');
+      entries.forEach(e => { const t = e.querySelector('.e-title'), no = e.querySelector('.e-no'); line([{ cls: 'c', text: (no ? no.textContent.trim() : '').padEnd(10) }, t ? t.textContent.trim() : '']); });
+      line([{ cls: 'm', text: 'read them: ' }, { href: '#under-the-hood', text: '03 Under the Hood' }, { cls: 'm', text: '  or try: log sockets' }]);
+    },
     help: () => {
-      line('Commands:', 'm');
-      [['ls', 'list the sections'], ['cd <section>', 'go to a section, e.g. cd archive'], ['open <project>', 'open a case study, e.g. open luna-space'], ['search <words>', 'search the archive'], ['log <words>', 'search the experiment log'], ['contact', 'how to reach me'], ['guide', 'open the AI portfolio guide'], ['theme [light|dark]', 'switch the theme'], ['clear', 'clear the screen'], ['exit', 'close (or press Esc)']]
+      line('This command line only moves around this journal. It does not run anything on a computer.', 'm');
+      [['about', 'who keeps this journal'], ['projects', 'the case studies, with links'], ['skills', 'languages and tools I use'], ['experiments', 'the experiment log'], ['ls', 'list the sections'], ['cd <section>', 'go to a section, e.g. cd archive'], ['open <project>', 'open a case study, e.g. open luna-space'], ['search <words>', 'search the archive'], ['log <words>', 'search the experiment log'], ['contact', 'how to reach me'], ['guide', 'open the AI portfolio guide'], ['theme [light|dark]', 'switch the theme'], ['clear', 'clear the screen'], ['exit', 'close (or press Esc)']]
         .forEach(([c, d]) => line([{ cls: 'c', text: c.padEnd(20) }, d]));
     },
     ls: () => { Object.entries(sections).forEach(([id, n]) => line([{ cls: 'm', text: n + '  ' }, { cls: 'c', text: id }])); line(['case studies: ', cases.join('  ')], 'm'); },
@@ -101,15 +142,17 @@
     clear: () => { out.textContent = ''; },
     exit: () => closeTerm(),
   };
-  cmds.goto = cmds.cd; cmds.twin = cmds.guide; cmds.find = cmds.search;
+  cmds.goto = cmds.cd; cmds.twin = cmds.guide; cmds.find = cmds.search; cmds.whoami = cmds.about;
   const run = raw => {
     const v = raw.trim(); line([{ cls: 'm', text: '> ' }, v]);
     if (!v) return;
     hist.unshift(v); hi = -1;
     const [c, ...args] = v.split(/\s+/); const fn = cmds[c.toLowerCase()];
-    fn ? fn(args) : line('Unknown command "' + c + '". Type help.', 'm');
+    if (fn) return fn(args);
+    const near = Object.keys(cmds).filter(k => k.startsWith(c.toLowerCase().slice(0, 2)));
+    line('Unknown command "' + c + '". ' + (near.length ? 'Did you mean ' + near.slice(0, 3).join(', ') + '? ' : '') + 'Type help to see what works.', 'm');
   };
-  ['help', 'ls', 'cd archive', 'open luna-space', 'search rust', 'contact'].forEach(c => {
+  ['help', 'about', 'projects', 'skills', 'experiments', 'contact'].forEach(c => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c;
     b.addEventListener('click', () => { run(c); input.focus(); }); $('#term-chips').append(b);
   });
@@ -119,7 +162,8 @@
     setTimeout(() => input.focus(), 30);
   }
   function closeTerm() { term.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  $('#term-btn').addEventListener('click', openTerm);
+  $$('#term-btn, [data-term]').forEach(b => b.addEventListener('click', openTerm));
+  out.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); scrollTo(a.getAttribute('href').slice(1)); } });
   $('#term-close').addEventListener('click', closeTerm);
   term.addEventListener('click', e => { if (e.target === term) closeTerm(); });
   form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
