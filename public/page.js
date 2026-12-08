@@ -70,6 +70,24 @@
     if (n) n.setAttribute('aria-expanded', n.getAttribute('aria-expanded') !== 'true');
   });
 
+  /* blueprint figures draw their lines the first time they come into view */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const svgs = $$('svg.bp');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const svg = e.target, parts = [...svg.querySelectorAll('.w, .n')];
+      svg.classList.add('drawing');
+      parts.forEach((p, i) => { p.style.transition = 'stroke-dashoffset 1s var(--ease) ' + Math.min(i * 45, 700) + 'ms'; p.style.strokeDashoffset = '0'; });
+      setTimeout(() => { svg.classList.remove('pre', 'drawing'); parts.forEach(p => { p.style.transition = p.style.strokeDasharray = p.style.strokeDashoffset = ''; }); }, 1900);
+    }), { rootMargin: '0px 0px -10% 0px', threshold: .15 });
+    svgs.forEach(svg => {
+      svg.classList.add('pre');
+      svg.querySelectorAll('.w, .n').forEach(p => { const L = p.getTotalLength ? Math.ceil(p.getTotalLength()) : 0; if (L) { p.style.strokeDasharray = L; p.style.strokeDashoffset = L; } });
+      io.observe(svg);
+    });
+  }
+
   /* lightbox for screenshots and diagrams */
   const lb = $('#lightbox'), lbIn = $('#lb-in'), lbNav = $('#lb-nav'), lbCount = $('#lb-count');
   if (lb && lbIn && typeof lb.showModal === 'function') {

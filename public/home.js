@@ -68,6 +68,26 @@
     filterArc();
   }
 
+  /* ---------- 05 archive: screenshot preview on hover (mouse only) ---------- */
+  const arcBox = $('#arc');
+  if (arcBox && matchMedia('(hover: hover) and (min-width: 900px)').matches) {
+    const peek = document.createElement('img');
+    peek.className = 'arc-peek'; peek.alt = ''; peek.setAttribute('aria-hidden', 'true'); peek.decoding = 'async';
+    arcBox.append(peek);
+    let cur = null;
+    rows.forEach(r => {
+      if (!r.dataset.shot) return;
+      r.addEventListener('mouseenter', () => {
+        cur = r;
+        if (peek.getAttribute('src') !== r.dataset.shot) peek.src = r.dataset.shot;
+        peek.style.top = (r.offsetTop + r.querySelector('summary').offsetHeight / 2) + 'px';
+        peek.classList.add('on');
+      });
+      r.addEventListener('mouseleave', () => { if (cur === r) peek.classList.remove('on'); });
+      r.addEventListener('toggle', () => { if (r.open) peek.classList.remove('on'); });
+    });
+  }
+
   /* ---------- command line ---------- */
   const term = $('#term'), out = $('#term-out'), input = $('#term-input'), form = $('#term-form');
   if (!term) return;

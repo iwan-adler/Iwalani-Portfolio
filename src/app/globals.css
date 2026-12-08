@@ -598,3 +598,64 @@ details.row:hover .r-name{color:var(--deep)}
 }
 @media print{.progress,.kbd-hint{display:none}.js .note-more{display:block}}
 @media (prefers-reduced-motion:reduce){.exp-card:hover .card-link > span,.exp-card:focus-within .card-link > span,.arch-node:hover{transform:none}.exp-card:hover .frame img,.exp-card:focus-within .frame img{transform:none}}
+
+/* =========================================================
+   Working models: request tracer, protocol lab, drawn figures
+   ========================================================= */
+/* figures draw themselves in, once */
+.bp.pre text{opacity:0}
+.bp.pre .w{marker-end:none}
+.bp.drawing text{opacity:1;transition:opacity .6s ease .45s}
+
+/* Fig. 0: send a request through minihttp */
+.bp .pkt{fill:var(--deep);opacity:0;transition:fill .25s}
+.bp .pkt.show{opacity:1}
+.bp .pkt.bad{fill:#9A3B2E}
+.bp [data-n]{transition:fill .3s,stroke .3s}
+.bp [data-n].on{fill:color-mix(in srgb,var(--mist) 45%,var(--sheet));stroke:var(--deep)}
+.bp [data-n].bad{stroke:#9A3B2E;stroke-width:1.8}
+[data-theme="dark"] .bp .pkt.bad,[data-theme="dark"] .bp [data-n].bad{fill:#E59A8C;stroke:#E59A8C}
+[data-theme="dark"] .bp [data-n].bad{fill:var(--sheet)}
+.tracer{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);padding:12px 14px}
+.tr-bar{display:grid;gap:8px}
+.tr-bar .chip{font-size:.72rem;padding:6px 9px}
+.tr-log{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font:400 .76rem/1.5 var(--f-mono);min-height:0}
+.tr-log:empty{display:none}
+.tr-log li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;animation:fadeIn .25s var(--ease)}
+.tr-log b{font-weight:500;color:var(--steel-t)}
+.tr-log span{color:var(--ink);overflow-wrap:anywhere}
+.tr-log li.ok span{color:var(--deep);font-weight:500}
+.tr-log li.bad span{color:#9A3B2E;font-weight:500}
+[data-theme="dark"] .tr-log li.bad span{color:#E59A8C}
+.tr-note{margin:10px 0 0;font:400 .7rem/1.45 var(--f-mono);color:var(--steel-t)}
+@media (max-width:520px){.tr-log li{grid-template-columns:1fr;gap:0}}
+
+/* mini-redis: protocol lab */
+.lab{margin:24px 0 8px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background-color:var(--sheet);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+.lab-in{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);font:400 .9rem var(--f-mono)}
+.lab-in:focus-within{border-color:var(--deep)}
+.lab-in label{color:var(--steel-t)}
+.lab-in input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;color:var(--ink)}
+.lab-in .btn{padding:8px 14px;font-size:.82rem}
+.lab-ex{margin:10px 0 4px}
+.lab-ex .chip{font-size:.72rem;padding:6px 9px}
+.lab-out{display:grid;gap:12px;margin-top:12px}
+.lab-empty{margin:0;font:400 .8rem/1.5 var(--f-mono);color:var(--steel-t)}
+.lab-card{border-left:2px solid var(--deep);padding:2px 0 2px 14px;display:grid;gap:8px;animation:fadeIn .3s var(--ease)}
+.lab-card + .lab-card{opacity:.6;border-left-color:var(--mist)}
+.lab-cmd{margin:0;font:500 .86rem var(--f-mono)}
+.lab-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:start}
+.lab-row .label{font-size:.64rem;padding-top:3px}
+.lab-row .bytes{display:block;background:var(--paper);border:1px solid var(--line);padding:6px 9px;font:400 .8rem/1.55 var(--f-mono);overflow-wrap:anywhere;white-space:pre-wrap}
+.lab-row .bytes i{font-style:normal;color:var(--steel-t);opacity:.75}
+.lab-txt{font:400 .8rem/1.5 var(--f-mono);color:var(--steel-t);padding-top:2px}
+.lab figcaption{margin-top:16px;font:400 .78rem/1.5 var(--f-mono);color:var(--steel-t)}
+.lab figcaption b{color:var(--ink);font-weight:500}
+@media (max-width:600px){.lab{padding:12px}.lab-row{grid-template-columns:1fr;gap:4px}}
+
+/* archive: screenshot preview beside the hovered record */
+.arc{position:relative}
+.arc-peek{position:absolute;right:56px;top:0;width:260px;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);padding:5px;box-shadow:0 18px 40px -22px rgba(16,29,43,.45);pointer-events:none;z-index:5;opacity:0;transform:translateY(-50%) rotate(1.5deg) scale(.96);transition:opacity .25s,transform .35s var(--ease),top .35s var(--ease)}
+.arc-peek.on{opacity:1;transform:translateY(-50%) rotate(1.5deg)}
+@media (prefers-reduced-motion:reduce){.arc-peek{transition:opacity .15s}}
