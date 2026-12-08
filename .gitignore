@@ -2,3 +2,7 @@ node_modules
 .next
 out
 .env*
+
+# Written by `next dev` (Next 16); not part of the site
+/AGENTS.md
+/CLAUDE.md
