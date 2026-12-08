@@ -5,7 +5,7 @@
     <h1 class="cs-title">mini-redis</h1>
     <p class="cs-lede">A Redis-compatible key-value server in Python asyncio and the standard library only. The official redis-py client and redis-cli work with it unchanged.</p>
     <dl class="cs-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Built with</dt><dd>Python 3.11+, asyncio, no dependencies</dd></div><div><dt>Tests</dt><dd>49, plus conformance runs against a real Redis 7 in CI</dd></div><div><dt>Status</dt><dd><span class="st" data-s="completed">Completed</span> with documented limits</dd></div><div><dt>Links</dt><dd><a href="https://github.com/iwan-adler/mini-redis" target="_blank" rel="noopener">Code</a></dd></div></dl>
-  </header>
+  <p class="scribble" data-side="r">Clue: "exactly 2 seconds" is never a coincidence.</p></header>
   <figure class="cs-fig wrap diagram"><button type="button" class="zoomable" data-zoom style="display:block;width:100%;padding:0;border:0;background:none"><svg class="bp" viewBox="0 0 640 360" role="img" aria-label="Diagram of mini-redis: clients, RESP parser, one event loop, store and append-only file">
               <text x="20" y="30" class="t-h">Fig. 1 · mini-redis</text>
               <rect class="n" x="20" y="60" width="130" height="78"/><text x="32" y="82">clients</text><text x="32" y="100" class="t-s">redis-py</text><text x="32" y="114" class="t-s">redis-cli</text><text x="32" y="128" class="t-s">nc (inline)</text>

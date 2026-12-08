@@ -5,7 +5,7 @@
     <h1 class="cs-title">Neural net in NumPy</h1>
     <p class="cs-lede">A small neural-network library in NumPy only, with every backward pass verified against numerical gradients.</p>
     <dl class="cs-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Built with</dt><dd>NumPy; scikit-learn for data and comparison</dd></div><div><dt>Tests</dt><dd>24, including gradient checks</dd></div><div><dt>Status</dt><dd><span class="st" data-s="completed">Completed</span></dd></div><div><dt>Links</dt><dd><a href="https://github.com/iwan-adler/neural-net-from-scratch" target="_blank" rel="noopener">Code</a></dd></div></dl>
-  </header>
+  <p class="scribble" data-side="r">Humbling: a plain linear model already gets ~96.8% on digits.</p></header>
   <figure class="cs-fig wrap fig"><button type="button" class="frame zoomable" data-zoom style="width:100%"><img src="/work/nn-learning-curves.webp" alt="Training and validation loss and validation accuracy per epoch" width="1200" height="456"></button><figcaption><b>Fig. 1</b> Learning curves. Validation loss bottoms out around epoch 24, and early stopping restores that epoch.</figcaption></figure>
   <div class="cs-body wrap">
     <section class="cs-sec" aria-labelledby="s01"><span class="label">Section 01</span><div class="txt"><h2 id="s01">The Problem</h2><p>PyTorch and TensorFlow compute gradients automatically. I wanted to understand what they do: the backpropagation maths, numerical stability, initialisation, optimisers and regularisation.</p></div><aside></aside></section>

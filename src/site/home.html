@@ -66,7 +66,7 @@
 <main id="main">
   <section class="sec" id="author" aria-labelledby="h-author">
     <div class="wrap">
-      <div class="sec-head"><div><span class="label">00 · The Author</span><h2 id="h-author">The Author</h2></div><p class="lede">Who keeps this journal, what she studies and how she works.</p></div>
+      <div class="sec-head"><div><span class="label">00 · The Author</span><h2 id="h-author">The Author</h2></div><p class="lede">Who keeps this journal, what she studies and how she works.</p></div><p class="scribble" data-side="r" aria-hidden="false">The IR mark by my name? Drawn by me.</p>
       <div class="author">
         <div class="author-body rv">
           <p class="author-lead">I'm Iwalani. I'm studying Computer Science and Engineering with a specialisation in AI and Machine Learning at SRM University-AP.</p>
@@ -91,7 +91,7 @@
 
   <section class="sec" id="observations" aria-labelledby="h-obs">
     <div class="wrap">
-      <div class="sec-head"><div><span class="label">01 · Observations</span><h2 id="h-obs">Observations</h2></div><p class="lede">What I'm exploring right now, and the question behind each one.</p></div>
+      <div class="sec-head"><div><span class="label">01 · Observations</span><h2 id="h-obs">Observations</h2></div><p class="lede">What I'm exploring right now, and the question behind each one.</p></div><p class="scribble" data-side="l" aria-hidden="false">Currently curious: what a kernel does between my code and the hardware.</p>
       <div class="obs">
         <article class="ob rv"><div class="ob-top"><span class="label">Obs. 01</span><span class="st" data-s="learning">Learning</span></div><h3>Networking</h3><p><i>Trying to understand</i>What TCP actually guarantees, and why my servers had to handle partial reads, pipelined requests and slow clients themselves.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>Both of my servers ran into the same thing: TCP delivers a stream, not messages, so one read can hold half a request or several of them.</dd></div><div><dt>Experimenting with</dt><dd>Keep-alive, pipelining and timeouts in minihttp, and an incremental RESP parser in mini-redis that is tested by cutting a command at every byte.</dd></div><div><dt>Related</dt><dd><a href="/work/minihttp">minihttp</a>, <a href="/work/mini-redis">mini-redis</a></dd></div></dl></details></article>
         <article class="ob rv"><div class="ob-top"><span class="label">Obs. 02</span><span class="st" data-s="researching">Researching</span></div><h3>Linux internals</h3><p><i>Trying to understand</i>How a kernel schedules processes, manages memory and hands work to programs through system calls.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>Koda's sandbox for running code is postponed until I understand how Linux isolates processes well enough to trust it.</dd></div><div><dt>Experimenting with</dt><dd>Reading and notes so far. No project yet.</dd></div><div><dt>Related</dt><dd><a href="/work/koda">Koda</a> (the postponed sandbox)</dd></div></dl></details></article>
@@ -105,7 +105,7 @@
 
   <section class="sec" id="experiments" aria-labelledby="h-exp">
     <div class="wrap">
-      <div class="sec-head"><div><span class="label">02 · Experiments</span><h2 id="h-exp">Experiments</h2></div><p class="lede">Selected projects, written up like lab entries: what it is, my part in it, where it stands. Each one opens a full case study.</p></div>
+      <div class="sec-head"><div><span class="label">02 · Experiments</span><h2 id="h-exp">Experiments</h2></div><p class="lede">Selected projects, written up like lab entries: what it is, my part in it, where it stands. Each one opens a full case study.</p></div><p class="scribble" data-side="r" aria-hidden="false">SRM Orbit: I led a team of three.</p>
 
       <div class="exps">
         <article class="exp rv exp-card">
@@ -139,25 +139,8 @@
             </dl>
             <span class="arrow-link" aria-hidden="true">Read the case study<svg><use href="#i-arrow"/></svg></span>
           </div>
-          <figure class="exp-fig diagram">
-            <a class="frame" href="/work/luna-space" tabindex="-1" aria-hidden="true">
-            <svg class="bp" viewBox="0 0 640 380" role="img" aria-label="Diagram of Luna Space modules on top of Supabase">
-              <text x="20" y="30" class="t-h">Fig. 2 · Luna Space, module map</text>
-              <g><rect class="n" x="20" y="56" width="140" height="50"/><text x="32" y="78">Opportunities</text><text x="32" y="94" class="t-s">link extraction</text>
-              <rect class="n" x="175" y="56" width="140" height="50"/><text x="187" y="78">Project rooms</text><text x="187" y="94" class="t-s">tasks, guests</text>
-              <rect class="n" x="330" y="56" width="140" height="50"/><text x="342" y="78">Calendar</text><text x="342" y="94" class="t-s">reminders, push</text>
-              <rect class="n" x="485" y="56" width="135" height="50"/><text x="497" y="78">Chat</text><text x="497" y="94" class="t-s">DMs, polls</text>
-              <rect class="n" x="20" y="118" width="140" height="44"/><text x="32" y="145">Notepad</text>
-              <rect class="n" x="175" y="118" width="140" height="44"/><text x="187" y="145">Vault + search</text>
-              <rect class="n" x="330" y="118" width="290" height="44"/><text x="342" y="145">Ctrl K command palette</text></g>
-              <path class="w" d="M320 168V196" marker-end="url(#ah)"/>
-              <rect class="n k" x="20" y="198" width="600" height="46"/><text x="32" y="226">React + TypeScript app (Vite), installable on phones and laptops</text>
-              <path class="w" d="M200 244V272" marker-end="url(#ah)"/><path class="w" d="M500 244V272" marker-end="url(#ah)"/>
-              <rect class="n" x="20" y="274" width="360" height="58"/><text x="32" y="296">Supabase</text><text x="32" y="313" class="t-s">Postgres with row-level security, Auth,</text><text x="32" y="326" class="t-s">Realtime, Edge Functions</text>
-              <rect class="n" x="400" y="274" width="220" height="58"/><text x="412" y="296">Cloudflare</text><text x="412" y="313" class="t-s">static host, security headers</text>
-              <text x="20" y="362" class="t-s">CI: lint · types · unit · e2e · pgTAP database tests · bundle secret scan</text>
-            </svg>
-            </a>
+          <figure class="exp-fig">
+            <a class="frame" href="/work/luna-space" tabindex="-1" aria-hidden="true"><img src="/work/luna-opportunities.webp" alt="" width="1600" height="1000" loading="lazy"></a>
             <button type="button" class="note" aria-expanded="false"><span class="note-t">24 design decisions, each one written down.</span><span class="note-more">Each significant choice has an architecture decision record, from date helpers without a library to web push and direct messages.</span></button>
           </figure>
         </article>
@@ -258,7 +241,7 @@
 
   <section class="sec" id="under-the-hood" aria-labelledby="h-uth">
     <div class="wrap">
-      <div class="sec-head"><div><span class="label">03 · Under the Hood</span><h2 id="h-uth">Under the Hood</h2></div><p class="lede">The experiment log: single questions I tested while building, what I expected, and what happened. Everything here comes from the project repositories.</p></div>
+      <div class="sec-head"><div><span class="label">03 · Under the Hood</span><h2 id="h-uth">Under the Hood</h2></div><p class="lede">The experiment log: single questions I tested while building, what I expected, and what happened. Everything here comes from the project repositories.</p></div><p class="scribble" data-side="l" aria-hidden="false">Most of my hard bugs lived at the edges: timeouts, shutdown, threads.</p>
       <div class="toolbar">
         <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the experiment log</span><input type="search" id="log-q" placeholder="Search the log: sockets, gradients, Redis…" autocomplete="off"></label>
         <span class="count" id="log-count" aria-live="polite">8 entries</span>
@@ -359,7 +342,7 @@
 
   <section class="sec" id="field-notes" aria-labelledby="h-field">
     <div class="wrap">
-      <div class="sec-head"><div><span class="label">04 · Field Notes</span><h2 id="h-field">Field Notes</h2></div><p class="lede">A timeline of what I've done since starting university (select an entry to open it), and a diary of screenshots from the builds.</p></div>
+      <div class="sec-head"><div><span class="label">04 · Field Notes</span><h2 id="h-field">Field Notes</h2></div><p class="lede">A timeline of what I've done since starting university (select an entry to open it), and a diary of screenshots from the builds.</p></div><p class="scribble" data-side="r" aria-hidden="false">First repository on GitHub: 17 Sep 2026.</p>
       <div class="field">
         <div>
           <h3>Timeline</h3>
@@ -405,7 +388,7 @@
 
   <section class="sec" id="archive" aria-labelledby="h-arc">
     <div class="wrap">
-      <div class="sec-head"><div><span class="label">05 · The Archive</span><h2 id="h-arc">The Archive</h2></div><p class="lede">Everything, finished or not. Open an entry for its details. Status labels say where each one really stands, from an idea I'm researching to a project I'd call done.</p></div>
+      <div class="sec-head"><div><span class="label">05 · The Archive</span><h2 id="h-arc">The Archive</h2></div><p class="lede">Everything, finished or not. Open an entry for its details. Status labels say where each one really stands, from an idea I'm researching to a project I'd call done.</p></div><p class="scribble" data-side="l" aria-hidden="false">14 of these started in October. It was a busy month.</p>
       <div class="arc-tools">
         <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the archive</span><input type="search" id="arc-q" placeholder="Search by name or technology" autocomplete="off"></label>
         <div class="chips" role="group" aria-label="Filter by area" id="arc-filter">
@@ -420,7 +403,7 @@
       </div>
       <div class="arc" id="arc">
         <details class="row" data-shot="/work/srm-orbit-home.webp" data-c="app" data-s="prototype" data-h><summary><span class="r-no">01</span><span class="r-name">SRM Orbit<small>Case study</small></span><span class="r-desc">Campus assistant you ask in plain language. Team leader at Google Solution Hunt 2026.<span>Next.js · TypeScript · Gemini API</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">Sep 2026</span><span class="e-tog" aria-hidden="true"></span></summary><div class="r-body"><dl><div><dt>Entry</dt><dd>No. 01</dd></div><div><dt>Started</dt><dd>Sep 2026</dd></div><div><dt>Category</dt><dd>Apps, hackathon</dd></div><div><dt>Built with</dt><dd>Next.js · TypeScript · Gemini API</dd></div><div><dt>Status</dt><dd>Prototype</dd></div></dl><a class="arrow-link" href="/work/srm-orbit">Read the SRM Orbit case study<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
-        <details class="row" data-shot="/work/luna-space-signin.webp" data-c="app" data-s="in-progress"><summary><span class="r-no">02</span><span class="r-name">Luna Space<small>Case study</small></span><span class="r-desc">Private workspace for two collaborators: opportunities, project rooms, calendar, chat and vault.<span>React · TypeScript · Supabase · Cloudflare</span></span><span class="st" data-s="in-progress">In progress</span><span class="r-year">Nov 2026</span><span class="e-tog" aria-hidden="true"></span></summary><div class="r-body"><dl><div><dt>Entry</dt><dd>No. 02</dd></div><div><dt>Started</dt><dd>Nov 2026</dd></div><div><dt>Category</dt><dd>Apps</dd></div><div><dt>Built with</dt><dd>React · TypeScript · Supabase · Cloudflare</dd></div><div><dt>Status</dt><dd>In progress</dd></div></dl><a class="arrow-link" href="/work/luna-space">Read the Luna Space case study<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
+        <details class="row" data-shot="/work/luna-opportunities.webp" data-c="app" data-s="in-progress"><summary><span class="r-no">02</span><span class="r-name">Luna Space<small>Case study</small></span><span class="r-desc">Private workspace for two collaborators: opportunities, project rooms, calendar, chat and vault.<span>React · TypeScript · Supabase · Cloudflare</span></span><span class="st" data-s="in-progress">In progress</span><span class="r-year">Nov 2026</span><span class="e-tog" aria-hidden="true"></span></summary><div class="r-body"><dl><div><dt>Entry</dt><dd>No. 02</dd></div><div><dt>Started</dt><dd>Nov 2026</dd></div><div><dt>Category</dt><dd>Apps</dd></div><div><dt>Built with</dt><dd>React · TypeScript · Supabase · Cloudflare</dd></div><div><dt>Status</dt><dd>In progress</dd></div></dl><a class="arrow-link" href="/work/luna-space">Read the Luna Space case study<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
         <details class="row" data-shot="/work/lunar-echoes-home.webp" data-c="app" data-s="prototype" data-h><summary><span class="r-no">03</span><span class="r-name">Lunar Echoes<small>Case study</small></span><span class="r-desc">NASA Space Apps 2026 archive of equipment left on the Moon and Mars, with every fact sourced.<span>HTML · CSS · JavaScript · NASA NSSDCA</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">Nov 2026</span><span class="e-tog" aria-hidden="true"></span></summary><div class="r-body"><dl><div><dt>Entry</dt><dd>No. 03</dd></div><div><dt>Started</dt><dd>Nov 2026</dd></div><div><dt>Category</dt><dd>Apps, hackathon</dd></div><div><dt>Built with</dt><dd>HTML · CSS · JavaScript · NASA NSSDCA</dd></div><div><dt>Status</dt><dd>Prototype</dd></div></dl><a class="arrow-link" href="/work/lunar-echoes">Read the Lunar Echoes case study<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
         <details class="row" data-shot="/work/cardioai-dashboard.webp" data-c="ai" data-s="prototype"><summary><span class="r-no">04</span><span class="r-name">CardioAI<small>Case study</small></span><span class="r-desc">Coronary risk for three arteries on a 3D heart, explained with SHAP. My idea and research, code by Harsh; educational only.<span>scikit-learn · XGBoost · SHAP · FastAPI · React Three Fiber</span></span><span class="st" data-s="prototype">Prototype</span><span class="r-year">Oct 2026</span><span class="e-tog" aria-hidden="true"></span></summary><div class="r-body"><dl><div><dt>Entry</dt><dd>No. 04</dd></div><div><dt>Started</dt><dd>Oct 2026</dd></div><div><dt>Category</dt><dd>AI &amp; ML</dd></div><div><dt>Built with</dt><dd>scikit-learn · XGBoost · SHAP · FastAPI · React Three Fiber</dd></div><div><dt>Status</dt><dd>Prototype</dd></div></dl><a class="arrow-link" href="/work/cardioai">Read the CardioAI case study<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
         <details class="row" data-shot="/work/koda-dashboard.webp" data-c="ai" data-s="in-progress"><summary><span class="r-no">05</span><span class="r-name">Koda<small>Case study</small></span><span class="r-desc">Local study assistant where the LLM proposes and Python decides. Gmail, Classroom and Chrome links are proposals.<span>Python · FastAPI · Pydantic · SQLite · Ollama</span></span><span class="st" data-s="in-progress">In progress</span><span class="r-year">Oct 2026</span><span class="e-tog" aria-hidden="true"></span></summary><div class="r-body"><dl><div><dt>Entry</dt><dd>No. 05</dd></div><div><dt>Started</dt><dd>Oct 2026</dd></div><div><dt>Category</dt><dd>AI &amp; ML</dd></div><div><dt>Built with</dt><dd>Python · FastAPI · Pydantic · SQLite · Ollama</dd></div><div><dt>Status</dt><dd>In progress</dd></div></dl><a class="arrow-link" href="/work/koda">Read the Koda case study<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>

@@ -5,7 +5,7 @@
     <h1 class="cs-title">minihttp</h1>
     <p class="cs-lede">An HTTP/1.1 server written with only Python's socket module, with WebSockets implemented from RFC 6455 and a multi-room chat on top.</p>
     <dl class="cs-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Built with</dt><dd>Python, sockets, no frameworks</dd></div><div><dt>Tests</dt><dd>102, many over real sockets</dd></div><div><dt>Status</dt><dd><span class="st" data-s="completed">Completed</span> with documented limits</dd></div><div><dt>Links</dt><dd><a href="https://github.com/iwan-adler/http-server-from-scratch" target="_blank" rel="noopener">Code</a></dd></div></dl>
-  </header>
+  <p class="scribble" data-side="r">102 tests, many of them over real sockets.</p></header>
   <figure class="cs-fig wrap fig"><button type="button" class="frame zoomable" data-zoom style="width:100%"><img src="/work/minihttp-chat.webp" alt="minihttp chat page with two users exchanging messages" width="1000" height="640"></button><figcaption><b>Fig. 1</b> The chat demo running on minihttp, with a demo conversation between two browser tabs.</figcaption></figure>
   <div class="cs-body wrap">
     <section class="cs-sec" aria-labelledby="s01"><span class="label">Section 01</span><div class="txt"><h2 id="s01">The Problem</h2><p>Frameworks like FastAPI and servers like Uvicorn or nginx hide what happens between a socket and a handler. I wanted to see it and show I understood it in code and tests.</p></div><aside></aside></section>

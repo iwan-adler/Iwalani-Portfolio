@@ -48,7 +48,7 @@
   if (!reduce && 'IntersectionObserver' in window) {
     root.classList.add('js-reveal');
     $$('.sec-head h2').forEach(h => { if (!h.querySelector('.mask')) h.innerHTML = '<span class="mask"><span>' + h.innerHTML + '</span></span>'; });
-    const items = [...$$('.sec-head'), ...$$('.rv, .cs-sec, .cs-fig, .cs-meta, .mail-big, .entry, .shot')];
+    const items = [...$$('.sec-head'), ...$$('.rv, .cs-sec, .cs-fig, .cs-meta, .mail-big, .entry, .shot, .scribble')];
     items.forEach(el => { if (!el.classList.contains('sec-head')) el.classList.add('rv'); });
     $$('.obs .ob, .shots .shot').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; });
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
