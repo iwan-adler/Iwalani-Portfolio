@@ -1,0 +1,80 @@
+<main class="cs">
+  <header class="cs-head wrap">
+    <a class="back" href="/#work"><svg aria-hidden="true"><use href="#i-left"/></svg>All work</a>
+    <p class="cs-label">Case study 02 · 2026</p>
+    <h1 class="cs-title">CardioAI</h1>
+    <p class="cs-lede">Predicts coronary artery disease, and narrowing in each of the three main coronary arteries, from routine clinical data. The predictions are painted onto an interactive 3D heart, with an explanation for each one.</p>
+    <dl class="cs-meta">
+      <div><dt>Type</dt><dd>Learning project</dd></div>
+      <div><dt>Built with</dt><dd>scikit-learn, XGBoost, SHAP, FastAPI, React Three Fiber</dd></div>
+      <div><dt>Data</dt><dd>Z-Alizadeh Sani extension dataset (UCI), 303 patients</dd></div>
+      <div><dt>Status</dt><dd>Working app that runs locally. For education only, not for diagnosis.</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/iwan-adler/Multimodal-CardioAI" target="_blank" rel="noopener">Code</a></dd></div>
+    </dl>
+  </header>
+  <figure class="cs-fig wide">
+    <img src="/work/cardioai-dashboard.webp" alt="CardioAI dashboard: patient inputs on the left, a 3D heart with arteries labelled LAD 63%, RCA 56% and LCX 35% in the middle, and risk scores with explanations on the right" width="1600" height="1000">
+    <figcaption>One held-out test patient. Each artery is coloured by its own predicted risk, and the panel on the right explains the overall prediction.</figcaption>
+  </figure>
+  <div class="cs-body wrap">
+    <section class="cs-sec">
+      <h2><span>01</span>The question</h2>
+      <div>
+        <p>Can routine clinical data (age, symptoms, ECG, blood tests, echo) estimate not just whether someone has coronary artery disease, but which artery is likely to be narrowed? And can the answer be shown in a way that makes sense at a glance?</p>
+      </div>
+    </section>
+    <section class="cs-sec">
+      <h2><span>02</span>How it works</h2>
+      <div>
+        <ol class="flow" aria-label="Pipeline">
+          <li>54 clinical inputs</li><li>One model per target<small>CAD, LAD, LCX, RCA</small></li><li>SHAP explanation</li><li>3D heart</li>
+        </ol>
+        <p>Each of the four targets gets its own model. For each one, four candidates (logistic regression, random forest, XGBoost and a soft-vote ensemble) are compared with repeated stratified cross-validation, five folds three times, and the best ROC-AUC wins. The decision threshold is then tuned on out-of-fold predictions, so the test set is never touched.</p>
+        <p>A FastAPI backend serves the predictions. The React front end calls it on every input change and recolours the heart within about a third of a second.</p>
+      </div>
+    </section>
+    <section class="cs-sec">
+      <h2><span>03</span>Results</h2>
+      <div>
+        <p>On 61 held-out patients the models never saw during training:</p>
+        <div class="table-wrap">
+          <table class="cs-table">
+            <thead><tr><th>Target</th><th>Model</th><th>Test ROC-AUC</th><th>Test F1</th></tr></thead>
+            <tbody>
+              <tr><td>CAD, overall</td><td>Random forest</td><td>0.840</td><td>0.769</td></tr>
+              <tr><td>LAD</td><td>Random forest</td><td>0.821</td><td>0.767</td></tr>
+              <tr><td>LCX</td><td>XGBoost</td><td>0.772</td><td>0.691</td></tr>
+              <tr><td>RCA</td><td>Logistic regression</td><td>0.670</td><td>0.565</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <figure class="cs-fig">
+      <img src="/work/cardioai-performance.webp" alt="CardioAI model performance page with ROC curve, confusion matrix, model comparison table and global feature importance" width="1600" height="1000" loading="lazy">
+      <figcaption>The model performance page inside the app: test metrics, the confusion matrix, how each candidate model did in cross-validation, and which inputs matter most.</figcaption>
+    </figure>
+    <section class="cs-sec">
+      <h2><span>04</span>Decisions</h2>
+      <div>
+        <h3>No target leakage, enforced by a test</h3>
+        <p>The dataset includes the angiography results for each artery. Those columns are never allowed as model inputs, and a unit test fails if one slips in.</p>
+        <h3>Explanations in percentage points</h3>
+        <p>SHAP values are converted into “this pushed the risk up by 17.7 points”, with a plain-English summary, instead of raw numbers.</p>
+        <h3>A heart built in code</h3>
+        <p>The 3D heart and its arteries are generated with Three.js from a parametric surface. There are no mesh files to license, and it runs without a GPU.</p>
+      </div>
+    </section>
+    <section class="cs-sec">
+      <h2><span>05</span>Limits</h2>
+      <div>
+        <p>303 patients from a single centre is a small dataset, and the RCA model is the weakest of the four. The labels only say whether an artery is narrowed, not where along it, so the app doesn't pretend to locate a lesion. It would need validation on outside data before anyone could rely on it.</p>
+      </div>
+    </section>
+    <!-- Iwa: add a short paragraph in your own words here: what surprised you or was hardest, and what you'd try next. -->
+  </div>
+  <nav class="cs-next wrap" aria-label="Next case study">
+    <span>Next case study</span>
+    <a href="/work/srm-orbit">SRM Orbit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+</main>

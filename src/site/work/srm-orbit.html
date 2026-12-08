@@ -1,0 +1,63 @@
+<main class="cs">
+  <header class="cs-head wrap">
+    <a class="back" href="/#work"><svg aria-hidden="true"><use href="#i-left"/></svg>All work</a>
+    <p class="cs-label">Case study 01 · 2026</p>
+    <h1 class="cs-title">SRM Orbit</h1>
+    <p class="cs-lede">A campus assistant that students ask in plain language. My team of three built it at Google Solution Hunt 2026 at SRM University-AP.</p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Team leader</dd></div>
+      <div><dt>Team</dt><dd>Iwalani Rosita, Aislinn Shaikh, Damini Roy</dd></div>
+      <div><dt>Built with</dt><dd>Next.js 14, TypeScript, Tailwind CSS, Gemini API, Vercel</dd></div>
+      <div><dt>Status</dt><dd>Working prototype on sample campus data</dd></div>
+      <div><dt>Links</dt><dd><a href="https://google-solution-hunt-2026-qm9up1z9e-rosiwa648-6115.vercel.app/" target="_blank" rel="noopener">Live demo</a> · <a href="https://github.com/iwan-adler/google-solution-hunt-2026" target="_blank" rel="noopener">Code</a></dd></div>
+    </dl>
+  </header>
+  <figure class="cs-fig wide">
+    <img src="/work/srm-orbit-home.webp" alt="SRM Orbit home screen with a search box, example questions, and cards for the next class, the bus and a campus deadline" width="1600" height="1000">
+    <figcaption>The home screen. Students type a question or pick one of the common ones underneath.</figcaption>
+  </figure>
+  <div class="cs-body wrap">
+    <section class="cs-sec">
+      <h2><span>01</span>The problem</h2>
+      <div>
+        <p>Campus information is spread across portals, PDFs and menus. Finding a room, checking library timings or working out what to do after losing an ID card usually starts with knowing which of those to open.</p>
+        <p>We wanted students to just ask, and get back an answer they can act on straight away.</p>
+      </div>
+    </section>
+    <section class="cs-sec">
+      <h2><span>02</span>How it works</h2>
+      <div>
+        <ol class="flow" aria-label="Request flow">
+          <li>Question</li><li>Intent detection<small>Gemini</small></li><li>Campus data</li><li>Answer with actions</li>
+        </ol>
+        <p>Every question goes to one API route, <code>/api/ask</code>. Gemini works out the intent (lost ID, wayfinding, library, transport and so on) and pulls out details like a room number. A campus service layer then looks up the matching information and returns a structured answer: what to do, where, when, and buttons for the next step.</p>
+      </div>
+    </section>
+    <figure class="cs-fig">
+      <img src="/work/srm-orbit-answer.webp" alt="SRM Orbit answer to 'Where is AL-204?' showing the floor, walking time, step-by-step directions and action buttons" width="1600" height="1125" loading="lazy">
+      <figcaption>Asking “Where is AL-204?” returns the floor, a walking time, turn-by-turn steps and buttons to open the route or read it aloud.</figcaption>
+    </figure>
+    <section class="cs-sec">
+      <h2><span>03</span>Decisions</h2>
+      <div>
+        <h3>It still works when the AI doesn't</h3>
+        <p>A hackathon demo can't depend on an API key or a network call. Orbit has a deterministic fallback, so the supported campus questions still get a useful answer when Gemini isn't available.</p>
+        <h3>Answers end in actions</h3>
+        <p>Each answer is structured rather than a paragraph of text, so the interface can show directions, timings, steps and the right button for each case.</p>
+        <h3>Accessibility from the start</h3>
+        <p>Contrast and text-size controls and read-aloud sit in the header on every screen.</p>
+      </div>
+    </section>
+    <section class="cs-sec">
+      <h2><span>04</span>Where it stands</h2>
+      <div>
+        <p>Orbit is a working prototype. The campus information it answers from is a sample data set written for the demo, so the rooms, timings and bus routes are placeholders. To be used for real it would need the university's actual data behind the same service layer.</p>
+      </div>
+    </section>
+    <!-- Iwa: add a short paragraph in your own words here: what was hardest during the hackathon, and what you'd do differently. -->
+  </div>
+  <nav class="cs-next wrap" aria-label="Next case study">
+    <span>Next case study</span>
+    <a href="/work/cardioai">CardioAI <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+</main>

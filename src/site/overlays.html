@@ -1,0 +1,24 @@
+<button class="twin-fab" id="twin-fab" type="button" hidden><img src="/twin-face.webp" alt="" width="88" height="88"><span>Ask my AI twin</span></button>
+
+<aside class="chat" id="chat" role="dialog" aria-label="Chat with Iwalani's AI twin" hidden>
+  <header class="chat-head">
+    <img src="/twin-face.webp" alt="" width="88" height="88">
+    <div><b>Iwalani's AI twin</b><span class="mono">Answers from this portfolio</span></div>
+    <button type="button" id="chat-close" aria-label="Close chat"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-sugg" id="chat-sugg"></div>
+  <form class="chat-in" id="chat-form">
+    <input id="chat-input" maxlength="400" autocomplete="off" placeholder="Ask me anything about Iwalani…" aria-label="Your message">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+  </form>
+</aside>
+
+<div class="term-back" id="term" hidden>
+  <div class="term" role="dialog" aria-modal="true" aria-label="Terminal">
+    <div class="term-bar"><i></i><i></i><i></i><span>iwalani@portfolio: ~</span><button type="button" id="term-close">esc</button></div>
+    <div class="term-out" id="term-out" aria-live="polite"></div>
+    <div class="chips" id="term-chips"></div>
+    <form class="term-in" id="term-form"><label for="term-input">~ $</label><input id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help and press enter"></form>
+  </div>
+</div>

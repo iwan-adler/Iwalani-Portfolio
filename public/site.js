@@ -5,33 +5,12 @@
   const fine = matchMedia('(pointer: fine)').matches;
   const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 
-  /* ---------- theme ---------- */
-  const saved = store.get('ir-theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  const EMAIL = 'rosiwa648@gmail.com';
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   const setTheme = t => { root.dataset.theme = t; store.set('ir-theme', t); };
-  $('#theme-btn').addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
-
-  /* ---------- menu ---------- */
-  const menuBtn = $('#menu-btn'), links = $('#nav-links');
-  menuBtn.addEventListener('click', () => { const o = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
-  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
-
-  /* ---------- copy email ---------- */
-  const EMAIL = 'rosiwa648@gmail.com';
-  const copyState = $('#copy-state'), emailEl = $('#email');
-  $('#copy-btn').addEventListener('click', () => {
-    const select = () => { const r = document.createRange(); r.selectNodeContents(emailEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyState.textContent = 'Selected'; };
-    try { navigator.clipboard.writeText(EMAIL).then(() => copyState.textContent = 'Copied', select); } catch(e) { select(); }
-    setTimeout(() => copyState.textContent = '', 2400);
-  });
-
-  /* ---------- scroll progress ---------- */
-  const prog = $('#progress');
-  const onScroll = () => { const h = root.scrollHeight - innerHeight; prog.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- hero name: letters respond to the pointer ---------- */
-  const hero = $('#home'), first = $('#first');
+  const hero = $('#home');
   let hp = { x: 0, y: 0, inside: false, nx: 0, ny: 0 };
   hero.addEventListener('pointermove', e => {
     const b = hero.getBoundingClientRect();
@@ -91,10 +70,10 @@
   /* ---------- orbit: drag to spin, tap a planet ---------- */
   const wrap = $('#orbit-wrap'), cv = $('#orbit'), ctx = cv.getContext('2d');
   const bodies = [
-    { label: 'AI', ring: 0, speed: .22, phase: .4, r: 7, c: '#CFE6FF', go: '#skills' },
-    { label: 'Machine Learning', ring: 1, speed: .15, phase: 2.2, r: 6, c: '#79B8FF', go: '#about' },
+    { label: 'AI', ring: 0, speed: .22, phase: .4, r: 7, c: '#CFE6FF', go: '#work' },
+    { label: 'Machine Learning', ring: 1, speed: .15, phase: 2.2, r: 6, c: '#79B8FF', go: '#work' },
     { label: 'Full-stack', ring: 2, speed: .1, phase: 4.1, r: 8, c: '#4D7DFF', go: '#projects' },
-    { label: 'Web', ring: 1, speed: .15, phase: 5.3, r: 4.5, c: '#A6C8FF', go: '#skills' },
+    { label: 'Web', ring: 1, speed: .15, phase: 5.3, r: 4.5, c: '#A6C8FF', go: '#projects' },
     { label: 'Hackathons', ring: 2, speed: .1, phase: 1.0, r: 5, c: '#EAF2FF', go: '#experience' },
   ];
   const rings = [.34, .6, .86];
@@ -226,7 +205,7 @@
     });
     out.append(d); out.scrollTop = out.scrollHeight;
   };
-  const sections = ['home', 'about', 'projects', 'experience', 'skills', 'achievements', 'contact'];
+  const sections = ['home', 'work', 'projects', 'experience', 'about', 'contact'];
   const go = id => { closeTerm(); setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 120); };
   const cmds = {
     help: () => {
