@@ -26,9 +26,30 @@
   });
 
   /* local time */
-  const clock = $('#clock');
-  const tick = () => { try { clock.textContent = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date()).toUpperCase() + ' IST'; } catch(e){} };
-  if (clock) { tick(); setInterval(tick, 30000); }
+  const clocks = $$('#clock, #clock-top');
+  const tick = () => { try { const t = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date()).toUpperCase() + ' IST'; clocks.forEach(c => { c.textContent = t; }); } catch(e){} };
+  if (clocks.length) { tick(); setInterval(tick, 30000); }
+
+  /* hero screenshots drift a little with the pointer */
+  const stack = $('#stack');
+  if (stack && fine && !reduce) {
+    const shots = $$('.shot');
+    $('#home').addEventListener('pointermove', e => {
+      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+      shots.forEach(s => { const d = +s.dataset.depth || 10; s.style.setProperty('--px', (-nx * d).toFixed(1) + 'px'); s.style.setProperty('--py', (-ny * d).toFixed(1) + 'px'); });
+    });
+  }
+
+  /* section titles slide up out of a mask; rows fade in as they arrive */
+  if (!reduce && 'IntersectionObserver' in window) {
+    root.classList.add('js-reveal');
+    $$('.h2').forEach(h => { if (!h.querySelector('.mask')) h.innerHTML = '<span class="mask"><span>' + h.innerHTML + '</span></span>'; });
+    const items = $$('.h2, .case, .exp-row, .about-body, .cs-sec, .cs-fig, .cs-meta, .mail-big');
+    items.forEach(el => { if (!el.classList.contains('h2')) el.classList.add('rv'); });
+    $$('.cases .case, .exp .exp-row').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    items.forEach(el => io.observe(el));
+  }
 
   /* selected work: a screenshot follows the cursor over each row */
   const peek = $('#peek'), peekImg = $('#peek-img');

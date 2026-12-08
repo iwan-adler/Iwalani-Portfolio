@@ -1,9 +1,8 @@
 <header class="hero" id="home">
-  <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker rise">Integrated M.Tech, CSE (AI &amp; ML) · SRM University-AP</p>
-      <h1 class="name rise d1">Iwalani Rosita</h1>
+      <h1 class="name rise d1"><span class="ln">Iwalani</span> <span class="ln">Rosita</span></h1>
       <p class="intro rise d2">I'm a first-year student, and I learn by building things from the ground up: a Redis-compatible server, an HTTP server on raw sockets, a neural network in plain NumPy. At Google Solution Hunt 2026 I led the team that built SRM Orbit, a natural-language assistant for our campus.</p>
       <p class="open rise d2"><span class="pulse" aria-hidden="true"></span>Open to internships, research projects and hackathon teams.</p>
       <div class="ctas rise d3">
@@ -11,35 +10,25 @@
         <a class="btn btn-ghost" href="#contact">Email me</a>
       </div>
     </div>
-<div class="hero-art rise d2">
-      <div class="orbit-wrap" id="orbit-wrap" aria-hidden="true">
-        <canvas id="orbit"></canvas>
-        
-      </div>
-      <div class="twin" id="twin">
-        <div class="twin-bubble" id="twin-bubble" aria-hidden="true"><span id="twin-say">Hi, I'm Iwalani's AI twin.<br>Ask me anything.</span></div>
-        <button class="twin-body" id="twin-btn" type="button" aria-label="Chat with Iwalani's AI twin">
-          <span class="twin-pad" aria-hidden="true"><i></i><i></i></span>
-          <span class="twin-lean">
-            <svg class="rig" viewBox="0 0 272 690" role="img" aria-label="Illustrated character of Iwalani waving">
-              <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B86A49"/><stop offset=".55" stop-color="#CC7C57"/><stop offset="1" stop-color="#D08560"/></linearGradient></defs>
-              <image href="/twin-lower.webp" width="272" height="690"/>
-              <g class="rig-upper">
-                <g class="rig-breathe">
-                  <image href="/twin-upper.webp" width="272" height="690"/>
-                  <g class="rig-face">
-                    <ellipse class="blush" cx="99" cy="93" rx="8" ry="4"/><ellipse class="blush" cx="153" cy="80" rx="8" ry="4"/>
-                    <g transform="translate(107.5 80) rotate(-20)"><g class="lid"><ellipse rx="10.5" ry="8.5" cy="0" fill="url(#skin)"/><path class="lash-closed" d="M-10.5 1.5Q0 8 10.5 1.5" /><path class="lash-happy" d="M-9 5Q0 -5 9 5" /></g></g><g transform="translate(140.5 68) rotate(-20)"><g class="lid"><ellipse rx="10.5" ry="8.5" cy="0" fill="url(#skin)"/><path class="lash-closed" d="M-10.5 1.5Q0 8 10.5 1.5" /><path class="lash-happy" d="M-9 5Q0 -5 9 5" /></g></g>
-                    <ellipse class="mouth" cx="130" cy="95.5" rx="3.8" ry="2.3" transform="rotate(-20 130 95.5)"/>
-                  </g>
-                  <g class="rig-arm"><image href="/twin-arm.webp" width="272" height="690"/></g>
-                </g>
-              </g>
-            </svg>
-          </span>
-        </button>
-      </div>
+    <div class="stack rise d2" id="stack">
+      <a class="shot shot-a" href="/work/srm-orbit" data-depth="18">
+        <img src="/work/srm-orbit-answer.webp" alt="SRM Orbit answering 'Where is AL-204?'" width="1600" height="1125">
+        <span class="shot-cap"><b>SRM Orbit</b><span>Campus assistant</span></span>
+      </a>
+      <a class="shot shot-b" href="/work/cardioai" data-depth="30">
+        <img src="/work/cardioai-dashboard.webp" alt="CardioAI dashboard with a 3D heart coloured by risk" width="1600" height="1000">
+        <span class="shot-cap"><b>CardioAI</b><span>Coronary risk on a 3D heart</span></span>
+      </a>
+      <a class="shot shot-c" href="/work/cardioai" data-depth="10" tabindex="-1" aria-hidden="true">
+        <img src="/work/cardioai-performance.webp" alt="" width="1600" height="1000">
+      </a>
     </div>
+  </div>
+  <div class="wrap hero-foot rise d3">
+    <span><i>Now</i>First year at SRM University-AP</span>
+    <span><i>Projects</i>12 on GitHub</span>
+    <span><i>Local time</i><b id="clock-top">IST</b></span>
+    <a href="#work" class="scroll-cue">Scroll<svg aria-hidden="true"><use href="#i-down"/></svg></a>
   </div>
 </header>
 <main>
@@ -166,7 +155,8 @@
         <dl class="facts">
           <div><dt>Works with</dt><dd>Python, TypeScript, JavaScript, C, HTML and CSS, React, Next.js, Tailwind CSS, FastAPI, scikit-learn, Git, Vercel</dd></div>
           <div><dt>Certificates</dt><dd>NCC A Certificate, plus Spell Bee and sports certificates</dd></div>
-          <div><dt>On this page</dt><dd>The character is my own drawing, and the IR in the middle of the orbit is my monogram. Click her to chat with my AI twin.</dd></div>
+          <div><dt>AI twin</dt><dd>I built a chat assistant that answers questions about my work, using Gemini with fallback answers when it is offline. <button type="button" class="link-btn" data-twin>Ask it something</button></dd></div>
+          <div><dt>Monogram</dt><dd>The IR mark in the corner is my own logo.</dd></div>
         </dl>
       </div>
     </div>
