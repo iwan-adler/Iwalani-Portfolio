@@ -70,6 +70,9 @@ SKILLS AND TOOLS (experience varies; some used in projects or tests, others expl
 
 LEADERSHIP AND COMMUNITY
 - Member of the Events & Operations team at the Entrepreneurship Cell (E-Cell), SRM University-AP.
+- Member in Operations Management at Women in Engineering (WIE), SRM University-AP.
+- Events member of the ACM student chapter, SRM University-AP.
+- Associate member of the Unstop Igniters Club, SRM University-AP.
 - Took part in school student council activities.
 - Team Leader of her three-member team at Google Solution Hunt 2026 (SRM Orbit).
 - Beyond code: NCC A Certificate, plus Spell Bee and sports certifications.

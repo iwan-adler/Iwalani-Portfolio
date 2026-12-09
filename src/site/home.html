@@ -50,6 +50,7 @@
         </div>
         <ol class="tr-log" id="tr-log" aria-live="polite"></ol>
         <p class="tr-note">Played in your browser with minihttp's own rules and demo routes. Nothing is sent to a server.</p>
+        <p class="scribble tr-dare" data-side="r">Go on, try the /etc/passwd one.</p>
       </div>
       <figcaption><b>Fig. 0</b> How a request moves through minihttp, the HTTP server I wrote with only Python's socket module. Drawn from its source.</figcaption>
       <button type="button" class="note" aria-expanded="false"><span class="note-t">The parser never trusts a single byte from the client.</span><span class="note-more">Every read is bounded: 8 KB per line, 100 headers, 1 MB of body. Anything ambiguous gets an exact error code instead of a guess.</span></button>
@@ -72,13 +73,57 @@
           <p class="author-lead">I'm Iwalani. I'm studying Computer Science and Engineering with a specialisation in AI and Machine Learning at SRM University-AP.</p>
           <p>I'm interested in understanding how systems work underneath, experimenting with technologies, and building projects that solve actual problems. A lot of my projects rebuild something familiar from scratch, because that's the fastest way I've found to understand it.</p>
           <p>I'm still learning, and this journal is meant to show that honestly: what works, what's a prototype, what's only an idea so far, and what's unfinished.</p>
-          <p>Outside my own projects I take part in hackathons, I'm on the events and operations team at E-Cell, and I'm working towards AI application engineering.</p>
+          <p>Outside my own projects I take part in hackathons, I'm in four student clubs at SRM (E-Cell, IEEE Women in Engineering, the ACM student chapter and the Unstop Igniters Club), and I'm working towards AI application engineering.</p>
+          <figure class="orbit-fig diagram" id="orbit-fig">
+            <svg class="bp orbit" id="orbit" viewBox="0 0 520 240" role="group" aria-labelledby="figa-t">
+              <title id="figa-t">Diagram: the areas of my work orbiting my IR monogram. Each body is sized by how many archive records it holds.</title>
+              <text x="0" y="18" class="t-h">Fig. A · What this journal orbits around</text>
+              <text x="0" y="36" class="t-s">body size = records in the archive · drag to spin</text>
+              <g id="orb-rings"></g>
+              <g id="orb-back"></g>
+              <g class="orb-core" id="orb-core">
+                <circle class="orb-disc" cx="260" cy="148" r="40"/>
+                <image class="orb-ring" href="/logo-ring.webp" x="222" y="110" width="76" height="76"/>
+                <image href="/logo-core.webp" x="227" y="115" width="66" height="66"/>
+              </g>
+              <g id="orb-front"></g>
+            </svg>
+            <figcaption><b>Fig. A</b> The areas of my work, each sized by its number of records in the archive and counted live from the page. Pick one to open it there. The mark at the centre is my monogram.</figcaption>
+          </figure>
         </div>
         <div class="author-side rv">
+          <figure class="twin-card" id="twin">
+            <span class="tape" aria-hidden="true"></span>
+            <button class="twin-body" id="twin-btn" type="button" aria-label="Open the AI portfolio guide">
+              <svg class="rig" viewBox="0 0 272 690" role="img" aria-label="Illustrated character of Iwalani waving">
+                <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B86A49"/><stop offset=".55" stop-color="#CC7C57"/><stop offset="1" stop-color="#D08560"/></linearGradient></defs>
+                <image href="/twin-lower.webp" width="272" height="690"/>
+                <g class="rig-upper">
+                  <g class="rig-breathe">
+                    <image href="/twin-upper.webp" width="272" height="690"/>
+                    <g class="rig-face">
+                      <ellipse class="blush" cx="99" cy="93" rx="8" ry="4"/><ellipse class="blush" cx="153" cy="80" rx="8" ry="4"/>
+                      <g transform="translate(107.5 80) rotate(-20)"><g class="lid"><ellipse rx="10.5" ry="8.5" fill="url(#skin)"/><path class="lash-closed" d="M-10.5 1.5Q0 8 10.5 1.5"/><path class="lash-happy" d="M-9 5Q0 -5 9 5"/></g></g>
+                      <g transform="translate(140.5 68) rotate(-20)"><g class="lid"><ellipse rx="10.5" ry="8.5" fill="url(#skin)"/><path class="lash-closed" d="M-10.5 1.5Q0 8 10.5 1.5"/><path class="lash-happy" d="M-9 5Q0 -5 9 5"/></g></g>
+                      <ellipse class="mouth" cx="130" cy="95.5" rx="3.8" ry="2.3" transform="rotate(-20 130 95.5)"/>
+                    </g>
+                    <g class="rig-arm"><image href="/twin-arm.webp" width="272" height="690"/></g>
+                  </g>
+                </g>
+              </svg>
+            </button>
+            <div class="twin-side">
+              <span class="label">Fig. B · Specimen, illustrated</span>
+              <p class="twin-say" id="twin-say" aria-live="polite">Hi. I'm the drawn version. She's the real one.</p>
+              <button type="button" class="link-btn" data-twin>Ask the AI guide about her work</button>
+              <small>Click the drawing to talk. The guide is an AI that answers from this journal, not Iwalani.</small>
+            </div>
+          </figure>
           <dl class="facts card">
             <div><dt>Degree</dt><dd>Integrated M.Tech, CSE (AI &amp; ML), SRM University-AP, 2026 to 2031</dd></div>
             <div><dt>Works with</dt><dd>Python, TypeScript, JavaScript, C, HTML and CSS, React, Next.js, FastAPI, scikit-learn, NumPy, Git</dd></div>
-            <div><dt>Roles</dt><dd>Team leader at Google Solution Hunt 2026. Events and operations, E-Cell.</dd></div>
+            <div><dt>Roles</dt><dd>Team leader at Google Solution Hunt 2026.</dd></div>
+            <div><dt>Clubs at SRM</dt><dd><ul class="clubs"><li><b>E-Cell</b> events and operations</li><li><b>Women in Engineering (WIE)</b> operations management</li><li><b>ACM student chapter</b> events</li><li><b>Unstop Igniters Club</b> associate member</li></ul></dd></div>
             <div><dt>Certificates</dt><dd>NCC A Certificate, plus Spell Bee and sports certificates</dd></div>
             <div><dt>Monogram</dt><dd>The IR mark beside my name is my own logo.</dd></div>
             <div><dt>Questions</dt><dd>An AI guide answers from this journal. <button type="button" class="link-btn" data-twin>Ask it</button></dd></div>
@@ -364,7 +409,7 @@
             <li data-k="build"><time>Oct 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-9"><b>Systems programming from scratch</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-9"><p>minihttp on raw sockets, then mini-redis on asyncio, both tested against real clients.</p><p class="tl-rel">Lesson: TCP delivers a stream, not messages. <a href="/work/minihttp">minihttp</a> · <a href="/work/mini-redis">mini-redis</a></p></div></div></li>
             <li data-k="hackathon"><time>Sep 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-10"><b>Google Solution Hunt 2026<em>Hackathon</em></b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-10"><p>Team leader. SRM Orbit, with Aislinn Shaikh and Damini Roy.</p><p class="tl-rel">Lesson: a model can be one step in a pipeline instead of the whole product. <a href="/work/srm-orbit">Case study</a></p></div></div></li>
             <li data-k="build"><time>Sep 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-11"><b>First GitHub project, in Python</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-11"><p>Student Management System, with Tkinter and SQLite, to learn project structure and publishing.</p><p class="tl-rel"><a href="https://github.com/iwan-adler/Student_management_system" target="_blank" rel="noopener">Repository</a></p></div></div></li>
-            <li data-k="learning"><time>2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-12"><b>Started at SRM University-AP</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-12"><p>Integrated M.Tech, CSE (AI &amp; ML). Joined E-Cell's events and operations team.</p><p class="tl-rel">Graduating 2031.</p></div></div></li>
+            <li data-k="learning"><time>2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-12"><b>Started at SRM University-AP</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-12"><p>Integrated M.Tech, CSE (AI &amp; ML). Joined student clubs: E-Cell (events and operations), Women in Engineering (operations management), the ACM student chapter (events) and the Unstop Igniters Club (associate member).</p><p class="tl-rel">Graduating 2031.</p></div></div></li>
             <li data-k="learning"><time title="No date recorded">n.d.</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-13"><b>Learning C</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-13"><p>Managing memory by hand, in coursework and practice.</p><p class="tl-rel">No date recorded. See Obs. 03 above.</p></div></div></li>
           </ol>
         </div>

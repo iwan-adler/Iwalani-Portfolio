@@ -112,6 +112,7 @@
       line('Iwalani Rosita', 'g');
       line('First-year Integrated M.Tech, CSE (AI & ML), SRM University-AP. Graduating 2031.');
       line('Learns by building: an HTTP server on raw sockets, a Redis-compatible server, a neural network in plain NumPy, and apps for campus and hackathon problems.');
+      line('Clubs: E-Cell (events and operations), WIE (operations management), ACM student chapter (events), Unstop Igniters Club (associate member).');
       line('Open to internships, research projects and hackathon teams.');
       line([{ cls: 'm', text: 'more: ' }, { href: '#author', text: '00 The Author' }]);
     },
@@ -134,6 +135,7 @@
       line('This command line only moves around this journal. It does not run anything on a computer.', 'm');
       [['about', 'who keeps this journal'], ['projects', 'the case studies, with links'], ['skills', 'languages and tools I use'], ['experiments', 'the experiment log'], ['ls', 'list the sections'], ['cd <section>', 'go to a section, e.g. cd archive'], ['open <project>', 'open a case study, e.g. open luna-space'], ['search <words>', 'search the archive'], ['log <words>', 'search the experiment log'], ['contact', 'how to reach me'], ['guide', 'open the AI portfolio guide'], ['theme [light|dark]', 'switch the theme'], ['clear', 'clear the screen'], ['exit', 'close (or press Esc)']]
         .forEach(([c, d]) => line([{ cls: 'c', text: c.padEnd(20) }, d]));
+      line('There are also a few undocumented commands. Guess away.', 'm');
     },
     ls: () => { Object.entries(sections).forEach(([id, n]) => line([{ cls: 'm', text: n + '  ' }, { cls: 'c', text: id }])); line(['case studies: ', cases.join('  ')], 'm'); },
     cd: a => {
@@ -163,13 +165,29 @@
     exit: () => closeTerm(),
   };
   cmds.goto = cmds.cd; cmds.twin = cmds.guide; cmds.find = cmds.search; cmds.whoami = cmds.about;
+  const shown = Object.keys(cmds);
+  /* undocumented, and harmless: none of these touch anything outside this page */
+  const eggs = {
+    sudo: () => line('Nice try. This is a pretend command line inside a web page. There is no root here to give you.', 'm'),
+    rm: () => line('Nothing to delete. This command line only knows about this journal, and it is quite attached to it.', 'm'),
+    coffee: () => { line('HTTP 418: I\'m a teapot.', 'g'); line('minihttp doesn\'t actually implement 418. It should.', 'm'); },
+    hire: () => { line('Excellent choice.', 'g'); line('She is open to internships, research projects and hackathon teams.'); cmds.contact(); },
+    vim: () => line('You are safe. There is no vim here to get stuck in. (Type exit, or press Esc.)', 'm'),
+    ping: () => line('+PONG', 'g'),
+    hello: () => line('Hello! Type help to see what works, or about to meet the author.', 'g'),
+    make: () => line("make: *** No rule to make target 'sense'. Stop.", 'm'),
+    konami: () => line('Not here. Try it on the page itself, outside any text box.', 'm'),
+    wave: () => { if (window.twinFx) { window.twinFx.wave(); line('She waved. Check Fig. B in 00 The Author.', 'g'); } else line('Fig. B lives on the home page.', 'm'); },
+  };
+  Object.assign(cmds, eggs);
+  cmds.chai = cmds.tea = cmds.coffee; cmds['hire-me'] = cmds.hire; cmds.emacs = cmds.nano = cmds.vim; cmds.hi = cmds.hey = cmds.hello;
   const run = raw => {
     const v = raw.trim(); line([{ cls: 'm', text: '> ' }, v]);
     if (!v) return;
     hist.unshift(v); hi = -1;
     const [c, ...args] = v.split(/\s+/); const fn = cmds[c.toLowerCase()];
     if (fn) return fn(args);
-    const near = Object.keys(cmds).filter(k => k.startsWith(c.toLowerCase().slice(0, 2)));
+    const near = shown.filter(k => k.startsWith(c.toLowerCase().slice(0, 2)));
     line('Unknown command "' + c + '". ' + (near.length ? 'Did you mean ' + near.slice(0, 3).join(', ') + '? ' : '') + 'Type help to see what works.', 'm');
   };
   ['help', 'about', 'projects', 'skills', 'experiments', 'contact'].forEach(c => {
@@ -193,7 +211,7 @@
     else if (e.key === 'Tab') {
       e.preventDefault();
       const [c, ...rest] = input.value.split(' ');
-      const pool = rest.length ? (c === 'open' ? cases : c === 'cd' || c === 'goto' ? Object.keys(sections) : []) : Object.keys(cmds);
+      const pool = rest.length ? (c === 'open' ? cases : c === 'cd' || c === 'goto' ? Object.keys(sections) : []) : shown;
       const part = rest.length ? rest.join(' ') : c;
       const m = pool.filter(k => k.startsWith(part));
       if (m.length === 1) input.value = (rest.length ? c + ' ' : '') + m[0] + (rest.length ? '' : ' ');

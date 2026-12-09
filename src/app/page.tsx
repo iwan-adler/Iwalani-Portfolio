@@ -11,6 +11,8 @@ export default function Home() {
       <Script src="/home.js" strategy="afterInteractive" />
       <Script src="/guide.js" strategy="afterInteractive" />
       <Script src="/lab.js" strategy="afterInteractive" />
+      <Script src="/orbit.js" strategy="afterInteractive" />
+      <Script src="/fun.js" strategy="afterInteractive" />
     </>
   );
 }
