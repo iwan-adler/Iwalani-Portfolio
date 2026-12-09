@@ -1,0 +1,169 @@
+<main id="main" class="page">
+  <header class="page-head wrap">
+    <span class="label">Engineering journal</span>
+    <h1 class="page-title">The Journal</h1>
+    <p class="page-lede">The deeper notes behind the projects: what I'm investigating, single questions I tested while building, and a timeline of how I got here. Everything comes from the project repositories.</p>
+    <nav class="page-toc" aria-label="On this page"><a href="#observations"><i>01</i>Current investigations</a><a href="#under-the-hood"><i>02</i>Experiment log</a><a href="#field-notes"><i>03</i>Timeline and screenshots</a></nav>
+  </header>
+  <section class="sec" id="observations" aria-labelledby="h-obs">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">01 · Current investigations</span><h2 id="h-obs">Observations</h2></div><p class="lede">What I'm investigating right now: the question behind each one, why it came up while building, and what I'm trying.</p></div><p class="scribble" data-side="l" aria-hidden="false">Currently curious: what a kernel does between my code and the hardware.</p>
+      <div class="obs">
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 01</span><span class="st" data-s="learning">Learning</span></div><h3>Networking</h3><p><i>Trying to understand</i>What TCP actually guarantees, and why my servers had to handle partial reads, pipelined requests and slow clients themselves.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>Both of my servers ran into the same thing: TCP delivers a stream, not messages, so one read can hold half a request or several of them.</dd></div><div><dt>Experimenting with</dt><dd>Keep-alive, pipelining and timeouts in minihttp, and an incremental RESP parser in mini-redis that is tested by cutting a command at every byte.</dd></div><div><dt>Related</dt><dd><a href="/projects/minihttp">minihttp</a>, <a href="/projects/mini-redis">mini-redis</a></dd></div></dl></details></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 02</span><span class="st" data-s="researching">Researching</span></div><h3>Linux internals</h3><p><i>Trying to understand</i>How a kernel schedules processes, manages memory and hands work to programs through system calls.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>Koda's sandbox for running code is postponed until I understand how Linux isolates processes well enough to trust it.</dd></div><div><dt>Experimenting with</dt><dd>Reading and notes so far. No project yet.</dd></div><div><dt>Related</dt><dd><a href="/projects/koda">Koda</a> (the postponed sandbox)</dd></div></dl></details></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 03</span><span class="st" data-s="learning">Learning</span></div><h3>C programming</h3><p><i>Trying to understand</i>Managing memory by hand, and what Python's runtime was quietly doing for me in the servers I wrote.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>After writing servers in Python, I want to see the work its runtime did for me: memory, buffers and system calls.</dd></div><div><dt>Experimenting with</dt><dd>Coursework and practice problems.</dd></div><div><dt>Related</dt><dd>Nothing published yet</dd></div></dl></details></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 04</span><span class="st" data-s="researching">Researching</span></div><h3>IoT</h3><p><i>Trying to understand</i>How small devices sense and relay data on little power. It connects to my idea for an offline SOS mesh over Bluetooth Low Energy and LoRa.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>In a disaster the mobile network can go down while phones still work. Small radios could carry short messages between them.</dd></div><div><dt>Experimenting with</dt><dd>A proposed design only: phone to phone over Bluetooth Low Energy, possibly with LoRa relays.</dd></div><div><dt>Related</dt><dd>Offline SOS mesh, in <a href="#archive">the archive</a></dd></div></dl></details></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 05</span><span class="st" data-s="in-progress">Experimenting</span></div><h3>Machine learning</h3><p><i>Trying to understand</i>Why a model works, not only whether it scores well: gradients checked by hand, evaluation without leakage, honest baselines.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>A good score alone doesn't tell me whether a model is right for the right reasons, or whether the test was fair.</dd></div><div><dt>Experimenting with</dt><dd>Gradient checks in the NumPy network, leakage-free evaluation and a precision-first threshold in the spam classifier, and NumPy practice at Singularity Research Lab.</dd></div><div><dt>Related</dt><dd><a href="/projects/neural-net">Neural net</a>, <a href="/projects/cardioai">CardioAI</a>, <a href="https://github.com/iwan-adler/sms-spam-classifier" target="_blank" rel="noopener">SMS spam classifier</a></dd></div></dl></details></article>
+        <article class="ob rv"><div class="ob-top"><span class="label">Obs. 06</span><span class="st" data-s="in-progress">Experimenting</span></div><h3>Personal AI agents</h3><p><i>Trying to understand</i>How to let a model use tools without trusting it: permissions, approvals, audit logs, and a human who decides.</p><details class="ob-more"><summary>Why, and what I'm trying<span class="e-tog" aria-hidden="true"></span></summary><dl><div><dt>Why I'm interested</dt><dd>Text an agent reads can contain someone else's instructions, so the model can't be the part that decides.</dd></div><div><dt>Experimenting with</dt><dd>Koda's safety layer and audit log, and Followthrough, which turns meetings into tracked work.</dd></div><div><dt>Related</dt><dd><a href="/projects/koda">Koda</a>, <a href="https://github.com/iwan-adler/followthrough" target="_blank" rel="noopener">Followthrough</a></dd></div></dl></details></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="under-the-hood" aria-labelledby="h-uth">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">02 · Experiment log</span><h2 id="h-uth">Under the Hood</h2></div><p class="lede">The experiment log: single questions I tested while building, what I expected, and what happened. Everything here comes from the project repositories.</p></div><p class="scribble" data-side="l" aria-hidden="false">Most of my hard bugs lived at the edges: timeouts, shutdown, threads.</p>
+      <div class="toolbar">
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the experiment log</span><input type="search" id="log-q" placeholder="Search the log: sockets, gradients, Redis…" autocomplete="off"></label>
+        <span class="count" id="log-count" aria-live="polite">8 entries</span>
+      </div>
+      <div class="log" id="log">
+        <details class="entry" id="exp-001" data-q="tcp stream parser buffer redis resp pipelining partial">
+          <summary><span class="e-no">EXPERIMENT 001</span><span class="e-title">TCP is a stream, not messages</span><span class="e-proj">mini-redis</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Parse Redis commands correctly however the bytes arrive.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If the parser works on a growing buffer and says "need more data" for a partial command, no split can break it.</dd></div>
+            <div><dt>Approach</dt><dd>A test cuts a command at every possible byte, and another sends a pipelined batch in one write.</dd></div>
+            <div><dt>Observations</dt><dd>Client-supplied lengths can't be trusted, so bulk strings are capped at 1 MB and the pending buffer at 2 MB.</dd></div>
+            <div><dt>Outcome</dt><dd>The parser returns each complete command from a batch, one at a time, and waits on partial ones.</dd></div>
+            <div><dt>Lesson</dt><dd>A read from a socket is not a message. Framing is the protocol's job, and mine.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-002" data-q="windows ipv6 localhost slow tests profiling bug 2 seconds">
+          <summary><span class="e-no">EXPERIMENT 002</span><span class="e-title">Why every connection took two seconds</span><span class="e-proj">mini-redis</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Find out why the test suite took 55 seconds.</dd></div>
+            <div><dt>Hypothesis</dt><dd>Something per connection was slow, not the commands themselves.</dd></div>
+            <div><dt>Approach</dt><dd>Profiling showed every connection took exactly 2 seconds.</dd></div>
+            <div><dt>Observations</dt><dd>On Windows, <code>localhost</code> resolves to IPv6 <code>::1</code> first, and the server only listened on IPv4, so each client waited for the IPv6 attempt to time out.</dd></div>
+            <div><dt>Outcome</dt><dd>The server now binds both addresses. The suite takes 1.6 s, and a first reply arrives in 37 ms.</dd></div>
+            <div><dt>Lesson</dt><dd>A suspiciously round number is a clue. Measure before guessing.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-003" data-q="redis conformance real redis ci tests incr ttl behaviour">
+          <summary><span class="e-no">EXPERIMENT 003</span><span class="e-title">Behaving exactly like Redis</span><span class="e-proj">mini-redis</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Make mini-redis indistinguishable from Redis for the commands it supports.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If my reading of Redis is right, the same tests pass against mini-redis and a real Redis server.</dd></div>
+            <div><dt>Approach</dt><dd>Conformance tests use the official client and run in CI against both, including SET options, TTL rounding, 64-bit overflow and INCR rejecting "+1", "01" and " 1".</dd></div>
+            <div><dt>Observations</dt><dd>Error messages had to match Redis's wording exactly for clients to behave the same.</dd></div>
+            <div><dt>Outcome</dt><dd>49 tests pass, and the real-Redis run keeps my assumptions honest.</dd></div>
+            <div><dt>Lesson</dt><dd>Testing against the real thing beats testing against my own idea of it.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-004" data-q="http server sockets path traversal security windows smuggling content-length">
+          <summary><span class="e-no">EXPERIMENT 004</span><span class="e-title">Treating every byte as untrusted</span><span class="e-proj">minihttp</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Reject malformed and malicious HTTP requests with the right status codes.</dd></div>
+            <div><dt>Hypothesis</dt><dd>Resolving a path and then requiring it to stay inside the static root stops traversal tricks.</dd></div>
+            <div><dt>Approach</dt><dd>Six traversal variants, request smuggling cases and size limits, each with a test. Then I removed the checks to see whether the tests noticed.</dd></div>
+            <div><dt>Observations</dt><dd>In Python on Windows, joining the root with <code>C:\…</code> discards the root. With the check removed, a test really read <code>C:\Windows\win.ini</code>.</dd></div>
+            <div><dt>Outcome</dt><dd>7 tests failed without the traversal check and 2 without the Content-Length check, so the tests do their job.</dd></div>
+            <div><dt>Lesson</dt><dd>A security test only counts if it fails when the defence is gone.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-005" data-q="websocket heartbeat shutdown select race close code rfc 6455">
+          <summary><span class="e-no">EXPERIMENT 005</span><span class="e-title">WebSockets that shut down cleanly</span><span class="e-proj">minihttp</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Implement RFC 6455 from scratch, including heartbeats and graceful shutdown.</dd></div>
+            <div><dt>Hypothesis</dt><dd>A raw client that misbehaves on purpose should always get the correct close code.</dd></div>
+            <div><dt>Approach</dt><dd>Tests send 11 kinds of protocol violation, interleave pings with fragments and shut the server down with sockets open.</dd></div>
+            <div><dt>Observations</dt><dd>Python's buffered socket file refuses every read after a timeout, so heartbeats broke connections. Shutdown hung while a WebSocket was open. A race let a connection close with 1000 instead of 1001.</dd></div>
+            <div><dt>Outcome</dt><dd>WebSockets read the raw socket with <code>select()</code>, shutdown sends 1001 Going Away, and the race test passed 10 of 10 runs after the fix.</dd></div>
+            <div><dt>Lesson</dt><dd>The bugs lived in the edges: timeouts, shutdown and timing between threads.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-006" data-q="backpropagation gradient check numpy neural network numerical bias">
+          <summary><span class="e-no">EXPERIMENT 006</span><span class="e-title">Checking backpropagation by hand</span><span class="e-proj">Neural net</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Be sure every hand-written backward pass is correct.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If backprop is right, it agrees with numerical gradients, (L(θ+ε) − L(θ−ε)) / 2ε, to a relative error below 10⁻⁷.</dd></div>
+            <div><dt>Approach</dt><dd>Gradient checks for every layer type, the loss and the input gradient. Then I changed the bias gradient from sum to mean, a common real bug.</dd></div>
+            <div><dt>Observations</dt><dd>In practice the error is about 10⁻¹⁰. With the planted bug, three tests failed and pointed at exactly that parameter.</dd></div>
+            <div><dt>Outcome</dt><dd>The library matches scikit-learn's MLP on the digits dataset over five seeds. The gap between them is smaller than the variation between seeds.</dd></div>
+            <div><dt>Lesson</dt><dd>"Matches" is the honest word. Five seeds can't show that one beats the other.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-007" data-q="agent llm safety tools permissions audit json koda prompt injection">
+          <summary><span class="e-no">EXPERIMENT 007</span><span class="e-title">Making a model ask before it acts</span><span class="e-proj">Koda</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Let an LLM use tools without letting its output trigger actions directly.</dd></div>
+            <div><dt>Hypothesis</dt><dd>If the model can only propose a JSON decision, and Python decides, a wrong or injected instruction can't run on its own.</dd></div>
+            <div><dt>Approach</dt><dd>Every proposed call passes an allowlist, a Pydantic schema, named permissions and a risk level. Tool output goes back to the model as labelled, untrusted data.</dd></div>
+            <div><dt>Observations</dt><dd>The audit log has to be written before the tool runs. If that write fails, the tool doesn't run.</dd></div>
+            <div><dt>Outcome</dt><dd>No tool can delete anything, and anything that publishes or overwrites always asks first.</dd></div>
+            <div><dt>Lesson</dt><dd>Treat the model as untrusted input, like any other input.</dd></div>
+          </dl></div>
+        </details>
+        <details class="entry" id="exp-008" data-q="nasa evidence labels verified interpretation unknown hackathon data sources">
+          <summary><span class="e-no">EXPERIMENT 008</span><span class="e-title">Labelling what we don't know</span><span class="e-proj">Lunar Echoes</span><span class="e-tog" aria-hidden="true"></span></summary>
+          <div class="e-body"><dl>
+            <div><dt>Objective</dt><dd>Teach space history to children without stating anything we couldn't source.</dd></div>
+            <div><dt>Hypothesis</dt><dd>Labelling every statement as Verified, Interpretation, Unknown or Hypothetical makes the gaps part of the lesson.</dd></div>
+            <div><dt>Approach</dt><dd>Each of the 12 objects carries its NASA NSSDCA record ID. Where no source gave a value, the app shows "Not available" instead of guessing.</dd></div>
+            <div><dt>Observations</dt><dd>Only one before-and-after photo pair had NASA's own confirmation of matching geometry, so only that pair got a comparison slider.</dd></div>
+            <div><dt>Outcome</dt><dd>Games like "Evidence or Assumption?" and the rover lab always offer "Insufficient evidence" as a valid answer.</dd></div>
+            <div><dt>Lesson</dt><dd>"We don't know" is information too.</dd></div>
+          </dl></div>
+        </details>
+        <div class="empty" id="log-empty" hidden><p>No entry mentions &ldquo;<b id="log-empty-q"></b>&rdquo;.</p><p>Try <button type="button" class="sugg" data-logq="sockets">sockets</button>, <button type="button" class="sugg" data-logq="redis">Redis</button> or <button type="button" class="sugg" data-logq="gradients">gradients</button>, or <button type="button" class="reset" id="log-clear">clear the search</button>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="field-notes" aria-labelledby="h-field">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">03 · Field notes</span><h2 id="h-field">Field Notes</h2></div><p class="lede">A timeline of what I've done since starting university (select an entry to open it), and a diary of screenshots from the builds.</p></div><p class="scribble" data-side="r" aria-hidden="false">First repository on GitHub: 17 Sep 2026.</p>
+      <div class="field">
+        <div>
+          <h3>Timeline</h3>
+          <div class="chips" role="group" aria-label="Filter the timeline" id="tl-filter">
+            <button type="button" class="chip" data-k="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-k="hackathon" aria-pressed="false">Hackathons</button>
+            <button type="button" class="chip" data-k="build" aria-pressed="false">Builds</button>
+            <button type="button" class="chip" data-k="learning" aria-pressed="false">Learning &amp; roles</button>
+          </div>
+          <p class="tl-legend" aria-hidden="true"><span><i class="mk mk-hackathon"></i>Hackathon</span><span><i class="mk mk-build"></i>Build</span><span><i class="mk mk-learning"></i>Learning or role</span></p>
+          <ol class="tl" id="tl" reversed>
+            <li data-k="build"><time>Dec 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-1"><b>Ten new experiments on GitHub</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-1"><p>Visual SLAM, a self-taught chess engine, a GPU in Verilog, an LLM inference engine and more. All early, and labelled Experimenting.</p><p class="tl-rel"><a href="/projects?status=experimenting">See them in the archive</a></p></div></div></li>
+            <li data-k="build"><time>Nov 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-2"><b>Luna Space v1.0</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-2"><p>Six specifications first, then built in phases, one small pull request at a time, with a decision record for each choice.</p><p class="tl-rel">Lesson: writing the specification first made the build faster, not slower. <a href="/projects/luna-space">Case study</a></p></div></div></li>
+            <li data-k="hackathon"><time>Nov 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-3"><b>NASA Space Apps Challenge, VIT-AP<em>Hackathon</em></b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-3"><p>Lunar Echoes, with Yaswanth Botu on the UI. Every claim labelled Verified, Interpretation, Unknown or Hypothetical.</p><p class="tl-rel">Lesson: honesty can be a design feature. <a href="/projects/lunar-echoes">Case study</a></p></div></div></li>
+            <li data-k="learning"><time>Nov 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-4"><b>Singularity Research Lab internship work</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-4"><p>Environment setup, NumPy fundamentals and a data mini-project.</p><p class="tl-rel"><a href="https://github.com/iwan-adler/singularity-lab-internship" target="_blank" rel="noopener">Repository</a></p></div></div></li>
+            <li data-k="hackathon"><time>Nov 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-5"><b>Agentic AI Hackathon '26<em>Hackathon</em></b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-5"><p>Followthrough: a meeting-to-execution agent that catches decisions contradicting earlier ones.</p><p class="tl-rel"><a href="https://github.com/iwan-adler/followthrough" target="_blank" rel="noopener">Repository</a></p></div></div></li>
+            <li data-k="hackathon"><time>Oct 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-6"><b>Four more hackathon builds<em>Hackathon</em></b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-6"><p>RepoPilot (solo), SafeClick AI, ResourceMind AI and CrisisSense AI.</p><p class="tl-rel"><a href="/projects?area=hack">Find them in the archive</a></p></div></div></li>
+            <li data-k="learning"><time>Oct 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-7"><b>Machine learning from scratch</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-7"><p>A neural network in plain NumPy with every gradient checked, a spam classifier built around fair evaluation, and the idea and research behind CardioAI.</p><p class="tl-rel">Lesson: the honest word is "matches", not "beats". <a href="/projects/neural-net">Neural net case study</a></p></div></div></li>
+            <li data-k="build"><time>Oct 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-8"><b>Koda v1.0</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-8"><p>A local study assistant where the model proposes and Python decides.</p><p class="tl-rel">Lesson: safety in an agent is mostly ordinary engineering. <a href="/projects/koda">Case study</a></p></div></div></li>
+            <li data-k="build"><time>Oct 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-9"><b>Systems programming from scratch</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-9"><p>minihttp on raw sockets, then mini-redis on asyncio, both tested against real clients.</p><p class="tl-rel">Lesson: TCP delivers a stream, not messages. <a href="/projects/minihttp">minihttp</a> · <a href="/projects/mini-redis">mini-redis</a></p></div></div></li>
+            <li data-k="hackathon"><time>Sep 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-10"><b>Google Solution Hunt 2026<em>Hackathon</em></b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-10"><p>Team leader. SRM Orbit, with Aislinn Shaikh and Damini Roy.</p><p class="tl-rel">Lesson: a model can be one step in a pipeline instead of the whole product. <a href="/projects/srm-orbit">Case study</a></p></div></div></li>
+            <li data-k="build"><time>Sep 2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-11"><b>First GitHub project, in Python</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-11"><p>Student Management System, with Tkinter and SQLite, to learn project structure and publishing.</p><p class="tl-rel"><a href="https://github.com/iwan-adler/Student_management_system" target="_blank" rel="noopener">Repository</a></p></div></div></li>
+            <li data-k="learning"><time>2026</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-12"><b>Started at SRM University-AP</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-12"><p>Integrated M.Tech, CSE (AI &amp; ML). Joined student clubs: E-Cell (events and operations), Women in Engineering (operations management), the ACM student chapter (events) and the Unstop Igniters Club (associate member).</p><p class="tl-rel">Graduating 2031.</p></div></div></li>
+            <li data-k="learning"><time title="No date recorded">n.d.</time><div><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-13"><b>Learning C</b><span class="e-tog" aria-hidden="true"></span></button><div class="tl-more" id="tl-13"><p>Managing memory by hand, in coursework and practice.</p><p class="tl-rel">No date recorded. See Obs. 03.</p></div></div></li>
+          </ol>
+        </div>
+        <div class="diary">
+          <h3>Behind the build</h3>
+          <p>Screenshots I took while running the projects, and figures the projects produced. Select one to see it larger.</p>
+          <div class="shots">
+            <figure class="shot"><button type="button" data-zoom><img src="/work/srm-orbit-home.webp" alt="SRM Orbit home screen with a search box and example questions" width="1600" height="1000" loading="lazy"></button><figcaption><b>SRM Orbit.</b> The home screen, running on sample campus data.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/lunar-echoes-rover.webp" alt="Lunar Echoes Rover Rescue mission picker for the Moon and Mars" width="1440" height="900" loading="lazy"></button><figcaption><b>Lunar Echoes.</b> Rover Rescue, where every reading is labelled simulated.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/koda-dashboard.webp" alt="Koda dashboard with tasks, today's classes, subject progress and the weekly planner" width="1440" height="900" loading="lazy"></button><figcaption><b>Koda.</b> The local dashboard on a fresh install.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/cardioai-performance.webp" alt="CardioAI model performance page with ROC curve and confusion matrix" width="1600" height="1000" loading="lazy"></button><figcaption><b>CardioAI.</b> Test metrics and model comparison inside the app.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/nn-confusion.webp" alt="Confusion matrix of the NumPy network on the digits test set" width="552" height="504" loading="lazy"></button><figcaption><b>Neural net.</b> Most mistakes: 3 as 8, 1 as 8, 4 as 9.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/repopilot-dashboard.webp" alt="RepoPilot dashboard with a health score and a fix-next plan" width="1280" height="800" loading="lazy"></button><figcaption><b>RepoPilot.</b> A repository health report.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/resourcemind-overview.webp" alt="ResourceMind AI overview of forecast demand, team capacity and the optimised plan" width="1440" height="900" loading="lazy"></button><figcaption><b>ResourceMind AI.</b> Synthetic data, real optimiser.</figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="/work/safeclick-result.webp" alt="SafeClick AI explaining the warning signs in a suspicious message" width="1440" height="900" loading="lazy"></button><figcaption><b>SafeClick AI.</b> Warning signs explained in plain language.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
