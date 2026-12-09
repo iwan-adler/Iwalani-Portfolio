@@ -32,6 +32,16 @@
   const tick = () => { try { const t = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date()).toUpperCase() + ' IST'; clocks.forEach(c => { c.textContent = t; }); } catch(e){} };
   if (clocks.length) { tick(); setInterval(tick, 30000); }
 
+  /* links to the old one-page sections now live on their own pages */
+  if (location.pathname === '/' && location.hash) {
+    const moved = { '#author': '/about', '#observations': '/journal#observations', '#experiments': '/projects#experiments', '#under-the-hood': '/journal#under-the-hood', '#field-notes': '/journal#field-notes', '#archive': '/projects#archive', '#correspondence': '/contact' };
+    if (moved[location.hash]) location.replace(moved[location.hash]);
+  }
+
+  /* the nav gets more compact once you scroll */
+  const navEl = $('.nav');
+  if (navEl) { let q = false; const set = () => { q = false; navEl.classList.toggle('scrolled', scrollY > 24); }; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(set); } }, { passive: true }); set(); }
+
   /* highlight the section in view in the nav (home page only) */
   const navLinks = $$('#nav-links a[href^="#"]');
   if (navLinks.length && 'IntersectionObserver' in window) {
@@ -48,9 +58,9 @@
   if (!reduce && 'IntersectionObserver' in window) {
     root.classList.add('js-reveal');
     $$('.sec-head h2').forEach(h => { if (!h.querySelector('.mask')) h.innerHTML = '<span class="mask"><span>' + h.innerHTML + '</span></span>'; });
-    const items = [...$$('.sec-head'), ...$$('.rv, .cs-sec, .cs-fig, .cs-meta, .mail-big, .entry, .shot, .scribble')];
+    const items = [...$$('.sec-head'), ...$$('.rv, .cs-sec, .cs-fig, .cs-meta, .mail-big, .entry, .shot, .scribble, .tile, .page-head > *, .ledger-row')];
     items.forEach(el => { if (!el.classList.contains('sec-head')) el.classList.add('rv'); });
-    $$('.obs .ob, .shots .shot').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; });
+    $$('.obs .ob, .shots .shot, .catalogue .tile, .ledger-row').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; });
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
     items.forEach(el => io.observe(el));
   }

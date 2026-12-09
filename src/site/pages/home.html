@@ -1,0 +1,114 @@
+<main id="main" class="page page-home">
+<header class="mast wrap" id="masthead">
+  <div class="mast-top">
+    <span class="label"><b>Iwalani Rosita</b> · CSE (AI &amp; ML) · SRM University-AP</span>
+    <span class="label">Engineering journal · Kept since 2026 · <button type="button" class="kbd-hint" data-term>Press <kbd>/</kbd> for the command line</button></span>
+  </div>
+  <div class="mast-grid">
+    <div>
+      <p class="hero-name"><span>Iwalani Rosita</span><span class="hero-tag">Student engineer</span></p>
+      <h1 class="headline">I like knowing how things work. <em>So I build them.</em></h1>
+      <p class="sub">Sometimes from scratch. Sometimes from a problem nobody bothered to solve.</p>
+      <p class="intro">I'm a first-year Integrated M.Tech student in Computer Science and Engineering, specialising in AI and Machine Learning. Most of what I know comes from building: an HTTP server on raw sockets, a Redis-compatible server, a neural network in plain NumPy, and apps for problems I ran into on campus and at hackathons.</p>
+      <ul class="interests" aria-label="Interests">
+        <li>Systems programming</li><li>AI and machine learning</li><li>Software engineering</li><li>Practical projects</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn" href="/projects" data-magnetic>Explore projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="/journal" data-magnetic>Read the journal</a>
+      </div>
+    </div>
+    <figure class="mast-fig diagram" data-depth>
+      <a class="zoomable" href="/projects/minihttp" aria-label="minihttp case study">
+      <svg class="bp" viewBox="0 0 520 430" role="img" aria-labelledby="fig0-t">
+        <title id="fig0-t">Diagram: how a request travels through minihttp, from the client socket to the parser, router, handler and back.</title>
+        <text x="20" y="30" class="t-h">Fig. 0 · Path of one request</text>
+        <text x="20" y="48" class="t-s">minihttp, an HTTP/1.1 server on raw sockets</text>
+        <rect data-n="client" class="n" x="20" y="78" width="120" height="44"/><text x="34" y="105">client</text>
+        <path class="w" d="M140 100H198" marker-end="url(#ah)"/><text x="146" y="92" class="t-s">TCP</text>
+        <rect data-n="accept" class="n" x="200" y="78" width="130" height="44"/><text x="214" y="98">accept loop</text><text x="214" y="113" class="t-s">server.py</text>
+        <path class="w" d="M330 100H378" marker-end="url(#ah)"/>
+        <rect data-n="pool" class="n" x="380" y="78" width="120" height="44"/><text x="394" y="98">worker pool</text><text x="394" y="113" class="t-s">N threads</text>
+        <path class="w" d="M440 122V160H275V178" marker-end="url(#ah)"/>
+        <rect data-n="parse" class="n k" x="200" y="180" width="150" height="58"/><text x="214" y="202">read_request</text><text x="214" y="218" class="t-s">bytes in, Request out</text><text x="214" y="231" class="t-s">request.py</text>
+        <path class="d" d="M350 198H392"/><text x="398" y="194" class="t-s">line &gt; 8 KB → 414</text><text x="398" y="208" class="t-s">headers &gt; 100 → 431</text><text x="398" y="222" class="t-s">body &gt; 1 MB → 413</text>
+        <path class="w" d="M275 238V268" marker-end="url(#ah)"/>
+        <rect data-n="router" class="n" x="200" y="270" width="150" height="44"/><text x="214" y="290">router</text><text x="214" y="305" class="t-s">/api/hello/{name}</text>
+        <path class="w" d="M240 314V340H110V352" marker-end="url(#ah)"/><path class="w" d="M310 314V352" marker-end="url(#ah)"/>
+        <rect data-n="handler" class="n" x="40" y="354" width="140" height="44"/><text x="54" y="374">route handler</text><text x="54" y="389" class="t-s">crash → clean 500</text>
+        <rect data-n="static" class="n" x="240" y="354" width="140" height="44"/><text x="254" y="374">static files</text><text x="254" y="389" class="t-s">traversal → 404</text>
+        <path class="d" d="M20 100V420H500V140"/><text x="408" y="414" class="t-s">response</text>
+        <circle class="pkt" id="pkt" r="6" cx="80" cy="100"/>
+      </svg>
+      </a>
+      <div class="tracer" id="tracer">
+        <div class="tr-bar"><span class="label">Send a request through it</span>
+          <div class="chips" role="group" aria-label="Pick a request to trace">
+            <button type="button" class="chip" data-req="ok">GET /api/hello/iwa</button>
+            <button type="button" class="chip" data-req="trav">GET /../../etc/passwd</button>
+            <button type="button" class="chip" data-req="boom">GET /api/boom</button>
+            <button type="button" class="chip" data-req="long">A 9 KB request line</button>
+          </div>
+        </div>
+        <ol class="tr-log" id="tr-log" aria-live="polite"></ol>
+        <p class="tr-note">Played in your browser with minihttp's own rules and demo routes. Nothing is sent to a server.</p>
+        <p class="scribble tr-dare" data-side="r">Go on, try the /etc/passwd one.</p>
+      </div>
+      <figcaption><b>Fig. 0</b> How a request moves through minihttp, the HTTP server I wrote with only Python's socket module. Drawn from its source.</figcaption>
+      <button type="button" class="note" aria-expanded="false"><span class="note-t">The parser never trusts a single byte from the client.</span><span class="note-more">Every read is bounded: 8 KB per line, 100 headers, 1 MB of body. Anything ambiguous gets an exact error code instead of a guess.</span></button>
+    </figure>
+  </div>
+  <div class="mast-foot">
+    <div><span class="label">Studying</span><b>Integrated M.Tech, CSE (AI &amp; ML)</b></div>
+    <div><span class="label">Year</span><b>First year, graduating 2031</b></div>
+    <div><span class="label">Open to</span><b>Internships, research, hackathon teams</b></div>
+    <div><span class="label">Current focus</span><b>Luna Space features, and how TCP really behaves</b></div>
+  </div>
+</header>
+
+  <section class="sec" id="about-preview" aria-labelledby="h-about">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">01 · About</span><h2 id="h-about">Hello, I'm Iwalani</h2></div><p class="lede">Who keeps this journal, what she studies and how she works.</p></div>
+      <div class="ap">
+        <div class="ap-text rv">
+          <p class="author-lead">I'm studying Computer Science and Engineering with a specialisation in AI and Machine Learning at SRM University-AP, and I learn fastest by rebuilding familiar things from scratch.</p>
+          <p>I take part in hackathons, I'm in four student clubs at SRM, and I'm working towards AI application engineering. This site is honest about status: what works, what's a prototype and what's still an idea.</p>
+          <a class="arrow-link" href="/about">More about me<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <dl class="ap-facts rv">
+          <div><dt>Studying</dt><dd>Integrated M.Tech, CSE (AI &amp; ML)</dd></div>
+          <div><dt>At</dt><dd>SRM University-AP, 2026 to 2031</dd></div>
+          <div><dt>Clubs</dt><dd>E-Cell, WIE, ACM, Unstop Igniters</dd></div>
+          <div><dt>Open to</dt><dd>Internships, research, hackathon teams</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="featured" aria-labelledby="h-feat">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">02 · Selected projects</span><h2 id="h-feat">Selected projects</h2></div><p class="lede">Four of the projects I'd show first. The rest, finished or not, are in the archive.</p></div>
+      <div class="exp-grid feat-grid">
+<!--CARD:srm-orbit--><!--CARD:luna-space--><!--CARD:lunar-echoes--><!--CARD:mini-redis-->      </div>
+      <p class="sec-more"><a class="btn ghost" href="/projects" data-magnetic>View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="count"><!--COUNT--> projects, 8 case studies</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="investigations" aria-labelledby="h-inv">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">03 · Current investigations</span><h2 id="h-inv">What I'm looking into</h2></div><p class="lede">Three questions I'm chasing right now. The journal has the rest, with why each one came up.</p></div>
+      <div class="obs obs-3">
+<!--OBS:Networking--><!--OBS:Linux internals--><!--OBS:Personal AI agents-->      </div>
+      <p class="sec-more"><a class="arrow-link" href="/journal#observations">All current investigations<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="journal-preview" aria-labelledby="h-jp">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">04 · From the journal</span><h2 id="h-jp">From the journal</h2></div><p class="lede">Two entries from the experiment log: one question, what I expected, and what actually happened.</p></div>
+      <div class="jp">
+<!--ENTRY:exp-002--><!--ENTRY:exp-001-->      </div>
+      <p class="sec-more"><a class="btn ghost" href="/journal" data-magnetic>Read the journal<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="count">8 experiments, a timeline and a gallery</span></p>
+    </div>
+  </section>
+</main>

@@ -8,14 +8,14 @@
   /* ---------- Plate I: the orrery ---------- */
   const svg = $('#orbit');
   if (svg) {
-    const rows = $$('#archive details.row');
-    const count = test => rows.filter(test).length;
+    let A = {};
+    try { A = JSON.parse(document.getElementById('ir-data').textContent).areas || {}; } catch (e) {}
     const bodies = [
-      { name: 'AI & ML', n: count(r => r.dataset.c === 'ai'), f: 'ai', ring: 2, a: .5, saturn: true },
-      { name: 'Systems', n: count(r => r.dataset.c === 'sys'), f: 'sys', ring: 1, a: 2.5 },
-      { name: 'Apps', n: count(r => r.dataset.c === 'app'), f: 'app', ring: 2, a: 3.7 },
-      { name: 'Hackathons', n: count(r => r.hasAttribute('data-h')), q: 'hackathon', ring: 0, a: 1.0 },
-      { name: 'Ideas', n: count(r => r.dataset.c === 'idea'), f: 'idea', ring: 0, a: 4.2 },
+      { name: 'AI & ML', n: A.ai || 0, f: 'ai', ring: 2, a: .5, saturn: true },
+      { name: 'Systems', n: A.sys || 0, f: 'sys', ring: 1, a: 2.5 },
+      { name: 'Apps', n: A.app || 0, f: 'app', ring: 2, a: 3.7 },
+      { name: 'Hackathons', n: A.hack || 0, f: 'hack', ring: 0, a: 1.0 },
+      { name: 'Ideas', n: A.idea || 0, f: 'idea', ring: 0, a: 4.2 },
     ];
     const C = { x: 280, y: 158 };
     const rings = [[92, 30], [158, 52], [232, 77]];
@@ -60,17 +60,11 @@
       const ringFront = b.saturn ? el('path', { class: 'orb-sat' }) : null;
       const lead = el('path', { class: 'orb-lead' });
       const name = el('text', { class: 'orb-name' }); name.textContent = b.name;
-      const num = el('text', { class: 'orb-num' }); num.textContent = String(b.n).padStart(2, '0') + ' records';
+      const num = el('text', { class: 'orb-num' }); num.textContent = String(b.n).padStart(2, '0') + ' projects';
       [hit, ringBack, ball, shine, ringFront, lead, name, num].forEach(x => x && a.append(x));
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        if (dragged) return;
-        const q = $('#arc-q'), open = $('#arc-open');
-        if (open && open.checked) { open.checked = false; open.dispatchEvent(new Event('change', { bubbles: true })); }
-        const chip = $('#arc-filter [data-f="' + (b.f || 'all') + '"]'); chip && chip.click();
-        if (q) { q.value = b.q || ''; q.dispatchEvent(new Event('input', { bubbles: true })); }
-        $('#archive').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      });
+      a.setAttribute('href', '/projects?area=' + b.f + '#archive');
+      a.setAttribute('aria-label', b.name + ': ' + b.n + ' projects. Show them in the project archive');
+      a.addEventListener('click', e => { if (dragged) e.preventDefault(); });
       Object.assign(b, { r, node: a, hit, ball, shine, ringBack, ringFront, lead, name, num });
     });
     let spin = 0, dragged = false;
@@ -162,7 +156,7 @@
     "I blink every few seconds. Took one CSS animation and some JavaScript.",
     "Ask the guide which project to read first.",
     "Poke me and I'll open the guide. It's an AI, I'm just ink.",
-    "Fun fact: the planets in Plate I are counted from the archive below.",
+    "Fun fact: the planets in Plate I are counted from the project archive.",
   ];
   let li = 0, hovered = 0;
   const setLine = t => { say.classList.add('swap'); setTimeout(() => { say.textContent = t; say.classList.remove('swap'); }, reduce ? 0 : 250); };

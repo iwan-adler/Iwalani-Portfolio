@@ -33,5 +33,32 @@
       });
     });
     select(0);
+
+    /* hovering or focusing a part lights it and the steps it connects to, with a one-line tooltip */
+    const tip = document.createElement('div');
+    tip.className = 'arch-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
+    fig.querySelector('.arch-body').append(tip);
+    const first = p => { const dd = p && p.querySelector('dd'); if (!dd) return ''; const t = dd.textContent.trim(); const m = t.match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : t; };
+    const hot = (i, on) => {
+      const step = nodes[i].closest('.arch-step'), si = steps.indexOf(step);
+      nodes[i].classList.toggle('hot', on);
+      steps.forEach((st, k) => st.classList.toggle('linked', on && Math.abs(k - si) === 1));
+      step.classList.toggle('lit', on);
+      fig.classList.toggle('hovering', on);
+      if (on) {
+        tip.textContent = first(panels[i]);
+        tip.hidden = !tip.textContent;
+        const b = fig.querySelector('.arch-body').getBoundingClientRect(), r = nodes[i].getBoundingClientRect();
+        tip.style.left = Math.max(0, Math.min(r.left - b.left, b.width - 280)) + 'px';
+        tip.style.top = (r.bottom - b.top + 8) + 'px';
+      } else tip.hidden = true;
+    };
+    nodes.forEach((n, i) => {
+      n.addEventListener('mouseenter', () => hot(i, true));
+      n.addEventListener('mouseleave', () => hot(i, false));
+      n.addEventListener('focus', () => { if (n.matches(':focus-visible')) hot(i, true); });
+      n.addEventListener('blur', () => hot(i, false));
+      n.addEventListener('click', () => hot(i, false));
+    });
   });
 })();
