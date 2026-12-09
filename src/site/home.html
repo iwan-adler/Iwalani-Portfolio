@@ -74,21 +74,29 @@
           <p>I'm interested in understanding how systems work underneath, experimenting with technologies, and building projects that solve actual problems. A lot of my projects rebuild something familiar from scratch, because that's the fastest way I've found to understand it.</p>
           <p>I'm still learning, and this journal is meant to show that honestly: what works, what's a prototype, what's only an idea so far, and what's unfinished.</p>
           <p>Outside my own projects I take part in hackathons, I'm in four student clubs at SRM (E-Cell, IEEE Women in Engineering, the ACM student chapter and the Unstop Igniters Club), and I'm working towards AI application engineering.</p>
-          <figure class="orbit-fig diagram" id="orbit-fig">
-            <svg class="bp orbit" id="orbit" viewBox="0 0 520 240" role="group" aria-labelledby="figa-t">
-              <title id="figa-t">Diagram: the areas of my work orbiting my IR monogram. Each body is sized by how many archive records it holds.</title>
-              <text x="0" y="18" class="t-h">Fig. A · What this journal orbits around</text>
-              <text x="0" y="36" class="t-s">body size = records in the archive · drag to spin</text>
-              <g id="orb-rings"></g>
-              <g id="orb-back"></g>
-              <g class="orb-core" id="orb-core">
-                <circle class="orb-disc" cx="260" cy="148" r="40"/>
-                <image class="orb-ring" href="/logo-ring.webp" x="222" y="110" width="76" height="76"/>
-                <image href="/logo-core.webp" x="227" y="115" width="66" height="66"/>
-              </g>
-              <g id="orb-front"></g>
-            </svg>
-            <figcaption><b>Fig. A</b> The areas of my work, each sized by its number of records in the archive and counted live from the page. Pick one to open it there. The mark at the centre is my monogram.</figcaption>
+          <figure class="orbit-fig" id="orbit-fig">
+            <div class="plate">
+              <span class="plate-k pk-tl">Pl. I</span><span class="plate-k pk-tr">The work, in orbit</span>
+              <svg class="orrery" id="orbit" viewBox="0 30 560 260" role="group" aria-labelledby="figa-t">
+                <title id="figa-t">An orrery: the areas of my work orbiting my IR monogram, each body sized by how many archive records it holds.</title>
+                <defs>
+                  <pattern id="hatch" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="2.6" class="hatch-l"/></pattern>
+                  <radialGradient id="shade" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="var(--sheet)" stop-opacity="1"/><stop offset=".55" stop-color="var(--sheet)" stop-opacity=".6"/><stop offset="1" stop-color="var(--sheet)" stop-opacity="0"/></radialGradient>
+                </defs>
+                <g id="orb-stars"></g>
+                <g id="orb-rings"></g>
+                <g id="orb-back"></g>
+                <g class="orb-sun" id="orb-core">
+                  <g class="orb-rays" id="orb-rays"></g>
+                  <circle class="orb-halo" cx="280" cy="158" r="44"/>
+                  <circle class="orb-face" cx="280" cy="158" r="38"/>
+                  <image href="/logo-core.webp" x="246" y="124" width="68" height="68"/>
+                </g>
+                <g id="orb-front"></g>
+              </svg>
+              <span class="plate-k pk-bl">body size · records in the archive</span><span class="plate-k pk-br">drag to turn</span>
+            </div>
+            <figcaption><i>Plate I.</i> The areas of my work, each body sized by how many records it holds in the archive, counted live from the page. Choose one to open it there. At the centre, my monogram.</figcaption>
           </figure>
         </div>
         <div class="author-side rv">
