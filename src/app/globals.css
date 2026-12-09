@@ -762,3 +762,78 @@ body.gridlines::after{content:"";position:fixed;inset:0;z-index:200;pointer-even
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:210;max-width:min(420px,calc(100vw - 32px));padding:10px 14px;background:var(--sheet);border:1px solid var(--steel);color:var(--ink);font:400 .8rem/1.45 var(--f-mono);border-radius:2px;box-shadow:0 12px 30px -18px rgba(16,29,43,.5)}
 .tracer .tr-dare{margin:10px 0 0 auto;font-size:1.1rem}
 .clubs{list-style:none;margin:0;padding:0;display:grid;gap:4px}.clubs b{font-weight:600}
+
+/* ===== Final polish pass ===== */
+/* open and close smoothly where the browser supports it; instant elsewhere */
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .38s var(--ease),content-visibility .38s allow-discrete}
+details[open]::details-content{block-size:auto}
+@media (prefers-reduced-motion:reduce){details::details-content{transition:none}}
+
+/* chips: counts, clear pressed state, keyboard focus */
+.chip{display:inline-flex;align-items:center;gap:7px;transition:background-color .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--deep);color:var(--deep)}
+.chip[aria-pressed="true"]:hover{color:var(--paper)}
+.chip .n{font-size:.66rem;padding:1px 5px;border-radius:2px;background:var(--line);color:inherit;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"] .n{background:rgba(234,240,245,.22)}
+.chip[aria-pressed="true"]::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.term .chip .n{display:none}
+
+/* search fields */
+.search{transition:border-color .2s,box-shadow .2s}
+.search:focus-within{box-shadow:0 0 0 3px var(--grid)}
+.search:hover{border-color:var(--steel)}
+
+/* empty states */
+.empty p{margin:0 0 6px}
+.empty b{color:var(--ink);font-weight:500}
+.empty .sugg{font:inherit;color:var(--deep);background:none;border:0;border-bottom:1px dashed var(--steel);padding:0;cursor:pointer}
+.empty .sugg:hover{border-bottom-style:solid}
+.empty .reset{font:inherit;margin:0}
+
+/* experiment log: rows feel clickable, open entries read as a lab sheet */
+.entry summary{transition:background-color .2s;margin:0 -14px;padding-left:14px;padding-right:14px}
+.entry summary:hover{background:color-mix(in srgb,var(--sheet) 70%,transparent)}
+.entry summary:hover .e-tog::before,.entry summary:hover .e-tog::after{background:var(--deep)}
+.entry[open] summary .e-no{color:var(--deep)}
+.entry[open] summary .e-title{color:var(--deep)}
+.e-body dl{counter-reset:step}
+.e-body dt::before{counter-increment:step;content:counter(step,decimal-leading-zero) "  ";color:var(--mist)}
+.e-body dl > div:nth-child(5){grid-column:1/-1}
+.e-body dl > div:nth-child(6){grid-column:1/-1;border:1px solid var(--line);border-left:2px solid var(--deep);background:var(--sheet);padding:12px 16px 14px}
+.e-body dl > div:nth-child(6) dd{font:italic 400 1.12rem/1.45 var(--f-serif);color:var(--ink)}
+.entry[open] .e-body{animation:fadeIn .4s var(--ease)}
+[data-theme="dark"] .e-body dt::before{color:var(--steel-t)}
+
+/* timeline: a different mark for each kind, and a clear selected state */
+.tl-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:400 .72rem var(--f-mono);color:var(--steel-t)}
+.tl-legend span{display:inline-flex;align-items:center;gap:7px}
+.mk,.tl li::before{box-sizing:border-box}
+.mk{display:inline-block;width:9px;height:9px;border:1.5px solid var(--deep);background:var(--paper)}
+.mk-hackathon{background:var(--deep);transform:rotate(45deg) scale(.85)}
+.mk-build{border-radius:0}
+.mk-learning{border-radius:50%}
+.tl li::before{transition:transform .25s var(--ease),background-color .2s}
+.tl li[data-k="hackathon"]::before{border-radius:0;transform:rotate(45deg) scale(.85)}
+.tl li[data-k="build"]::before{border-radius:0}
+.tl li{transition:opacity .2s}
+.tl li .tl-btn{border-radius:2px}
+.tl li:has([aria-expanded="true"]) .tl-btn b{color:var(--deep)}
+.tl li:has([aria-expanded="true"])::before{background:var(--deep)}
+.tl li:has([aria-expanded="true"]) .tl-more{border-left:2px solid var(--deep);padding:6px 0 4px 12px;margin-top:6px;background:linear-gradient(90deg,var(--sheet),transparent)}
+.tl li:has([aria-expanded="true"]) time{color:var(--deep)}
+.tl-btn:hover .e-tog::before,.tl-btn:hover .e-tog::after{background:var(--deep)}
+
+/* archive rows: the plus mark answers the pointer */
+details.row summary{transition:background-color .2s}
+details.row summary:hover .e-tog::before,details.row summary:hover .e-tog::after{background:var(--deep)}
+details.row[open]{box-shadow:inset 2px 0 0 var(--deep)}
+details.row[open] .r-body{animation:fadeIn .35s var(--ease)}
+
+/* experiments: the whole card is a link; say so with a quiet frame */
+.exp-card .card-link:focus-visible{outline:none}
+@media (hover:hover){.exp-card{cursor:pointer}}
+
+/* screenshots and figures: one frame style */
+.shot img,.frame img{border-radius:1px}
+.empty .reset{border:0;border-bottom:1px solid var(--steel);border-radius:0;padding:0;background:none;color:var(--deep);cursor:pointer}

@@ -18,8 +18,13 @@
     });
     logCount.textContent = plural(n, 'entry').replace('entrys', 'entries');
     logEmpty.hidden = n > 0;
+    const eq = $('#log-empty-q'); if (eq) eq.textContent = logQ.value.trim();
   };
-  if (logQ) { logQ.addEventListener('input', filterLog); filterLog(); }
+  if (logQ) {
+    logQ.addEventListener('input', filterLog); filterLog();
+    $$('[data-logq]').forEach(b => b.addEventListener('click', () => { logQ.value = b.dataset.logq; filterLog(); }));
+    const lc = $('#log-clear'); if (lc) lc.addEventListener('click', () => { logQ.value = ''; filterLog(); logQ.focus(); });
+  }
 
   /* ---------- 04 timeline filter ---------- */
   const tlBtns = $$('#tl-filter .chip'), tlItems = $$('#tl li');
@@ -27,6 +32,7 @@
     tlBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
     tlItems.forEach(li => { li.hidden = !(b.dataset.k === 'all' || li.dataset.k === b.dataset.k); });
   }));
+  tlBtns.forEach(b => { const n = b.dataset.k === 'all' ? tlItems.length : tlItems.filter(li => li.dataset.k === b.dataset.k).length; const s = document.createElement('span'); s.className = 'n'; s.textContent = n; b.append(s); });
 
   /* ---------- 04 timeline: each entry opens to its story and a related link ---------- */
   $$('#tl .tl-btn').forEach(b => {
@@ -51,6 +57,8 @@
     arcCount.textContent = plural(n, 'record') + (n < rows.length ? ' of ' + rows.length : '');
     const rb = $('#arc-reset'); if (rb) rb.disabled = !(words.length || area !== 'all' || arcOpen.checked);
     arcEmpty.hidden = n > 0;
+    const aq = $('#arc-empty-q');
+    if (aq) { const bits = []; if (words.length) bits.push('\u201c' + arcQ.value.trim() + '\u201d'); if (area !== 'all') bits.push('in ' + arcBtns.find(x => x.dataset.f === area).firstChild.textContent.trim()); if (arcOpen.checked) bits.push('among unfinished work'); aq.textContent = bits.join(' ') || 'those filters'; }
   };
   if (arcQ) {
     arcQ.addEventListener('input', filterArc);
@@ -65,6 +73,8 @@
     $$('#arc-reset, [data-reset]').forEach(b => b.addEventListener('click', () => { reset(); arcQ.focus(); }));
     // links elsewhere on the page that open the archive with a search already typed
     $$('[data-arc]').forEach(a => a.addEventListener('click', () => { reset(); arcQ.value = a.dataset.arc; filterArc(); }));
+    $$('[data-arcq]').forEach(b => b.addEventListener('click', () => { reset(); arcQ.value = b.dataset.arcq; filterArc(); }));
+    arcBtns.forEach(b => { const n = b.dataset.f === 'all' ? rows.length : rows.filter(r => r.dataset.c === b.dataset.f).length; const s = document.createElement('span'); s.className = 'n'; s.textContent = n; b.append(s); });
     filterArc();
   }
 
