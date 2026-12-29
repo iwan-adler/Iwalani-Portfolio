@@ -27,7 +27,7 @@
     "Koda's one rule: the model proposes, Python decides.",
     'First GitHub repository: 17 Sep 2026. Everything in here is younger than that.',
     '14 of the archive records started in October. October was a lot.',
-    'The person in the big red letters is a drawing. The real one is at SRM University-AP.',
+    'There is a drawn version of me too. She lives on the About page.',
     'The planets on the About page are counted from the project archive. No made-up numbers.',
     'There is a command line on every page. Press / and try typing coffee.',
     'Old-school gamers: there is a code for this page. Up, up, down, down…',
