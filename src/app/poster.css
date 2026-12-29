@@ -284,5 +284,7 @@ body:has(.page-contact) .site-foot .foot{border-top:0;margin-top:0;padding-top:3
   .band-head .big{width:100%}
   .jp-band .jp{grid-template-columns:minmax(0,1fr)}
   .jp-pic{height:62vw;min-height:0}
-  .ph-pic{width:100vw;right:calc(clamp(20px,4vw,48px) * -0);bottom:auto;height:330px;opacity:.6}
+  .page-head:has(.ph-pic){padding-top:178px}
+  .ph-pic,.ph-notebook{width:auto;left:0;right:0;bottom:auto;height:240px;-webkit-mask:linear-gradient(#000 48%,transparent);mask:linear-gradient(#000 48%,transparent)}
+  .ph-moon img{scale:1.15;object-position:50% 50%}
 }
