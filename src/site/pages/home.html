@@ -21,9 +21,26 @@
   </div>
 </header>
 
-<section class="band" id="featured" aria-labelledby="h-feat">
+<section class="band ab-band" id="about-me" aria-labelledby="h-ab">
+  <div class="wrap ab">
+    <svg class="ln ln-lamps" viewBox="0 0 330 330" aria-hidden="true"><path d="M70 0V120M65 120h10v9h-10zM65 129C42.8 134 36 148 36 164h68C104 148 97.2 134 75 129M36 164a34 7 0 0 0 68 0M61 170a9 9 0 0 0 18 0M26 190l-9 15M70 196v18M114 190l9 15"/><path d="M175 0V40M168.75 40h12.5v11.25h-12.5zM168.75 51.25C141.0 57.5 132.5 75.0 132.5 95.0h85.0C217.5 75.0 209.0 57.5 181.25 51.25M132.5 95.0a42.5 8.75 0 0 0 85.0 0M163.75 102.5a11.25 11.25 0 0 0 22.5 0M120.0 127.5l-11.25 18.75M175 135.0v22.5M230.0 127.5l11.25 18.75"/><path d="M275 0V170M270.5 170h9.0v8.1h-9.0zM270.5 178.1C250.51999999999998 182.6 244.4 195.2 244.4 209.6h61.2C305.6 195.2 299.48 182.6 279.5 178.1M244.4 209.6a30.6 6.3 0 0 0 61.2 0M266.9 215.0a8.1 8.1 0 0 0 16.2 0M235.4 233.0l-8.1 13.5M275 238.4v16.2M314.6 233.0l8.1 13.5"/></svg>
+    <div class="ab-pic" aria-hidden="true"><img src="/mood/desk.webp" alt="" width="1280" height="960" loading="lazy" decoding="async"></div>
+    <div class="ab-main">
+      <h2 class="big" id="h-ab" data-ghost="About me">About me</h2>
+      <div class="ab-cols">
+        <p>I'm interested in understanding how systems work underneath, experimenting with technologies, and building projects that solve actual problems.</p>
+        <p>A lot of my projects rebuild something familiar from scratch, because that's the fastest way I've found to understand it.</p>
+      </div>
+      <a class="more" href="/about">More about me<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="ab-pic2" aria-hidden="true"><img src="/mood/net.webp" alt="" width="960" height="1200" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="band has-ln" id="featured" aria-labelledby="h-feat">
   <div class="wrap">
-    <div class="band-head"><h2 id="h-feat">Selected projects</h2><a href="/projects">View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <svg class="ln ln-moon" viewBox="0 0 384 92" aria-hidden="true"><circle cx="40" cy="46" r="28"/><path d="M40 18A15.400000000000002 28 0 0 1 40 74"/><circle cx="116" cy="46" r="28"/><path d="M116 18A6.930000000000001 28 0 0 1 116 74"/><circle cx="192" cy="46" r="34"/><circle cx="182" cy="38" r="7"/><circle cx="201" cy="54" r="10"/><circle cx="202" cy="30" r="4"/><circle cx="183" cy="60" r="4"/><circle cx="268" cy="46" r="28"/><path d="M268 18A6.930000000000001 28 0 0 0 268 74"/><circle cx="344" cy="46" r="28"/><path d="M344 18A15.400000000000002 28 0 0 0 344 74"/></svg>
+    <div class="band-head"><h2 class="big" id="h-feat" data-ghost="Projects">Selected projects</h2><a href="/projects">View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     <ul class="pps">
       <li><a class="pp" href="/projects/srm-orbit">
         <span class="pp-img"><img src="/work/srm-orbit-home.webp" alt="SRM Orbit home screen, asking what the student needs" width="1440" height="900" loading="lazy" decoding="async"></span>
@@ -52,7 +69,6 @@
       <p class="clubs-line">E-Cell, Women in Engineering, ACM student chapter, Unstop Igniters</p>
       <h3>Skills</h3>
       <ul class="sk-chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C</li><li>React</li><li>Next.js</li><li>FastAPI</li><li>NumPy</li><li>scikit-learn</li><li>Supabase</li><li>Git and GitHub</li><li>Vercel</li></ul>
-      <a class="more" href="/about">More about me<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="trio-b">
       <h2>How I work</h2>
@@ -69,14 +85,17 @@
       <p>Sometimes from scratch. Sometimes from a problem nobody bothered to solve.</p>
       <span class="sig">Iwalani</span>
       <a href="/journal">Read the journal<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <img class="trio-moon" src="/mood/moon.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async">
     </aside>
   </div>
 </section>
 
-<section class="band" id="journal-preview" aria-labelledby="h-jp">
+<section class="band jp-band" id="journal-preview" aria-labelledby="h-jp">
   <div class="wrap">
-    <div class="band-head"><h2 id="h-jp">From the journal</h2><a href="/journal">All eight experiments<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <svg class="ln ln-book" viewBox="0 0 330 220" aria-hidden="true"><path d="M165 60C130 36 70 34 20 48v128c50-14 110-12 145 12 35-24 95-26 145-12V48c-50-14-110-12-145 12zM165 60v128M20 60l-10 4v128c56-14 116-10 155 10 39-20 99-24 155-10V64l-10-4M42 74c34-8 72-6 100 6M42 96c34-8 72-6 100 6M42 118c34-8 72-6 100 6M188 80c28-12 66-14 100-6M188 102c28-12 66-14 100-6M188 124c20-9 40-12 62-11M250 30l44-26 8 13-44 26-13 1z"/></svg>
+    <div class="band-head"><h2 class="big" id="h-jp" data-ghost="Journal">From the journal</h2><a href="/journal">All eight experiments<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     <div class="jp">
+        <a class="jp-pic" href="/journal" tabindex="-1" aria-hidden="true"><img src="/mood/notebook.webp" alt="" width="1280" height="960" loading="lazy" decoding="async"></a>
 <!--ENTRY:exp-002--><!--ENTRY:exp-001-->    </div>
   </div>
 </section>
