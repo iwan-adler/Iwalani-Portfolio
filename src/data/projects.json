@@ -1,0 +1,660 @@
+[
+ {
+  "no": 1,
+  "name": "SRM Orbit",
+  "area": "app",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Sep 2026",
+  "started": "Sep 2026",
+  "category": "Apps, hackathon",
+  "description": "Campus assistant you ask in plain language. Team leader at Google Solution Hunt 2026.",
+  "tech": [
+   "Next.js",
+   "TypeScript",
+   "Gemini API"
+  ],
+  "shot": "/work/srm-orbit-home.webp",
+  "href": "/projects/srm-orbit",
+  "linkText": "Read the SRM Orbit case study",
+  "caseStudy": true
+ },
+ {
+  "no": 2,
+  "name": "Luna Space",
+  "area": "app",
+  "hackathon": false,
+  "status": "in-progress",
+  "statusLabel": "In progress",
+  "date": "Nov 2026",
+  "started": "Nov 2026",
+  "category": "Apps",
+  "description": "Private workspace for two collaborators: opportunities, project rooms, calendar, chat and vault.",
+  "tech": [
+   "React",
+   "TypeScript",
+   "Supabase",
+   "Cloudflare"
+  ],
+  "shot": "/work/luna-opportunities.webp",
+  "href": "/projects/luna-space",
+  "linkText": "Read the Luna Space case study",
+  "caseStudy": true
+ },
+ {
+  "no": 3,
+  "name": "Lunar Echoes",
+  "area": "app",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Nov 2026",
+  "started": "Nov 2026",
+  "category": "Apps, hackathon",
+  "description": "NASA Space Apps 2026 archive of equipment left on the Moon and Mars, with every fact sourced.",
+  "tech": [
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "NASA NSSDCA"
+  ],
+  "shot": "/work/lunar-echoes-home.webp",
+  "href": "/projects/lunar-echoes",
+  "linkText": "Read the Lunar Echoes case study",
+  "caseStudy": true
+ },
+ {
+  "no": 4,
+  "name": "CardioAI",
+  "area": "ai",
+  "hackathon": false,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "AI & ML",
+  "description": "Coronary risk for three arteries on a 3D heart, explained with SHAP. My idea and research, code by Harsh; educational only.",
+  "tech": [
+   "scikit-learn",
+   "XGBoost",
+   "SHAP",
+   "FastAPI",
+   "React Three Fiber"
+  ],
+  "shot": "/work/cardioai-dashboard.webp",
+  "href": "/projects/cardioai",
+  "linkText": "Read the CardioAI case study",
+  "caseStudy": true
+ },
+ {
+  "no": 5,
+  "name": "Koda",
+  "area": "ai",
+  "hackathon": false,
+  "status": "in-progress",
+  "statusLabel": "In progress",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "AI & ML",
+  "description": "Local study assistant where the LLM proposes and Python decides. Gmail, Classroom and Chrome links are proposals.",
+  "tech": [
+   "Python",
+   "FastAPI",
+   "Pydantic",
+   "SQLite",
+   "Ollama"
+  ],
+  "shot": "/work/koda-dashboard.webp",
+  "href": "/projects/koda",
+  "linkText": "Read the Koda case study",
+  "caseStudy": true
+ },
+ {
+  "no": 6,
+  "name": "mini-redis",
+  "area": "sys",
+  "hackathon": false,
+  "status": "completed",
+  "statusLabel": "Completed",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Systems",
+  "description": "Redis-compatible server: RESP2 and RESP3, expiry, pipelining, append-only persistence.",
+  "tech": [
+   "Python",
+   "asyncio"
+  ],
+  "shot": null,
+  "href": "/projects/mini-redis",
+  "linkText": "Read the mini-redis case study",
+  "caseStudy": true
+ },
+ {
+  "no": 7,
+  "name": "minihttp",
+  "area": "sys",
+  "hackathon": false,
+  "status": "completed",
+  "statusLabel": "Completed",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Systems",
+  "description": "HTTP/1.1 server from raw sockets, WebSockets from the RFC, and a chat demo.",
+  "tech": [
+   "Python",
+   "sockets"
+  ],
+  "shot": "/work/minihttp-chat.webp",
+  "href": "/projects/minihttp",
+  "linkText": "Read the minihttp case study",
+  "caseStudy": true
+ },
+ {
+  "no": 8,
+  "name": "Neural net in NumPy",
+  "area": "ai",
+  "hackathon": false,
+  "status": "completed",
+  "statusLabel": "Completed",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "AI & ML",
+  "description": "Hand-written backprop verified by numerical gradient checks; matches scikit-learn's MLP on digits.",
+  "tech": [
+   "NumPy",
+   "scikit-learn"
+  ],
+  "shot": "/work/nn-learning-curves.webp",
+  "href": "/projects/neural-net",
+  "linkText": "Read the Neural net in NumPy case study",
+  "caseStudy": true
+ },
+ {
+  "no": 9,
+  "name": "Followthrough",
+  "area": "ai",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Nov 2026",
+  "started": "Nov 2026",
+  "category": "AI & ML, hackathon",
+  "description": "Turns meetings into tracked work and flags decisions that contradict earlier ones. Agentic AI Hackathon '26.",
+  "tech": [
+   "Python",
+   "LLM extraction",
+   "SQLite"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/followthrough",
+  "linkText": "Followthrough on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 10,
+  "name": "SafeClick AI",
+  "area": "app",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Apps, hackathon",
+  "description": "Scam-awareness companion that explains warning signs in messages and screenshots, on the device.",
+  "tech": [
+   "Next.js",
+   "TypeScript",
+   "tesseract.js"
+  ],
+  "shot": "/work/safeclick-result.webp",
+  "href": "https://github.com/iwan-adler/safeclick-ai",
+  "linkText": "SafeClick AI on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 11,
+  "name": "RepoPilot",
+  "area": "app",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Apps, hackathon",
+  "description": "Rule-based health score for any public GitHub repository, with evidence and a fix-next plan. Solo, Galuxium Nexus V2.",
+  "tech": [
+   "TypeScript",
+   "Next.js"
+  ],
+  "shot": "/work/repopilot-dashboard.webp",
+  "href": "https://github.com/iwan-adler/repopilot",
+  "linkText": "RepoPilot on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 12,
+  "name": "ResourceMind AI",
+  "area": "ai",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "AI & ML, hackathon",
+  "description": "Forecasts emergency demand by zone and recommends where to move teams. Synthetic data only.",
+  "tech": [
+   "Python",
+   "OR-Tools CP-SAT",
+   "Streamlit"
+  ],
+  "shot": "/work/resourcemind-overview.webp",
+  "href": "https://github.com/iwan-adler/resourcemind-ai",
+  "linkText": "ResourceMind AI on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 13,
+  "name": "CrisisSense AI",
+  "area": "ai",
+  "hackathon": true,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "AI & ML, hackathon",
+  "description": "Block-by-block heat risk for a city from satellite, map and weather data. Team project.",
+  "tech": [
+   "JavaScript",
+   "Landsat",
+   "OpenStreetMap"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/crisissense-ai",
+  "linkText": "CrisisSense AI on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 14,
+  "name": "SMS Spam Classifier",
+  "area": "ai",
+  "hackathon": false,
+  "status": "completed",
+  "statusLabel": "Completed",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "AI & ML",
+  "description": "Spam or ham, built around leakage-free evaluation and a precision-first threshold.",
+  "tech": [
+   "scikit-learn",
+   "FastAPI"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/sms-spam-classifier",
+  "linkText": "SMS Spam Classifier on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 15,
+  "name": "AI Study Planner",
+  "area": "app",
+  "hackathon": false,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Apps",
+  "description": "Schedules tasks around deadlines and availability, and replans after missed sessions.",
+  "tech": [
+   "FastAPI",
+   "SQLAlchemy",
+   "SQLite"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/ai-study-planner",
+  "linkText": "AI Study Planner on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 16,
+  "name": "Campus Lost & Found",
+  "area": "app",
+  "hackathon": false,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Apps",
+  "description": "Report, search and claim items, with finders verifying claims first.",
+  "tech": [
+   "FastAPI",
+   "SQLite",
+   "JavaScript"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/campus-lost-and-found",
+  "linkText": "Campus Lost & Found on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 17,
+  "name": "API Health Monitor",
+  "area": "sys",
+  "hackathon": false,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Systems",
+  "description": "Self-hosted uptime checker with history, uptime and latency over a REST API.",
+  "tech": [
+   "FastAPI",
+   "HTTPX",
+   "SQLite"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/api-health-monitor",
+  "linkText": "API Health Monitor on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 18,
+  "name": "Career Inbox Automation",
+  "area": "app",
+  "hackathon": false,
+  "status": "prototype",
+  "statusLabel": "Prototype",
+  "date": "Oct 2026",
+  "started": "Oct 2026",
+  "category": "Apps",
+  "description": "n8n workflow that sorts career emails and drafts replies for review. It never sends on its own.",
+  "tech": [
+   "n8n",
+   "Gmail",
+   "JavaScript"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/career-inbox-automation",
+  "linkText": "Career Inbox Automation on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 19,
+  "name": "Student Management System",
+  "area": "app",
+  "hackathon": false,
+  "status": "completed",
+  "statusLabel": "Completed",
+  "date": "Sep 2026",
+  "started": "Sep 2026",
+  "category": "Apps",
+  "description": "My first GitHub project, to learn project structure and how to publish.",
+  "tech": [
+   "Python",
+   "Tkinter",
+   "SQLite"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/Student_management_system",
+  "linkText": "Student Management System on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 20,
+  "name": "SRL internship work",
+  "area": "ai",
+  "hackathon": false,
+  "status": "learning",
+  "statusLabel": "Learning",
+  "date": "Nov 2026",
+  "started": "Nov 2026",
+  "category": "AI & ML",
+  "description": "Singularity Research Lab, Fall 2026: setup, NumPy practice and a data mini-project.",
+  "tech": [
+   "Python",
+   "Jupyter",
+   "NumPy"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/singularity-lab-internship",
+  "linkText": "SRL internship work on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 21,
+  "name": "kiln",
+  "area": "sys",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "Systems",
+  "description": "LLM inference engine in Rust with no dependencies, loading Hugging Face checkpoints on a CPU.",
+  "tech": [
+   "Rust",
+   "SIMD",
+   "quantisation"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/kiln",
+  "linkText": "kiln on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 22,
+  "name": "riscbox",
+  "area": "sys",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "Systems",
+  "description": "64-bit RISC-V emulator that boots Linux in a terminal or a browser tab.",
+  "tech": [
+   "Rust",
+   "WebAssembly"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/riscbox",
+  "linkText": "riscbox on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 23,
+  "name": "ferrite",
+  "area": "sys",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "Systems",
+  "description": "A GPU designed in Verilog: SIMT cores, warp scheduling, an assembler and test kernels.",
+  "tech": [
+   "Verilog",
+   "Python"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/ferrite",
+  "linkText": "ferrite on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 24,
+  "name": "waypoint",
+  "area": "ai",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "AI & ML",
+  "description": "Visual SLAM from phone video in NumPy: camera tracking, a 3D map and loop closure.",
+  "tech": [
+   "Python",
+   "NumPy"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/waypoint",
+  "linkText": "waypoint on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 25,
+  "name": "autodidact",
+  "area": "ai",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "AI & ML",
+  "description": "Chess engine that learns only from self-play, in the style of AlphaZero.",
+  "tech": [
+   "Rust",
+   "PyTorch"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/autodidact",
+  "linkText": "autodidact on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 26,
+  "name": "blindfold",
+  "area": "ai",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "AI & ML",
+  "description": "Classifies images it can't see, using CKKS homomorphic encryption.",
+  "tech": [
+   "Rust",
+   "WebAssembly"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/blindfold",
+  "linkText": "blindfold on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 27,
+  "name": "flock",
+  "area": "ai",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "AI & ML",
+  "description": "Phones training one neural network together over WebRTC with a ring all-reduce.",
+  "tech": [
+   "JavaScript",
+   "WebRTC"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/flock",
+  "linkText": "flock on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 28,
+  "name": "hush",
+  "area": "sys",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "Systems",
+  "description": "zk-SNARK system that proves you're over 18 without revealing your birthday.",
+  "tech": [
+   "Rust",
+   "Groth16"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/hush",
+  "linkText": "hush on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 29,
+  "name": "backstep",
+  "area": "sys",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "Systems",
+  "description": "Time-travel debugger for Python: record once, step backwards, ask where a value came from.",
+  "tech": [
+   "Python",
+   "sys.monitoring"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/backstep",
+  "linkText": "backstep on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 30,
+  "name": "earmark",
+  "area": "ai",
+  "hackathon": false,
+  "status": "experimenting",
+  "statusLabel": "Experimenting",
+  "date": "Dec 2026",
+  "started": "Dec 2026",
+  "category": "AI & ML",
+  "description": "Song recognition from noisy phone audio, using constellation hashes.",
+  "tech": [
+   "Python",
+   "NumPy"
+  ],
+  "shot": null,
+  "href": "https://github.com/iwan-adler/earmark",
+  "linkText": "earmark on GitHub",
+  "caseStudy": false
+ },
+ {
+  "no": 31,
+  "name": "Offline SOS mesh",
+  "area": "idea",
+  "hackathon": false,
+  "status": "researching",
+  "statusLabel": "Researching",
+  "date": "No date",
+  "started": "Not started",
+  "category": "Ideas",
+  "description": "Emergency messages phone to phone over Bluetooth Low Energy, possibly LoRa relays, when networks are down.",
+  "tech": [
+   "Proposed design"
+  ],
+  "shot": null,
+  "note": "No code yet. This is a design I am researching.",
+  "caseStudy": false
+ },
+ {
+  "no": 32,
+  "name": "Disaster and geospatial AI",
+  "area": "idea",
+  "hackathon": false,
+  "status": "researching",
+  "statusLabel": "Researching",
+  "date": "No date",
+  "started": "Not started",
+  "category": "Ideas",
+  "description": "Combining weather feeds, satellite imagery, sensors and reports to see where floods or storms may worsen.",
+  "tech": [
+   "Concept"
+  ],
+  "shot": null,
+  "note": "No code yet. This is a design I am researching.",
+  "caseStudy": false
+ }
+]

@@ -1,0 +1,22 @@
+<aside class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <header class="chat-head">
+    <div>
+      <span class="badge">AI assistant</span>
+      <b id="chat-title">Portfolio guide</b>
+      <small>Answers from this journal. It is not Iwalani, and it says when it doesn't know.</small>
+    </div>
+    <button type="button" id="chat-close" aria-label="Close the guide"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-sugg" id="chat-sugg"></div>
+  <form class="chat-in" id="chat-form">
+    <input id="chat-input" maxlength="400" autocomplete="off" placeholder="Ask about a project, her studies, how to reach her…" aria-label="Your question">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</aside>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button type="button" class="lb-close" id="lb-close">Close</button>
+  <div class="lb-in" id="lb-in"></div>
+  <div class="lb-nav" id="lb-nav" hidden><button type="button" id="lb-prev" aria-label="Previous image">&larr; Previous</button><span id="lb-count" aria-live="polite"></span><button type="button" id="lb-next" aria-label="Next image">Next &rarr;</button></div>
+</dialog>
