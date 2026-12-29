@@ -5,8 +5,8 @@
 
   /* a hello for people who open the console */
   try {
-    console.log('%cHello, person who opens the console.', 'font:600 14px Georgia,serif;color:#E5202B');
-    console.log('%cThis journal is hand-written HTML plus a few plain JS files in /public. No animation library.\nThe source is public: github.com/iwan-adler/Iwalani-Portfolio\nIf you are hiring for an internship: rosiwa648@gmail.com', 'font:12px monospace;color:#A89A98');
+    console.log('%cHello, person who opens the console.', 'font:600 14px Georgia,serif;color:#2A5BD7');
+    console.log('%cThis journal is hand-written HTML plus a few plain JS files in /public. No animation library.\nThe source is public: github.com/iwan-adler/Iwalani-Portfolio\nIf you are hiring for an internship: rosiwa648@gmail.com', 'font:12px monospace;color:#9CA9BC');
   } catch (e) {}
 
   /* a toast that matches the paper */
