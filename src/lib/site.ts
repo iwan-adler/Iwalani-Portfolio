@@ -58,7 +58,10 @@ export function fill(html: string) {
           <span class="jp-go">Read the entry<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>\n`;
     })
+    .replace("<!--WORDMARK-->", () => part("wordmark.html"))
     .replace("<!--COUNT-->", String(all.length))
+    .replace("<!--CASES-->", String(all.filter((p) => p.caseStudy).length))
+    .replace("<!--HACKS-->", String(all.filter((p) => p.hackathon).length))
     .replace("<!--CATALOGUE-->", catalogue());
 }
 

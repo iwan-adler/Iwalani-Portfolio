@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./poster.css";
 
 export const metadata: Metadata = {
   title: "Iwalani Rosita | CSE (AI & ML) Student & Developer",
@@ -15,7 +16,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#EAF0F5",
+  themeColor: "#060505",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -25,9 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" />
-        {/* Apply the saved theme before first paint so the page doesn't flash. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('ir-theme');if(t==='dark')document.documentElement.dataset.theme=t}catch(e){}" }} />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Archivo:ital,wght@0,400..700;1,400..500&family=Nothing+You+Could+Do&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" />
       </head>
       <body>{children}</body>
     </html>

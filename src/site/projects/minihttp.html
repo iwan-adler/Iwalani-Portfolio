@@ -7,6 +7,45 @@
     <dl class="cs-meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Built with</dt><dd>Python, sockets, no frameworks</dd></div><div><dt>Tests</dt><dd>102, many over real sockets</dd></div><div><dt>Status</dt><dd><span class="st" data-s="completed">Completed</span> with documented limits</dd></div><div><dt>Links</dt><dd><a href="https://github.com/iwan-adler/http-server-from-scratch" target="_blank" rel="noopener">Code</a></dd></div></dl>
   <p class="scribble" data-side="r">102 tests, many of them over real sockets.</p></header>
   <figure class="cs-fig wrap fig"><button type="button" class="frame zoomable" data-zoom style="width:100%"><img src="/work/minihttp-chat.webp" alt="minihttp chat page with two users exchanging messages" width="1000" height="640"></button><figcaption><b>Fig. 1</b> The chat demo running on minihttp, with a demo conversation between two browser tabs.</figcaption></figure>
+    <figure class="mast-fig diagram wrap cs-tracer" data-depth>
+      <div>
+      <svg class="bp" viewBox="0 0 520 430" role="img" aria-labelledby="fig0-t">
+        <title id="fig0-t">Diagram: how a request travels through minihttp, from the client socket to the parser, router, handler and back.</title>
+        <text x="20" y="30" class="t-h">Fig. 0 · Path of one request</text>
+        <text x="20" y="48" class="t-s">minihttp, an HTTP/1.1 server on raw sockets</text>
+        <rect data-n="client" class="n" x="20" y="78" width="120" height="44"/><text x="34" y="105">client</text>
+        <path class="w" d="M140 100H198" marker-end="url(#ah)"/><text x="146" y="92" class="t-s">TCP</text>
+        <rect data-n="accept" class="n" x="200" y="78" width="130" height="44"/><text x="214" y="98">accept loop</text><text x="214" y="113" class="t-s">server.py</text>
+        <path class="w" d="M330 100H378" marker-end="url(#ah)"/>
+        <rect data-n="pool" class="n" x="380" y="78" width="120" height="44"/><text x="394" y="98">worker pool</text><text x="394" y="113" class="t-s">N threads</text>
+        <path class="w" d="M440 122V160H275V178" marker-end="url(#ah)"/>
+        <rect data-n="parse" class="n k" x="200" y="180" width="150" height="58"/><text x="214" y="202">read_request</text><text x="214" y="218" class="t-s">bytes in, Request out</text><text x="214" y="231" class="t-s">request.py</text>
+        <path class="d" d="M350 198H392"/><text x="398" y="194" class="t-s">line &gt; 8 KB → 414</text><text x="398" y="208" class="t-s">headers &gt; 100 → 431</text><text x="398" y="222" class="t-s">body &gt; 1 MB → 413</text>
+        <path class="w" d="M275 238V268" marker-end="url(#ah)"/>
+        <rect data-n="router" class="n" x="200" y="270" width="150" height="44"/><text x="214" y="290">router</text><text x="214" y="305" class="t-s">/api/hello/{name}</text>
+        <path class="w" d="M240 314V340H110V352" marker-end="url(#ah)"/><path class="w" d="M310 314V352" marker-end="url(#ah)"/>
+        <rect data-n="handler" class="n" x="40" y="354" width="140" height="44"/><text x="54" y="374">route handler</text><text x="54" y="389" class="t-s">crash → clean 500</text>
+        <rect data-n="static" class="n" x="240" y="354" width="140" height="44"/><text x="254" y="374">static files</text><text x="254" y="389" class="t-s">traversal → 404</text>
+        <path class="d" d="M20 100V420H500V140"/><text x="408" y="414" class="t-s">response</text>
+        <circle class="pkt" id="pkt" r="6" cx="80" cy="100"/>
+      </svg>
+      </div>
+      <div class="tracer" id="tracer">
+        <div class="tr-bar"><span class="label">Send a request through it</span>
+          <div class="chips" role="group" aria-label="Pick a request to trace">
+            <button type="button" class="chip" data-req="ok">GET /api/hello/iwa</button>
+            <button type="button" class="chip" data-req="trav">GET /../../etc/passwd</button>
+            <button type="button" class="chip" data-req="boom">GET /api/boom</button>
+            <button type="button" class="chip" data-req="long">A 9 KB request line</button>
+          </div>
+        </div>
+        <ol class="tr-log" id="tr-log" aria-live="polite"></ol>
+        <p class="tr-note">Played in your browser with minihttp's own rules and demo routes. Nothing is sent to a server.</p>
+        <p class="scribble tr-dare" data-side="r">Go on, try the /etc/passwd one.</p>
+      </div>
+      <figcaption><b>Fig. 0</b> How a request moves through minihttp, the HTTP server I wrote with only Python's socket module. Drawn from its source.</figcaption>
+      <button type="button" class="note" aria-expanded="false"><span class="note-t">The parser never trusts a single byte from the client.</span><span class="note-more">Every read is bounded: 8 KB per line, 100 headers, 1 MB of body. Anything ambiguous gets an exact error code instead of a guess.</span></button>
+    </figure>
   <div class="cs-body wrap">
     <section class="cs-sec" aria-labelledby="s01"><span class="label">Section 01</span><div class="txt"><h2 id="s01">The Problem</h2><p>Frameworks like FastAPI and servers like Uvicorn or nginx hide what happens between a socket and a handler. I wanted to see it and show I understood it in code and tests.</p></div><aside></aside></section>
     <section class="cs-sec" aria-labelledby="s02"><span class="label">Section 02</span><div class="txt"><h2 id="s02">The Initial Idea</h2><p>Parse requests byte by byte, route them, serve files, keep connections alive, and reject malformed or malicious input with the correct status code.</p></div><aside></aside></section>

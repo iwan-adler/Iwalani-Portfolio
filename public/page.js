@@ -1,17 +1,10 @@
-// Shared by every page: theme, contents menu, copy email, local time, reveal on scroll,
+// Shared by every page: contents menu, copy email, local time, reveal on scroll,
 // current-section highlight in the nav, and the figure lightbox.
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js');
-  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
-
-  /* theme: light paper by default, dark navy on request */
-  const setTheme = t => { if (t === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme; store.set('ir-theme', t); };
-  window.irTheme = { isDark: () => root.dataset.theme === 'dark', set: setTheme };
-  const themeBtn = $('#theme-btn');
-  if (themeBtn) themeBtn.addEventListener('click', () => setTheme(window.irTheme.isDark() ? 'light' : 'dark'));
 
   /* contents menu on small screens */
   const menuBtn = $('#menu-btn'), links = $('#nav-links');

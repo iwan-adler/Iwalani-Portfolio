@@ -2,7 +2,7 @@ import Script from "next/script";
 import { fill, nav, part, termData, type Page } from "@/lib/site";
 
 const SCRIPTS: Record<Page, string[]> = {
-  home: ["lab.js"],
+  home: [],
   projects: ["catalogue.js"],
   journal: ["journal.js"],
   about: ["orbit.js"],

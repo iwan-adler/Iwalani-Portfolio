@@ -1,114 +1,83 @@
 <main id="main" class="page page-home">
-<header class="mast wrap" id="masthead">
-  <div class="mast-top">
-    <span class="label"><b>Iwalani Rosita</b> · CSE (AI &amp; ML) · SRM University-AP</span>
-    <span class="label">Engineering journal · Kept since 2026 · <button type="button" class="kbd-hint" data-term>Press <kbd>/</kbd> for the command line</button></span>
+<header class="hero wrap" id="masthead" data-depth>
+  <div class="hero-word">
+<!--WORDMARK-->  </div>
+  <button class="hero-fig" type="button" data-twin aria-label="Ask the AI portfolio guide about Iwalani">
+    <img src="/hero-iwa.webp" srcset="/hero-iwa-sm.webp 544w, /hero-iwa.webp 1088w" sizes="(max-width:760px) 78vw, 560px" alt="Illustration of Iwalani, smiling and waving" width="1088" height="1680" fetchpriority="high">
+  </button>
+  <div class="hero-id">
+    <h1><span class="hero-hi">Hello, I'm</span> <span class="hero-nm">Iwalani</span> <span class="hero-nm">Rosita</span></h1>
+    <p class="hero-role">AI and ML student,<br>building from scratch</p>
+    <p class="hero-intro">I'm a first-year Integrated M.Tech student in Computer Science and Engineering at SRM University-AP. Most of what I know comes from building: an HTTP server on raw sockets, a Redis-compatible server, a neural network in plain NumPy, and apps for problems on campus.</p>
+    <p class="hero-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c6 6 6 14 0 20M12 2c-6 6-6 14 0 20"/></svg>Open to internships, research and hackathon teams</p>
   </div>
-  <div class="mast-grid">
-    <div>
-      <p class="hero-name"><span>Iwalani Rosita</span><span class="hero-tag">Student engineer</span></p>
-      <h1 class="headline">I like knowing how things work. <em>So I build them.</em></h1>
-      <p class="sub">Sometimes from scratch. Sometimes from a problem nobody bothered to solve.</p>
-      <p class="intro">I'm a first-year Integrated M.Tech student in Computer Science and Engineering, specialising in AI and Machine Learning. Most of what I know comes from building: an HTTP server on raw sockets, a Redis-compatible server, a neural network in plain NumPy, and apps for problems I ran into on campus and at hackathons.</p>
-      <ul class="interests" aria-label="Interests">
-        <li>Systems programming</li><li>AI and machine learning</li><li>Software engineering</li><li>Practical projects</li>
-      </ul>
-      <div class="ctas">
-        <a class="btn" href="/projects" data-magnetic>Explore projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn ghost" href="/journal" data-magnetic>Read the journal</a>
-      </div>
-    </div>
-    <figure class="mast-fig diagram" data-depth>
-      <a class="zoomable" href="/projects/minihttp" aria-label="minihttp case study">
-      <svg class="bp" viewBox="0 0 520 430" role="img" aria-labelledby="fig0-t">
-        <title id="fig0-t">Diagram: how a request travels through minihttp, from the client socket to the parser, router, handler and back.</title>
-        <text x="20" y="30" class="t-h">Fig. 0 · Path of one request</text>
-        <text x="20" y="48" class="t-s">minihttp, an HTTP/1.1 server on raw sockets</text>
-        <rect data-n="client" class="n" x="20" y="78" width="120" height="44"/><text x="34" y="105">client</text>
-        <path class="w" d="M140 100H198" marker-end="url(#ah)"/><text x="146" y="92" class="t-s">TCP</text>
-        <rect data-n="accept" class="n" x="200" y="78" width="130" height="44"/><text x="214" y="98">accept loop</text><text x="214" y="113" class="t-s">server.py</text>
-        <path class="w" d="M330 100H378" marker-end="url(#ah)"/>
-        <rect data-n="pool" class="n" x="380" y="78" width="120" height="44"/><text x="394" y="98">worker pool</text><text x="394" y="113" class="t-s">N threads</text>
-        <path class="w" d="M440 122V160H275V178" marker-end="url(#ah)"/>
-        <rect data-n="parse" class="n k" x="200" y="180" width="150" height="58"/><text x="214" y="202">read_request</text><text x="214" y="218" class="t-s">bytes in, Request out</text><text x="214" y="231" class="t-s">request.py</text>
-        <path class="d" d="M350 198H392"/><text x="398" y="194" class="t-s">line &gt; 8 KB → 414</text><text x="398" y="208" class="t-s">headers &gt; 100 → 431</text><text x="398" y="222" class="t-s">body &gt; 1 MB → 413</text>
-        <path class="w" d="M275 238V268" marker-end="url(#ah)"/>
-        <rect data-n="router" class="n" x="200" y="270" width="150" height="44"/><text x="214" y="290">router</text><text x="214" y="305" class="t-s">/api/hello/{name}</text>
-        <path class="w" d="M240 314V340H110V352" marker-end="url(#ah)"/><path class="w" d="M310 314V352" marker-end="url(#ah)"/>
-        <rect data-n="handler" class="n" x="40" y="354" width="140" height="44"/><text x="54" y="374">route handler</text><text x="54" y="389" class="t-s">crash → clean 500</text>
-        <rect data-n="static" class="n" x="240" y="354" width="140" height="44"/><text x="254" y="374">static files</text><text x="254" y="389" class="t-s">traversal → 404</text>
-        <path class="d" d="M20 100V420H500V140"/><text x="408" y="414" class="t-s">response</text>
-        <circle class="pkt" id="pkt" r="6" cx="80" cy="100"/>
-      </svg>
-      </a>
-      <div class="tracer" id="tracer">
-        <div class="tr-bar"><span class="label">Send a request through it</span>
-          <div class="chips" role="group" aria-label="Pick a request to trace">
-            <button type="button" class="chip" data-req="ok">GET /api/hello/iwa</button>
-            <button type="button" class="chip" data-req="trav">GET /../../etc/passwd</button>
-            <button type="button" class="chip" data-req="boom">GET /api/boom</button>
-            <button type="button" class="chip" data-req="long">A 9 KB request line</button>
-          </div>
-        </div>
-        <ol class="tr-log" id="tr-log" aria-live="polite"></ol>
-        <p class="tr-note">Played in your browser with minihttp's own rules and demo routes. Nothing is sent to a server.</p>
-        <p class="scribble tr-dare" data-side="r">Go on, try the /etc/passwd one.</p>
-      </div>
-      <figcaption><b>Fig. 0</b> How a request moves through minihttp, the HTTP server I wrote with only Python's socket module. Drawn from its source.</figcaption>
-      <button type="button" class="note" aria-expanded="false"><span class="note-t">The parser never trusts a single byte from the client.</span><span class="note-more">Every read is bounded: 8 KB per line, 100 headers, 1 MB of body. Anything ambiguous gets an exact error code instead of a guess.</span></button>
-    </figure>
-  </div>
-  <div class="mast-foot">
-    <div><span class="label">Studying</span><b>Integrated M.Tech, CSE (AI &amp; ML)</b></div>
-    <div><span class="label">Year</span><b>First year, graduating 2031</b></div>
-    <div><span class="label">Open to</span><b>Internships, research, hackathon teams</b></div>
-    <div><span class="label">Current focus</span><b>Luna Space features, and how TCP really behaves</b></div>
+  <div class="hero-side">
+    <p class="hero-line"><span class="ring"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0z"/></svg></span><span>I like knowing how things work. So I build them.</span></p>
+    <dl class="hero-stats">
+      <div><dd><!--COUNT--></dd><dt>projects, finished<br>or not</dt></div>
+      <div><dd><!--CASES--></dd><dt>written up as<br>case studies</dt></div>
+      <div><dd><!--HACKS--></dd><dt>built at<br>hackathons</dt></div>
+    </dl>
   </div>
 </header>
 
-  <section class="sec" id="about-preview" aria-labelledby="h-about">
-    <div class="wrap">
-      <div class="sec-head"><div><span class="label">01 · About</span><h2 id="h-about">Hello, I'm Iwalani</h2></div><p class="lede">Who keeps this journal, what she studies and how she works.</p></div>
-      <div class="ap">
-        <div class="ap-text rv">
-          <p class="author-lead">I'm studying Computer Science and Engineering with a specialisation in AI and Machine Learning at SRM University-AP, and I learn fastest by rebuilding familiar things from scratch.</p>
-          <p>I take part in hackathons, I'm in four student clubs at SRM, and I'm working towards AI application engineering. This site is honest about status: what works, what's a prototype and what's still an idea.</p>
-          <a class="arrow-link" href="/about">More about me<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <dl class="ap-facts rv">
-          <div><dt>Studying</dt><dd>Integrated M.Tech, CSE (AI &amp; ML)</dd></div>
-          <div><dt>At</dt><dd>SRM University-AP, 2026 to 2031</dd></div>
-          <div><dt>Clubs</dt><dd>E-Cell, WIE, ACM, Unstop Igniters</dd></div>
-          <div><dt>Open to</dt><dd>Internships, research, hackathon teams</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+<section class="band" id="featured" aria-labelledby="h-feat">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-feat">Selected projects</h2><a href="/projects">View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <ul class="pps">
+      <li><a class="pp" href="/projects/srm-orbit">
+        <span class="pp-img"><img src="/work/srm-orbit-home.webp" alt="SRM Orbit home screen, asking what the student needs" width="1440" height="900" loading="lazy" decoding="async"></span>
+        <span class="pp-row"><span class="pp-no" aria-hidden="true">01</span><span class="pp-txt"><b>SRM Orbit</b><span>Campus assistant, team of three</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a class="pp" href="/projects/luna-space">
+        <span class="pp-img"><img src="/work/luna-opportunities.webp" alt="Luna Space opportunities board" width="1440" height="900" loading="lazy" decoding="async"></span>
+        <span class="pp-row"><span class="pp-no" aria-hidden="true">02</span><span class="pp-txt"><b>Luna Space</b><span>Private workspace for two</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a class="pp" href="/projects/lunar-echoes">
+        <span class="pp-img"><img src="/work/lunar-echoes-home.webp" alt="Lunar Echoes home page" width="1440" height="900" loading="lazy" decoding="async"></span>
+        <span class="pp-row"><span class="pp-no" aria-hidden="true">03</span><span class="pp-txt"><b>Lunar Echoes</b><span>NASA Space Apps archive</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="sec" id="featured" aria-labelledby="h-feat">
-    <div class="wrap">
-      <div class="sec-head"><div><span class="label">02 · Selected projects</span><h2 id="h-feat">Selected projects</h2></div><p class="lede">Four of the projects I'd show first. The rest, finished or not, are in the archive.</p></div>
-      <div class="exp-grid feat-grid">
-<!--CARD:srm-orbit--><!--CARD:luna-space--><!--CARD:lunar-echoes--><!--CARD:mini-redis-->      </div>
-      <p class="sec-more"><a class="btn ghost" href="/projects" data-magnetic>View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="count"><!--COUNT--> projects, 8 case studies</span></p>
+<section class="band" aria-label="Education, skills and how I work">
+  <div class="wrap trio">
+    <div class="trio-a">
+      <h2>Education and skills</h2>
+      <h3>Education</h3>
+      <div class="edu-row"><div><b>Integrated M.Tech, CSE (AI &amp; ML)</b><span>SRM University-AP</span></div><span class="yr">2026 to 2031</span></div>
+      <div class="edu-row"><div><b>NCC A Certificate</b><span>National Cadet Corps</span></div></div>
+      <h3>Student clubs</h3>
+      <p class="clubs-line">E-Cell, Women in Engineering, ACM student chapter, Unstop Igniters</p>
+      <h3>Skills</h3>
+      <ul class="sk-chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C</li><li>React</li><li>Next.js</li><li>FastAPI</li><li>NumPy</li><li>scikit-learn</li><li>Supabase</li><li>Git and GitHub</li><li>Vercel</li></ul>
+      <a class="more" href="/about">More about me<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-  </section>
+    <div class="trio-b">
+      <h2>How I work</h2>
+      <ol class="steps">
+        <li><span class="st-no" aria-hidden="true">01</span><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></span><div><b>Ask</b><p>Start with one question, like what a server really does with a request.</p></div></li>
+        <li><span class="st-no" aria-hidden="true">02</span><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.8.8 1 1.500 1 2.500h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z"/></svg></span><div><b>Predict</b><p>Write down what I expect before I touch any code.</p></div></li>
+        <li><span class="st-no" aria-hidden="true">03</span><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><div><b>Build</b><p>From scratch where I can, so nothing important stays hidden.</p></div></li>
+        <li><span class="st-no" aria-hidden="true">04</span><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><b>Check</b><p>Against the real thing. mini-redis is tested against real Redis.</p></div></li>
+        <li><span class="st-no" aria-hidden="true">05</span><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM13 7l4 4"/></svg></span><div><b>Write it up</b><p>What happened, what broke and what I learned go in the journal.</p></div></li>
+      </ol>
+    </div>
+    <aside class="trio-c">
+      <svg class="qm" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30V17C0 7 5 1 15 0v6c-4 1-6 4-6 8h7v16zM23 30V17C23 7 28 1 38 0v6c-4 1-6 4-6 8h7v16z"/></svg>
+      <p>Sometimes from scratch. Sometimes from a problem nobody bothered to solve.</p>
+      <span class="sig">Iwalani</span>
+      <a href="/journal">Read the journal<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </aside>
+  </div>
+</section>
 
-  <section class="sec" id="investigations" aria-labelledby="h-inv">
-    <div class="wrap">
-      <div class="sec-head"><div><span class="label">03 · Current investigations</span><h2 id="h-inv">What I'm looking into</h2></div><p class="lede">Three questions I'm chasing right now. The journal has the rest, with why each one came up.</p></div>
-      <div class="obs obs-3">
-<!--OBS:Networking--><!--OBS:Linux internals--><!--OBS:Personal AI agents-->      </div>
-      <p class="sec-more"><a class="arrow-link" href="/journal#observations">All current investigations<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-    </div>
-  </section>
-
-  <section class="sec" id="journal-preview" aria-labelledby="h-jp">
-    <div class="wrap">
-      <div class="sec-head"><div><span class="label">04 · From the journal</span><h2 id="h-jp">From the journal</h2></div><p class="lede">Two entries from the experiment log: one question, what I expected, and what actually happened.</p></div>
-      <div class="jp">
-<!--ENTRY:exp-002--><!--ENTRY:exp-001-->      </div>
-      <p class="sec-more"><a class="btn ghost" href="/journal" data-magnetic>Read the journal<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="count">8 experiments, a timeline and a gallery</span></p>
-    </div>
-  </section>
+<section class="band" id="journal-preview" aria-labelledby="h-jp">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-jp">From the journal</h2><a href="/journal">All eight experiments<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="jp">
+<!--ENTRY:exp-002--><!--ENTRY:exp-001-->    </div>
+  </div>
+</section>
 </main>

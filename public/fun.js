@@ -5,8 +5,8 @@
 
   /* a hello for people who open the console */
   try {
-    console.log('%cHello, person who opens the console.', 'font:600 14px Georgia,serif;color:#244969');
-    console.log('%cThis journal is hand-written HTML plus a few plain JS files in /public. No animation library.\nThe source is public: github.com/iwan-adler/Iwalani-Portfolio\nIf you are hiring for an internship: rosiwa648@gmail.com', 'font:12px monospace;color:#4A6F90');
+    console.log('%cHello, person who opens the console.', 'font:600 14px Georgia,serif;color:#E5202B');
+    console.log('%cThis journal is hand-written HTML plus a few plain JS files in /public. No animation library.\nThe source is public: github.com/iwan-adler/Iwalani-Portfolio\nIf you are hiring for an internship: rosiwa648@gmail.com', 'font:12px monospace;color:#A89A98');
   } catch (e) {}
 
   /* a toast that matches the paper */
@@ -27,7 +27,7 @@
     "Koda's one rule: the model proposes, Python decides.",
     'First GitHub repository: 17 Sep 2026. Everything in here is younger than that.',
     '14 of the archive records started in October. October was a lot.',
-    'Glowing gradients on this site: zero. On purpose.',
+    'The person in the big red letters is a drawing. The real one is at SRM University-AP.',
     'The planets on the About page are counted from the project archive. No made-up numbers.',
     'There is a command line on every page. Press / and try typing coffee.',
     'Old-school gamers: there is a code for this page. Up, up, down, down…',
@@ -60,5 +60,5 @@
 
   /* a note in the tab while you're away */
   const title = document.title;
-  document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'The ink is still wet. Come back' : title; });
+  document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Still here. Come back' : title; });
 })();

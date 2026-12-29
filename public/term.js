@@ -51,7 +51,7 @@
     },
     help: () => {
       line('This command line only moves around this journal. It does not run anything on a computer.', 'm');
-      [['about', 'who keeps this journal'], ['projects', 'the case studies, with links'], ['skills', 'languages and tools I use'], ['experiments', 'the experiment log'], ['ls', 'list the pages'], ['cd <page>', 'go to a page, e.g. cd journal'], ['open <project>', 'open a case study, e.g. open luna-space'], ['search <words>', 'search the project catalogue'], ['log <words>', 'search the experiment log'], ['contact', 'how to reach me'], ['guide', 'open the AI portfolio guide'], ['theme [light|dark]', 'switch the theme'], ['clear', 'clear the screen'], ['exit', 'close (or press Esc)']]
+      [['about', 'who keeps this journal'], ['projects', 'the case studies, with links'], ['skills', 'languages and tools I use'], ['experiments', 'the experiment log'], ['ls', 'list the pages'], ['cd <page>', 'go to a page, e.g. cd journal'], ['open <project>', 'open a case study, e.g. open luna-space'], ['search <words>', 'search the project catalogue'], ['log <words>', 'search the experiment log'], ['contact', 'how to reach me'], ['guide', 'open the AI portfolio guide'], ['clear', 'clear the screen'], ['exit', 'close (or press Esc)']]
         .forEach(([c, d]) => line([{ cls: 'c', text: c.padEnd(20) }, d]));
       line('There are also a few undocumented commands. Guess away.', 'm');
     },
@@ -70,7 +70,6 @@
     log: a => { line('→ the journal, searching "' + a.join(' ') + '"', 'g'); go('/journal?q=' + encodeURIComponent(a.join(' ')) + '#under-the-hood'); },
     contact: () => { line([{ cls: 'c', text: 'email    ' }, { href: 'mailto:' + EMAIL, text: EMAIL }]); line([{ cls: 'c', text: 'linkedin ' }, { href: 'https://www.linkedin.com/in/iwalani-rosita-244806406', text: 'linkedin.com/in/iwalani-rosita-244806406' }]); line([{ cls: 'c', text: 'github   ' }, { href: 'https://github.com/iwan-adler', text: 'github.com/iwan-adler' }]); },
     guide: () => { closeTerm(); setTimeout(() => window.openTwin && window.openTwin(), 120); },
-    theme: a => { const t = a[0] === 'light' || a[0] === 'dark' ? a[0] : (window.irTheme.isDark() ? 'light' : 'dark'); window.irTheme.set(t); line('Theme: ' + t, 'g'); },
     clear: () => { out.textContent = ''; },
     exit: () => closeTerm(),
   };
