@@ -13,7 +13,7 @@ const SCRIPTS: Record<Page, string[]> = {
 /** Every page: icons, navigation, the page body, footer, overlays and the shared scripts. */
 export function Shell({ page, body }: { page: Page; body: string }) {
   const markup = [part("icons.html"), nav(page), fill(body), part("footer.html"), part("overlays.html"), part("term.html")].join("\n");
-  const scripts = ["page.js", "motion.js", "guide.js", "term.js", ...SCRIPTS[page], "fun.js"];
+  const scripts = ["page.js", "motion.js", "fx.js", "guide.js", "term.js", ...SCRIPTS[page], "fun.js"];
   return (
     <>
       <div style={{ display: "contents" }} data-page={page} dangerouslySetInnerHTML={{ __html: markup }} />
