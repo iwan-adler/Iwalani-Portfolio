@@ -34,10 +34,10 @@
     for (let i = 1; i < stars.length; i++) {
       const a = stars[i - 1], b = stars[i];
       if (a.burst || b.burst || Math.hypot(a.x - b.x, a.y - b.y) > 90) continue;
-      g.globalAlpha = .5 * (1 - a.t / a.life); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+      g.globalAlpha = .32 * (1 - a.t / a.life); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
     }
     stars.forEach(s => { const u = s.t / s.life; g.globalAlpha = Math.min(1, u * 8) * (1 - u); g.fillStyle = s.c; star(s.x, s.y, s.r * (1 - u * .5), s.a); });
-    rings.forEach(r => { const u = r.t / 620, e = 1 - (1 - u) ** 3; g.globalAlpha = .7 * (1 - u); g.strokeStyle = DEEP; g.beginPath(); g.arc(r.x, r.y, 6 + e * 44, 0, 7); g.stroke(); });
+    rings.forEach(r => { const u = r.t / 620, e = 1 - (1 - u) ** 3; g.globalAlpha = .4 * (1 - u); g.strokeStyle = DEEP; g.beginPath(); g.arc(r.x, r.y, 4 + e * 26, 0, 7); g.stroke(); });
     g.globalAlpha = 1;
     raf = stars.length || rings.length ? requestAnimationFrame(frame) : 0;
   };
@@ -45,9 +45,9 @@
   const quiet = t => t instanceof Element && t.closest('input,textarea,.chat,.term,dialog');
   const trail = (x, y, t) => {
     if (quiet(t)) { lx = null; return; }
-    if (lx !== null && Math.hypot(x - lx, y - ly) < 20) return;
+    if (lx !== null && Math.hypot(x - lx, y - ly) < 30) return;
     lx = x; ly = y;
-    if (stars.length < 44) stars.push({ x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 14, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: 4 + Math.random() * 7, a: Math.random(), t: 0, life: 700 + Math.random() * 500, c: Math.random() < .5 ? INK : DEEP });
+    if (stars.length < 26) stars.push({ x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 14, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: 2.5 + Math.random() * 4.5, a: Math.random(), t: 0, life: 700 + Math.random() * 500, c: Math.random() < .5 ? INK : DEEP });
     wake();
   };
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') trail(e.clientX, e.clientY, e.target); }, { passive: true });
@@ -55,9 +55,31 @@
   addEventListener('pointerdown', e => {
     if (quiet(e.target)) return;
     rings.push({ x: e.clientX, y: e.clientY, t: 0 });
-    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + Math.random() * .5, v = 1.6 + Math.random() * 2.2; stars.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 5 + Math.random() * 8, a, t: 0, life: 520 + Math.random() * 380, c: i % 2 ? INK : DEEP, burst: true }); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + Math.random() * .5, v = 1.6 + Math.random() * 2.2; stars.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2.5 + Math.random() * 4, a, t: 0, life: 520 + Math.random() * 380, c: i % 2 ? INK : DEEP, burst: true }); }
     wake();
   }, { passive: true });
+
+  /* ---------- a faint night sky behind the page, with a rare shooting star ---------- */
+  const sky = document.createElement('div');
+  sky.className = 'fx-sky'; sky.setAttribute('aria-hidden', 'true');
+  [[46, 1], [30, 1], [12, 2]].forEach(([n, px], i) => {
+    const l = document.createElement('i');
+    l.style.width = l.style.height = px + 'px';
+    l.style.setProperty('--k', i);
+    l.style.boxShadow = Array.from({ length: n }, () => `${(Math.random() * 100).toFixed(1)}vw ${(Math.random() * 120).toFixed(1)}vh ${Math.random() < .3 ? DEEP : INK}`).join(',');
+    sky.append(l);
+  });
+  const meteor = document.createElement('b');
+  sky.append(meteor);
+  document.body.prepend(sky);
+  const shoot = () => {
+    if (!document.hidden) {
+      meteor.style.left = 25 + Math.random() * 65 + 'vw'; meteor.style.top = 8 + Math.random() * 40 + 'vh';
+      meteor.classList.remove('go'); void meteor.offsetWidth; meteor.classList.add('go');
+    }
+    setTimeout(shoot, 11000 + Math.random() * 12000);
+  };
+  setTimeout(shoot, 5000);
 
   /* ---------- headline letters lift and catch the light ---------- */
   const hero = document.querySelector('.hero');
@@ -119,10 +141,12 @@
     const watch = new Map();
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { watch.get(e.target).forEach(el => el.classList.add('fx-in')); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     const observe = (el, by) => { watch.set(by, [...(watch.get(by) || []), el]); io.observe(by); };
-    const arrive = (sel, cls) => $$(sel).forEach((el, i) => { if (!below(el)) return; el.classList.add(cls); el.style.setProperty('--n', i % 5); observe(el, cls === 'fx-rise' ? el : el.parentElement); });
+    const arrive = (sel, cls) => $$(sel).forEach((el, i) => { if (!below(el)) return; el.classList.add(cls); el.style.setProperty('--n', i % 5); observe(el, cls === 'fx-rise' || cls === 'fx-glint' ? el : el.parentElement); });
     arrive('.ab-pic, .ab-pic2, .jp-pic', 'fx-open');
     arrive('.band h2.big', 'fx-title');
-    arrive('.pps > li, .steps li, .sk-chips li, .edu-row, .sf-links li, .ab-cols p, .trio-c > p, .sig', 'fx-rise');
+    arrive('.pps > li, .steps li, .sk-chips li, .edu-row, .sf-links li, .ab-cols p, .trio-c > p', 'fx-rise');
+    arrive('.sig', 'fx-write');
+    arrive('.band, .site-foot', 'fx-glint');
     $$('.ln').forEach(svg => {
       if (!below(svg)) return;
       svg.querySelectorAll('path:not(.lamp-glow):not(.lamp-hit), circle').forEach((p, i) => { if (p.hasAttribute('stroke-dasharray')) return; p.setAttribute('pathLength', 1); p.classList.add('fx-line'); p.style.setProperty('--n', i); });
